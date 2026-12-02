@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial;background:#f1f4f8;color:#17243a}
+.hero{background:linear-gradient(130deg,#102849,#075b79);color:white;padding:25px 18px}
+.brand{display:flex;align-items:center;gap:12px}
+.logo{background:#f28b13;color:white;border-radius:50%;width:48px;height:48px;display:grid;place-items:center;font-weight:bold}
+.name{font-size:18px;font-weight:800}
+.tag{font-size:11px;color:#ffb34c;margin-top:5px;font-weight:bold}
+.year{margin-left:auto;color:#ff941c;font-size:35px;font-weight:900}
+h1{font-size:24px;margin:27px 0 8px}
+.sub{color:#d8e6f5;font-size:13px}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:7px;margin-top:20px}
+.stat{background:#ffffff18;padding:11px 7px;border-radius:9px}
+.stat b{font-size:19px}
+.stat small{display:block;margin-top:5px;color:#d8e6f5;font-size:10px}
+.main{padding:15px;max-width:750px;margin:auto}
+.card{background:white;border-radius:13px;padding:20px;margin-bottom:13px;box-shadow:0 3px 12px #0001}
+.center{text-align:center;padding:28px 17px}
+.card h2{color:#153d70}
+.start,.nav{background:#f28b13;color:white;border:0;padding:13px 24px;border-radius:8px;font-weight:bold}
+.question{font-weight:bold;line-height:1.6;margin:15px 0}
+.meta{font-size:11px;color:#24528a;font-weight:bold}
+.option{display:block;width:100%;text-align:left;background:#f8fafc;border:1px solid #dce3eb;padding:12px;border-radius:8px;margin:8px 0}
+.option.selected{background:#e1edff;border:2px solid #24528a}
+.option.correct{background:#dcfce7;border-color:#16a34a}
+.option.wrong{background:#fee2e2;border-color:#dc2626}
+.timer{background:#fff0dc;color:#b86c0a;padding:10px;border-radius:8px;font-weight:bold}
+.bar{height:7px;background:#f28b13;width:0%;border-radius:5px}
+.track{background:#e1e6ee;border-radius:5px;margin:15px 0}
+.navigation{display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;margin-top:15px}
+.nav{background:#173e70}
+.review{background:#f7f9fc;padding:12px;margin:10px 0;border-radius:8px;text-align:left;font-size:13px;line-height:1.6}
+.footer{text-align:center;color:#758094;font-size:12px;padding:25px}
+#quiz,#result{display:none}
+</style>
+</head>
+<body>
+
+<section class="hero">
+<div class="brand">
+<div class="logo">TS</div>
+<div>
+<div class="name">TARGET STATE EXAM</div>
+<div class="tag">RISE | REVISE | SUCCEED</div>
+</div>
+<div class="year">26</div>
+</div>
+<h1>GENERAL STUDIES MASTER TEST</h1>
+<div class="sub">UPSC | UPPCS | SSC | STATE EXAMS</div>
+<div class="stats">
+<div class="stat"><b>30</b><small>Questions</small></div>
+<div class="stat"><b>20 Sec</b><small>Per Question</small></div>
+<div class="stat"><b>+1</b><small>Correct</small></div>
+<div class="stat"><b>-.25</b><small>Wrong</small></div>
+</div>
+</section>
+
+<main class="main">
+
+<div class="card center" id="intro">
+<h2>GS CHALLENGE 2026</h2>
+<h3>30 Questions | Advanced Level</h3>
+<p>History • Polity • Geography • Economy<br>
+Science • Environment • Computer</p>
+<p>Correct +1 | Wrong -0.25 | Unattempted 0</p>
+<button class="start" onclick="startTest()">START TEST →</button>
+</div>
+
+<div id="quiz">
+<div class="card">
+<div style="display:flex;justify-content:space-between;gap:10px">
+<b id="counter"></b>
+<span class="timer">⏱️ <span id="time">20</span> Sec</span>
+</div>
+<div class="track"><div class="bar" id="bar"></div></div>
+<div class="meta" id="topic"></div>
+<div class="question" id="question"></div>
+<div id="options"></div>
+<div class="navigation">
+<button class="nav" onclick="previous()">PREVIOUS</button>
+<button class="nav" onclick="next()">NEXT →</button>
+<button class="start" onclick="finish()">SUBMIT</button>
+</div>
+</div>
+</div>
+
+<div class="card center" id="result">
+<h2>TEST RESULT</h2>
+<h1 id="score"></h1>
+<p id="details"></p>
+<button class="start" onclick="location.reload()">RETAKE TEST</button>
+<h3>ANSWER REVIEW</h3>
+<div id="review"></div>
+</div>
+
+</main>
+
+<footer class="footer">
+<b>TARGET STATE EXAM</b><br>
+RISE | REVISE | SUCCEED<br>
+GK | GS | COMPUTER | CURRENT AFFAIRS<br>
+© 2026 TARGET STATE EXAM
+</footer>
+
+<script>
+const questions=[
+
+{
+ t:"Polity",
+ q:"Which Article deals with constitutional amendment?",
+ h:"संविधान संशोधन किस अनुच्छेद में है?",
+ o:["Article 32","Article 226","Article 368","Article 356"],
+ a:2,
+
+ exp:"Article 368 of the Indian Constitution provides the power and procedure for amendment of the Constitution.",
+
+ expHi:"भारतीय संविधान का अनुच्छेद 368 संविधान में संशोधन करने की शक्ति और प्रक्रिया निर्धारित करता है।"
+}
+];
+
+let current=0;
+let answers={};
+let seconds=20;
+let timer=null;
+let finished=false;
+
+function startTest(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ render();
+}
+
+function render(){
+ clearInterval(timer);
+ if(finished)return;
+
+ let q=questions[current];
+ document.getElementById("counter").innerText=
+ "QUESTION "+(current+1)+"/30";
+
+ document.getElementById("bar").style.width=
+ ((current+1)/30*100)+"%";
+
+ document.getElementById("topic").innerText=
+ q.t+" | HIGHER LEVEL";
+
+ document.getElementById("question").innerText=
+ "Q"+(current+1)+". "+q.q;
+
+let html="";
+
+questions.forEach((q,i)=>{
+
+let userAnswer=answers[i];
+let isCorrect=userAnswer===q.a;
+
+html+=`
+<div class="review">
+
+<h3>Q${i+1}. ${q.q}</h3>
+
+<p>Your Answer:
+${userAnswer===undefined
+?"Not Attempted"
+:q.o[userAnswer]}
+</p>
+
+<p style="color:green">
+<b>Correct Answer: ${q.o[q.a]}</b>
+</p>
+
+<p>
+<b>Explanation (English):</b><br>
+${q.exp}
+</p>
+
+<p>
+<b>व्याख्या (Hindi):</b><br>
+${q.expHi}
+</p>
+
+<p style="font-weight:bold;color:${isCorrect?'green':'red'}">
+${isCorrect?'CORRECT ANSWER':'WRONG ANSWER'}
+</p>
+
+</div>
+`;
+
+});
+
+document.getElementById("review").innerHTML=html;
+ seconds=20;
+ document.getElementById("time").innerText=seconds;
+
+ timer=setInterval(()=>{
+ seconds--;
+ document.getElementById("time").innerText=seconds;
+ if(seconds<=0){
+ clearInterval(timer);
+ if(current<29){current++;render()}
+ else finish();
+ }
+ },1000);
+}
+
+function selectOption(i){
+ if(finished)return;
+ answers[current]=i;
+ document.querySelectorAll(".option").forEach((b,index)=>{
+ b.classList.toggle("selected",index===i);
+ });
+}
+
+function next(){
+ if(current<29){current++;render()}
+ else finish();
+}
+
+function previous(){
+ if(current>0){current--;render()}
+}
+
+function finish(){
+ if(finished)return;
+ finished=true;
+ clearInterval(timer);
+
+ let correct=0,wrong=0,unattempted=0;
+ questions.forEach((q,i)=>{
+ if(answers[i]===undefined)unattempted++;
+ else if(answers[i]===q.a)correct++;
+ else wrong++;
+ });
+
+ let score=correct-wrong*.25;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").innerText=score.toFixed(2)+"/30";
+
+ document.getElementById("details").innerText=
+ "Correct: "+correct+" | Wrong: "+wrong+
+ " | Unattempted: "+unattempted;
+
+ let html="";
+ questions.forEach((q,i)=>{
+ html+=`<div class="review">
+ <b>Q${i+1}. ${q.q}</b><br>
+ Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+ Correct Answer: <b style="color:green">${q.o[q.a]}</b><br>
+ Explanation: ${q.e}
+ </div>`;
+ });
+ document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
