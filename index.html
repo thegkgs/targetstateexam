@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f1f4f9;color:#172033}
+header{background:linear-gradient(120deg,#12305c,#075b79);color:white;padding:25px 5%}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{background:#f28b13;color:white;padding:15px;border-radius:50%;font-weight:bold}
+.brand h3{font-size:20px}
+.tag{font-size:13px;color:#ffd18c;margin-top:7px;letter-spacing:1px}
+.hero{margin-top:35px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d9e7f6;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.orange{background:#f28b13;color:white}
+.blue{background:#23466f;color:white}
+.white{background:white;color:#19385e;border:1px solid #ccd5e2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}
+.stat{background:#ffffff20;padding:15px;border-radius:10px}
+.stat b{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:13px;color:#dce8f5}
+main{max-width:950px;margin:20px auto;padding:0 12px}
+.intro,.question{background:white;border-radius:12px;padding:18px;margin-bottom:13px;box-shadow:0 2px 8px #0000000c}
+.intro{text-align:center;padding:35px 15px}
+.intro h2{color:#173b68;margin-bottom:15px}
+.question{border:1px solid #e1e6ed;border-left:4px solid #183c69}
+.qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qno{font-weight:bold;color:#173b68}
+.level{background:#fff1d9;color:#a65d00;padding:4px 8px;border-radius:12px;font-size:11px}
+.qtext{font-weight:bold;line-height:1.6;margin-bottom:12px}
+.option{display:block;width:100%;text-align:left;background:#f7f8fb;border:1px solid #dce2eb;margin:7px 0;padding:11px;border-radius:7px;font-weight:normal;color:#263449}
+.option.selected{border:1px solid #e98a12;background:#fff2dc}
+.option.correct{background:#dcfce7;border-color:#22a35a}
+.option.wrong{background:#fee2e2;border-color:#dc4444}
+.explain{display:none;background:#edf5ff;padding:12px;margin-top:10px;border-radius:7px;line-height:1.6;font-size:14px}
+.explain.show{display:block}
+.toolbar{background:white;padding:12px;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px}
+.small{font-size:13px;color:#334155}
+footer{text-align:center;padding:25px;color:#64748b;line-height:2}
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:23px}
+ .brand h3{font-size:16px}
+ .intro{padding:25px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div style="display:flex;gap:12px;align-items:center">
+   <div class="logo">TSE</div>
+   <div>
+    <h3>TARGET STATE EXAM</h3>
+    <div class="tag">RISE | REVISE | SUCCEED</div>
+   </div>
+  </div>
+  <div style="font-size:42px;font-weight:bold;color:#ff941c">01</div>
+ </div>
+
+ <div class="hero">
+  <h1>GENERAL STUDIES TEST</h1>
+  <p>Moderate to Advanced Level</p>
+  <div class="tag">RISE | REVISE | SUCCEED</div>
+
+  <div class="controls">
+   <button class="orange" onclick="setLang('en')">ENGLISH</button>
+   <button class="blue" onclick="setLang('hi')">हिंदी</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><b>30</b><span>Questions</span></div>
+   <div class="stat"><b>20 Sec</b><span>Per Question</span></div>
+   <div class="stat"><b>+1</b><span>Correct</span></div>
+   <div class="stat"><b>-0.25</b><span>Wrong</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="intro" id="welcome">
+  <h2>GS CHALLENGE 2026</h2>
+  <h3 style="margin:15px">30 Questions | Moderate to Advanced</h3>
+  <p style="margin:12px">Practice GK, GS, Current Affairs & Computer Science.</p>
+  <p style="margin:12px">Correct: +1 | Wrong: -0.25 | Unattempted: 0</p>
+  <br>
+  <button class="orange" onclick="start()">START TEST</button>
+ </section>
+
+ <section id="test" style="display:none">
+  <div class="toolbar">
+   <div>
+    <button class="white" onclick="mode='test';update()">Test</button>
+    <button class="blue" onclick="mode='practice';update()">Practice</button>
+   </div>
+   <div class="small" id="score">Attempted: 0/30 | Correct: 0 | Wrong: 0 | Score: 0</div>
+  </div>
+
+  <div class="toolbar">
+   <button class="white" onclick="showAnswers()">Show All Answers</button>
+   <button class="white" onclick="resetTest()">Reset</button>
+   <button class="orange" onclick="finish()">Submit Test</button>
+  </div>
+
+  <div id="questions"></div>
+ </section>
+
+ <section id="result" class="intro" style="display:none">
+  <h2>TEST RESULT</h2>
+  <h3 id="finalScore"></h3>
+  <p id="finalDetail" style="margin:15px"></p>
+  <button class="orange" onclick="resetTest()">RESTART TEST</button>
+ </section>
+</main>
+
+<footer>
+ <b>TARGET STATE EXAM</b><br>
+ RISE | REVISE | SUCCEED<br>
+ GK | GS | Current Affairs | Computer<br>
+ © 2026 TARGET STATE EXAM
+</footer>
+
+<script>
+const data=[
+["The Ilbert Bill controversy took place in which year?",["1878","1883","1885","1892"],1,"The Ilbert Bill controversy occurred in 1883 during Lord Ripon's tenure.","इल्बर्ट बिल विवाद 1883 में लॉर्ड रिपन के समय हुआ था।"],
+["Which Article deals with the amendment of the Constitution?",["Article 32","Article 226","Article 368","Article 356"],2,"Article 368 provides the procedure for constitutional amendments.","अनुच्छेद 368 संविधान संशोधन की प्रक्रिया बताता है।"],
+["Which river crosses the Equator twice?",["Amazon","Congo","Nile","Niger"],1,"The Congo River crosses the Equator twice.","कांगो नदी भूमध्य रेखा को दो बार पार करती है।"],
+["The Gini coefficient measures:",["Inflation","Income inequality","Unemployment","Poverty"],1,"The Gini coefficient measures inequality in income or wealth distribution.","गिनी गुणांक आय या संपत्ति के वितरण में असमानता मापता है।"],
+["Which enzyme unwinds the DNA double helix?",["Ligase","Helicase","Polymerase","Amylase"],1,"Helicase separates the two DNA strands during replication.","हेलिकेज DNA की दोनों शृंखलाओं को अलग करता है।"],
+["The Montreal Protocol is related to:",["Climate finance","Ozone layer protection","Biodiversity","Wetlands"],1,"The Montreal Protocol controls ozone-depleting substances.","मॉन्ट्रियल प्रोटोकॉल ओजोन परत को नुकसान पहुंचाने वाले पदार्थों को नियंत्रित करता है।"],
+["Third Normal Form (3NF) eliminates:",["Partial dependency","Transitive dependency","Multivalued dependency","Join dependency"],1,"3NF removes transitive dependencies of non-key attributes.","3NF में non-key attributes की transitive dependency हटाई जाती है।"],
+["Who wrote the Ashtadhyayi?",["Patanjali","Panini","Kalidasa","Banabhatta"],1,"Panini composed the Ashtadhyayi, a foundational Sanskrit grammar text.","अष्टाध्यायी की रचना पाणिनि ने की थी।"],
+["The Directive Principles of State Policy were borrowed from:",["USA","Ireland","Canada","Australia"],1,"India borrowed the idea of DPSPs from the Irish Constitution.","राज्य के नीति निदेशक तत्व आयरलैंड के संविधान से लिए गए हैं।"],
+["Laterite soil is generally rich in:",["Nitrogen and humus","Iron and aluminium","Calcium and potash","Phosphorus"],1,"Laterite soils are rich in iron and aluminium oxides due to intense leaching.","लेटराइट मिट्टी में लौह और एल्युमिनियम ऑक्साइड अधिक होते हैं।"],
+["Which institution conducts monetary policy in India?",["SEBI","RBI","NITI Aayog","Finance Commission"],1,"The Reserve Bank of India is responsible for monetary policy.","भारत में मौद्रिक नीति की जिम्मेदारी RBI की है।"],
+["Optical fibre works on the principle of:",["Refraction","Total internal reflection","Diffraction","Polarisation"],1,"Optical fibres transmit light using total internal reflection.","ऑप्टिकल फाइबर पूर्ण आंतरिक परावर्तन के सिद्धांत पर काम करता है।"],
+["DNS is primarily used to:",["Encrypt files","Map domain names to IP addresses","Compress data","Manage passwords"],1,"DNS translates domain names into IP addresses.","DNS डोमेन नाम को IP एड्रेस में बदलता है।"],
+["Who presided over the first session of the Indian National Congress?",["Dadabhai Naoroji","W.C. Bonnerjee","A.O. Hume","Surendranath Banerjee"],1,"W.C. Bonnerjee presided over the first INC session in 1885.","1885 में कांग्रेस के पहले अधिवेशन की अध्यक्षता डब्ल्यू.सी. बनर्जी ने की थी।"],
+["The Fourth Schedule of the Constitution deals with:",["Languages","Rajya Sabha seat allocation","Panchayats","Union territories"],1,"The Fourth Schedule allocates seats in the Council of States.","चौथी अनुसूची राज्यसभा में सीटों के आवंटन से संबंधित है।"],
+["The ozone layer is mainly found in:",["Troposphere","Stratosphere","Mesosphere","Thermosphere"],1,"Most atmospheric ozone is concentrated in the stratosphere.","वायुमंडलीय ओजोन का अधिकांश भाग समताप मंडल में होता है।"],
+["Oxidative phosphorylation occurs in:",["Ribosome","Mitochondria","Golgi body","Lysosome"],1,"Oxidative phosphorylation takes place on the inner mitochondrial membrane.","ऑक्सीडेटिव फॉस्फोराइलेशन माइटोकॉन्ड्रिया की आंतरिक झिल्ली पर होता है।"],
+["Which data structure is used in recursion?",["Queue","Stack","Graph","Heap"],1,"Function calls are managed through the call stack.","रिकर्शन में फंक्शन कॉल को कॉल स्टैक द्वारा मैनेज किया जाता है।"],
+["Which committee is associated with India's inflation-targeting framework?",["Sarkaria Committee","Urjit Patel Committee","Balwant Rai Mehta Committee","Punchhi Committee"],1,"The Urjit Patel Committee recommended a monetary policy framework centred on inflation targeting.","उर्जित पटेल समिति ने मुद्रास्फीति लक्ष्य आधारित मौद्रिक नीति ढांचे की सिफारिश की थी।"],
+["Ramsar Convention is associated with:",["Deserts","Wetlands","Forests","Mountains"],1,"The Ramsar Convention promotes conservation and wise use of wetlands.","रामसर कन्वेंशन आर्द्रभूमियों के संरक्षण और विवेकपूर्ण उपयोग से संबंधित है।"],
+["Major Rock Edict XIII of Ashoka refers to:",["Kalinga War and remorse","Taxation","Trade routes","Buddhist councils"],0,"Major Rock Edict XIII describes the Kalinga War and Ashoka's remorse.","प्रमुख शिलालेख XIII में कलिंग युद्ध और अशोक के पश्चाताप का वर्णन है।"],
+["The writ of Quo Warranto challenges:",["Illegal detention","Public office authority","Transfer of a case","Lower court order"],1,"Quo Warranto questions the legal authority of a person holding public office.","क्वो वारंटो किसी व्यक्ति के सार्वजनिक पद पर बने रहने के कानूनी अधिकार को चुनौती देता है।"],
+["TRUNCATE command in SQL:",["Deletes database","Removes all rows but retains table structure","Deletes one selected row","Changes column name"],1,"TRUNCATE removes all rows while retaining the table structure.","TRUNCATE सभी rows हटाता है, लेकिन table की संरचना बनी रहती है।"],
+["Which element has the highest electronegativity?",["Oxygen","Chlorine","Fluorine","Nitrogen"],2,"Fluorine is the most electronegative element.","फ्लोरीन सबसे अधिक विद्युत ऋणात्मक तत्व है।"],
+["The Coriolis force is zero at the:",["Poles","Equator","Tropic of Cancer","Arctic Circle"],1,"The Coriolis effect is zero at the Equator and increases towards the poles.","कोरिओलिस प्रभाव भूमध्य रेखा पर शून्य होता है।"],
+["Who founded the Arya Samaj?",["Raja Ram Mohan Roy","Swami Dayanand Saraswati","Swami Vivekananda","Ishwar Chandra Vidyasagar"],1,"Swami Dayanand Saraswati founded the Arya Samaj in 1875.","आर्य समाज की स्थापना स्वामी दयानंद सरस्वती ने 1875 में की थी।"],
+["PNG is a:",["Lossy image format","Lossless image format","Video format","Audio format"],1,"PNG uses lossless compression.","PNG एक lossless image format है।"],
+["The SI unit of catalytic activity is:",["Joule","Katal","Newton","Pascal"],1,"Katal is the SI unit of catalytic activity.","कैटल उत्प्रेरक सक्रियता की SI इकाई है।"],
+["Which biogeochemical cycle has no major gaseous phase?",["Carbon cycle","Nitrogen cycle","Phosphorus cycle","Water cycle"],2,"The phosphorus cycle is primarily sedimentary and lacks a significant atmospheric phase.","फॉस्फोरस चक्र मुख्यतः अवसादी होता है और इसमें प्रमुख गैसीय अवस्था नहीं होती।"],
+["IPv4 addresses contain how many bits?",["16","32","64","128"],1,"An IPv4 address consists of 32 bits.","IPv4 एड्रेस 32 बिट का होता है।"]
+];
+
+let answers=Array(data.length).fill(null);
+let mode="test";
+let lang="en";
+let revealed=false;
+
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("test").style.display="block";
+ render();
+ window.scrollTo(0,0);
+}
+
+function setLang(value){
+ lang=value;
+ document.querySelector(".hero h1").textContent=
+ lang==="hi"?"सामान्य अध्ययन मास्टर टेस्ट":"GENERAL STUDIES MASTER TEST";
+ document.querySelector(".hero p").textContent=
+ lang==="hi"?"GS चैलेंज | मध्यम से उच्च स्तर":"GS Challenge | Moderate to Advanced Level";
+}
+
+function render(){
+ let html="";
+ data.forEach((q,i)=>{
+  html+=`
+  <div class="question" id="q${i}">
+   <div class="qhead">
+    <span class="qno">Q${i+1}.</span>
+    <span class="level">Advanced</span>
+    <span class="level">Mixed GS</span>
+   </div>
+   <div class="qtext">${q[0]}</div>
+   ${q[1].map((op,j)=>`
+    <button class="option ${answers[i]===j?'selected':''}"
+     onclick="choose(${i},${j})">
+     (${String.fromCharCode(97+j)}) &nbsp; ${op}
+    </button>`).join("")}
+   <div class="explain" id="e${i}">
+    <b>Correct Answer:</b> ${q[1][q[2]]}<br>
+    <b>Explanation:</b> ${q[3]}<br>
+    <b>हिंदी व्याख्या:</b> ${q[4]}
+   </div>
+  </div>`;
+ });
+ document.getElementById("questions").innerHTML=html;
+ update();
+ if(revealed) showAnswers();
+}
+
+function choose(i,j){
+ if(revealed)return;
+ answers[i]=j;
+ if(mode==="practice"){
+  document.getElementById("e"+i).classList.add("show");
+  mark(i);
+ }
+ update();
+}
+
+function mark(i){
+ let q=data[i], card=document.getElementById("q"+i);
+ let buttons=card.querySelectorAll(".option");
+ buttons.forEach((b,j)=>{
+  b.classList.remove("correct","wrong");
+  if(j===q[2])b.classList.add("correct");
+  if(answers[i]===j && j!==q[2])b.classList.add("wrong");
+ });
+}
+
+function update(){
+ let attempted=answers.filter(a=>a!==null).length;
+ let correct=0,wrong=0;
+ answers.forEach((a,i)=>{
+  if(a===null)return;
+  if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("score").textContent=
+ Attempted: ${attempted}/30 | Correct: ${correct} | Wrong: ${wrong} | Score: ${score.toFixed(2)};
+}
+
+function showAnswers(){
+ revealed=true;
+ data.forEach((q,i)=>{
+  mark(i);
+  document.getElementById("e"+i).classList.add("show");
+ });
+}
+
+function finish(){
+ showAnswers();
+ let correct=0,wrong=0,unattempted=0;
+ answers.forEach((a,i)=>{
+  if(a===null)unattempted++;
+  else if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("test").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").textContent="Your Score: "+score.toFixed(2)+" / 30";
+ document.getElementById("finalDetail").textContent=
+ Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted};
+ window.scrollTo(0,0);
+}
+
+function resetTest(){
+ answers=Array(data.length).fill(null);
+ revealed=false;
+ document.getElementById("result").style.display="none";
+ document.getElementById("welcome").style.display="block";
+ document.getElementById("test").style.display="none";
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
