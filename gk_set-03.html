@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f1f4f9;color:#172033}
+header{background:linear-gradient(120deg,#12305c,#075b79);color:white;padding:25px 5%}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{background:#f28b13;color:white;padding:15px;border-radius:50%;font-weight:bold}
+.brand h3{font-size:20px}
+.tag{font-size:13px;color:#ffd18c;margin-top:7px;letter-spacing:1px}
+.hero{margin-top:35px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d9e7f6;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.orange{background:#f28b13;color:white}
+.blue{background:#23466f;color:white}
+.white{background:white;color:#19385e;border:1px solid #ccd5e2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}
+.stat{background:#ffffff20;padding:15px;border-radius:10px}
+.stat b{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:13px;color:#dce8f5}
+main{max-width:950px;margin:20px auto;padding:0 12px}
+.intro,.question{background:white;border-radius:12px;padding:18px;margin-bottom:13px;box-shadow:0 2px 8px #0000000c}
+.intro{text-align:center;padding:35px 15px}
+.intro h2{color:#173b68;margin-bottom:15px}
+.question{border:1px solid #e1e6ed;border-left:4px solid #183c69}
+.qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qno{font-weight:bold;color:#173b68}
+.level{background:#fff1d9;color:#a65d00;padding:4px 8px;border-radius:12px;font-size:11px}
+.qtext{font-weight:bold;line-height:1.6;margin-bottom:12px}
+.option{display:block;width:100%;text-align:left;background:#f7f8fb;border:1px solid #dce2eb;margin:7px 0;padding:11px;border-radius:7px;font-weight:normal;color:#263449}
+.option.selected{border:1px solid #e98a12;background:#fff2dc}
+.option.correct{background:#dcfce7;border-color:#22a35a}
+.option.wrong{background:#fee2e2;border-color:#dc4444}
+.explain{display:none;background:#edf5ff;padding:12px;margin-top:10px;border-radius:7px;line-height:1.6;font-size:14px}
+.explain.show{display:block}
+.toolbar{background:white;padding:12px;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px}
+.small{font-size:13px;color:#334155}
+footer{text-align:center;padding:25px;color:#64748b;line-height:2}
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:23px}
+ .brand h3{font-size:16px}
+ .intro{padding:25px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div style="display:flex;gap:12px;align-items:center">
+   <div class="logo">TSE</div>
+   <div>
+    <h3>TARGET STATE EXAM</h3>
+    <div class="tag">RISE | REVISE | SUCCEED</div>
+   </div>
+  </div>
+  <div style="font-size:42px;font-weight:bold;color:#ff941c">03</div>
+ </div>
+
+ <div class="hero">
+  <h1>GENERAL STUDIES TEST</h1>
+  <p>Moderate to Advanced Level</p>
+  <div class="tag">RISE | REVISE | SUCCEED</div>
+
+  <div class="controls">
+   <button class="orange" onclick="setLang('en')">ENGLISH</button>
+   <button class="blue" onclick="setLang('hi')">हिंदी</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><b>30</b><span>Questions</span></div>
+   <div class="stat"><b>20 Sec</b><span>Per Question</span></div>
+   <div class="stat"><b>+1</b><span>Correct</span></div>
+   <div class="stat"><b>-0.25</b><span>Wrong</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="intro" id="welcome">
+  <h2>GS CHALLENGE 2026</h2>
+  <h3 style="margin:15px">30 Questions | Moderate to Advanced</h3>
+  <p style="margin:12px">Practice GK, GS, Current Affairs & Computer Science.</p>
+  <p style="margin:12px">Correct: +1 | Wrong: -0.25 | Unattempted: 0</p>
+  <br>
+  <button class="orange" onclick="start()">START TEST</button>
+ </section>
+
+ <section id="test" style="display:none">
+  <div class="toolbar">
+   <div>
+    <button class="white" onclick="mode='test';update()">Test</button>
+    <button class="blue" onclick="mode='practice';update()">Practice</button>
+   </div>
+   <div class="small" id="score">Attempted: 0/30 | Correct: 0 | Wrong: 0 | Score: 0</div>
+  </div>
+
+  <div class="toolbar">
+   <button class="white" onclick="showAnswers()">Show All Answers</button>
+   <button class="white" onclick="resetTest()">Reset</button>
+   <button class="orange" onclick="finish()">Submit Test</button>
+  </div>
+
+  <div id="questions"></div>
+ </section>
+
+ <section id="result" class="intro" style="display:none">
+  <h2>TEST RESULT</h2>
+  <h3 id="finalScore"></h3>
+  <p id="finalDetail" style="margin:15px"></p>
+  <button class="orange" onclick="resetTest()">RESTART TEST</button>
+ </section>
+</main>
+
+<footer>
+ <b>TARGET STATE EXAM</b><br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+    TARGET STATE EXAM
+</a>
+ RISE | REVISE | SUCCEED<br>
+ GK | GS | Current Affairs | Computer<br>
+ © 2026 TARGET STATE EXAM
+</footer>
+
+<script>
+const data = [
+
+["Which Harappan site is associated with the discovery of a dockyard?",["Harappa","Lothal","Kalibangan","Rakhigarhi"],1,"Lothal in Gujarat is famous for its dockyard, indicating maritime trade.","गुजरात का लोथल अपने गोदीबाड़े के लिए प्रसिद्ध है, जो समुद्री व्यापार का प्रमाण है।"],
+
+["Who among the following was the first Indian ruler to issue gold coins on a substantial scale?",["Chandragupta Maurya","Vima Kadphises","Ashoka","Kanishka"],1,"Vima Kadphises of the Kushana dynasty issued gold coins on a substantial scale.","कुषाण शासक विम कडफिसेस ने बड़े पैमाने पर स्वर्ण सिक्के जारी किए थे।"],
+
+["Which Vedic text contains the famous Purusha Sukta?",["Samaveda","Yajurveda","Rigveda","Atharvaveda"],2,"The Purusha Sukta occurs in the tenth Mandala of the Rigveda.","पुरुष सूक्त ऋग्वेद के दसवें मंडल में मिलता है।"],
+
+["Who was the founder of the Satavahana dynasty?",["Gautamiputra Satakarni","Simuka","Hala","Pulomavi"],1,"Simuka is generally regarded as the founder of the Satavahana dynasty.","सिमुक को सामान्यतः सातवाहन वंश का संस्थापक माना जाता है।"],
+
+["Which inscription records the achievements of Gautamiputra Satakarni?",["Junagadh inscription","Nasik inscription of Gautami Balashri","Aihole inscription","Allahabad inscription"],1,"The Nasik inscription of Gautami Balashri describes the achievements of Gautamiputra Satakarni.","गौतमी बालश्री का नासिक अभिलेख गौतमीपुत्र सातकर्णि की उपलब्धियों का वर्णन करता है।"],
+
+["Who was the author of Mudrarakshasa?",["Kalidasa","Vishakhadatta","Banabhatta","Bhavabhuti"],1,"Vishakhadatta composed Mudrarakshasa, a Sanskrit political drama related to Chandragupta Maurya.","विशाखदत्त ने मुद्राराक्षस नामक संस्कृत राजनीतिक नाटक की रचना की थी।"],
+
+["Which Gupta ruler adopted the title Vikramaditya?",["Samudragupta","Chandragupta II","Kumaragupta I","Skandagupta"],1,"Chandragupta II adopted the title Vikramaditya and expanded Gupta influence.","चंद्रगुप्त द्वितीय ने विक्रमादित्य की उपाधि धारण की थी।"],
+
+["The famous Iron Pillar inscription at Mehrauli is generally associated with:",["Chandragupta Maurya","Chandragupta II","Ashoka","Harshavardhana"],1,"The Mehrauli Iron Pillar inscription is generally associated with Gupta ruler Chandragupta II.","मेहरौली लौह स्तंभ अभिलेख सामान्यतः गुप्त शासक चंद्रगुप्त द्वितीय से संबंधित है।"],
+
+["Who established the Vikramashila University?",["Dharmapala","Devapala","Gopala","Mahipala"],0,"Pala ruler Dharmapala established Vikramashila University in present-day Bihar.","पाल शासक धर्मपाल ने वर्तमान बिहार में विक्रमशिला विश्वविद्यालय की स्थापना की थी।"],
+
+["Which Chola ruler constructed the Brihadeshwara Temple at Thanjavur?",["Rajendra I","Rajaraja I","Kulottunga I","Parantaka I"],1,"Rajaraja Chola I constructed the Brihadeshwara Temple at Thanjavur.","राजराज चोल प्रथम ने तंजावुर में बृहदेश्वर मंदिर का निर्माण करवाया था।"],
+
+["Who was the author of the book Kitab-ul-Hind?",["Ibn Battuta","Al-Biruni","Amir Khusrau","Al-Masudi"],1,"Al-Biruni wrote Kitab-ul-Hind, providing detailed observations about Indian society and knowledge.","अल-बिरूनी ने किताब-उल-हिंद की रचना की थी।"],
+
+["Which Sultan shifted his capital from Delhi to Daulatabad?",["Alauddin Khalji","Muhammad bin Tughlaq","Iltutmish","Firoz Shah Tughlaq"],1,"Muhammad bin Tughlaq attempted to shift his capital from Delhi to Daulatabad.","मुहम्मद बिन तुगलक ने दिल्ली से दौलताबाद राजधानी स्थानांतरित करने का प्रयास किया था।"],
+
+["Who introduced the silver Tanka as a standard coin in the Delhi Sultanate?",["Balban","Iltutmish","Alauddin Khalji","Qutbuddin Aibak"],1,"Iltutmish introduced the silver Tanka and copper Jital as standard coins.","इल्तुतमिश ने चांदी का टंका और तांबे का जीतल प्रचलित किया था।"],
+
+["The Vijayanagara ruler Krishnadevaraya belonged to which dynasty?",["Sangama","Saluva","Tuluva","Aravidu"],2,"Krishnadevaraya belonged to the Tuluva dynasty of Vijayanagara.","कृष्णदेवराय विजयनगर के तुलुव वंश से संबंधित थे।"],
+
+["Who wrote the historical work Akbarnama?",["Abul Fazl","Badauni","Faizi","Nizamuddin Ahmad"],0,"Abul Fazl wrote Akbarnama, which documents Akbar's reign.","अबुल फजल ने अकबरनामा की रचना की थी।"],
+
+["The Treaty of Purandar (1665) was signed between Shivaji and:",["Aurangzeb","Jai Singh I","Shaista Khan","Jaswant Singh"],1,"Shivaji signed the Treaty of Purandar in 1665 with Mughal commander Raja Jai Singh I.","शिवाजी ने 1665 में मुगल सेनापति राजा जयसिंह प्रथम के साथ पुरंदर की संधि की थी।"],
+
+["Which Governor-General abolished Sati in British India?",["Lord Dalhousie","Lord William Bentinck","Lord Canning","Lord Cornwallis"],1,"Lord William Bentinck abolished Sati in 1829 through a legal regulation.","लॉर्ड विलियम बेंटिंक ने 1829 में कानूनी विनियमन द्वारा सती प्रथा समाप्त की थी।"],
+
+["The Permanent Settlement of Bengal was introduced in 1793 by:",["Warren Hastings","Lord Cornwallis","Lord Wellesley","Lord Curzon"],1,"Lord Cornwallis introduced the Permanent Settlement in Bengal in 1793.","लॉर्ड कॉर्नवालिस ने 1793 में बंगाल में स्थायी बंदोबस्त लागू किया था।"],
+
+["Who founded the Indian National Association in 1876?",["Surendranath Banerjee and Ananda Mohan Bose","Dadabhai Naoroji","A.O. Hume","Gopal Krishna Gokhale"],0,"Surendranath Banerjee and Ananda Mohan Bose founded the Indian National Association in 1876.","सुरेंद्रनाथ बनर्जी और आनंद मोहन बोस ने 1876 में इंडियन नेशनल एसोसिएशन की स्थापना की थी।"],
+
+["The Lucknow Pact was signed in which year?",["1905","1911","1916","1920"],2,"The Lucknow Pact of 1916 was an agreement between the Indian National Congress and the Muslim League.","1916 का लखनऊ समझौता भारतीय राष्ट्रीय कांग्रेस और मुस्लिम लीग के बीच हुआ था।"],
+
+["Which river is known as the Tsangpo in Tibet?",["Indus","Ganga","Brahmaputra","Sutlej"],2,"The Brahmaputra is known as the Yarlung Tsangpo in Tibet.","ब्रह्मपुत्र नदी को तिब्बत में यारलुंग त्सांगपो कहा जाता है।"],
+
+["Which Indian river crosses the Tropic of Cancer twice?",["Narmada","Mahi","Godavari","Krishna"],1,"The Mahi River crosses the Tropic of Cancer twice during its course.","माही नदी अपने प्रवाह के दौरान कर्क रेखा को दो बार पार करती है।"],
+
+["Which is the largest freshwater lake in India by surface area?",["Dal Lake","Wular Lake","Loktak Lake","Kolleru Lake"],1,"Wular Lake in Jammu and Kashmir is generally recognised as India's largest freshwater lake by surface area.","जम्मू-कश्मीर की वुलर झील क्षेत्रफल के आधार पर भारत की सबसे बड़ी मीठे पानी की झील मानी जाती है।"],
+
+["The Palghat Gap is located between which mountain ranges?",["Aravalli and Vindhya","Nilgiri and Anaimalai","Satpura and Vindhya","Pir Panjal and Zanskar"],1,"The Palghat Gap separates the Nilgiri Hills from the Anaimalai Hills in the Western Ghats.","पालघाट दर्रा पश्चिमी घाट में नीलगिरि और अन्नामलाई पहाड़ियों के बीच स्थित है।"],
+
+["Which type of rainfall is mainly associated with mountain barriers?",["Convectional","Cyclonic","Orographic","Frontal"],2,"Orographic rainfall occurs when moist air rises over mountains, cools and condenses.","पर्वतीय बाधाओं के कारण नम वायु ऊपर उठती है और संघनित होकर पर्वतीय वर्षा करती है।"],
+
+["Which soil is most suitable for the cultivation of cotton?",["Laterite soil","Black soil","Red soil","Mountain soil"],1,"Black soil has high moisture-retention capacity and is particularly suitable for cotton cultivation.","काली मिट्टी में नमी धारण करने की क्षमता अधिक होती है और यह कपास की खेती के लिए उपयुक्त है।"],
+
+["Which ocean current is responsible for the formation of the Grand Banks fishing grounds?",["Gulf Stream and Labrador Current","Kuroshio and Oyashio","Brazil and Benguela","Agulhas and Mozambique"],0,"The meeting of the warm Gulf Stream and cold Labrador Current favours rich fishing grounds near the Grand Banks.","गर्म गल्फ स्ट्रीम और ठंडी लैब्राडोर धारा के मिलने से ग्रैंड बैंक क्षेत्र में समृद्ध मत्स्य क्षेत्र बनता है।"],
+
+["Which of the following is the deepest ocean trench in the world?",["Java Trench","Tonga Trench","Mariana Trench","Puerto Rico Trench"],2,"The Mariana Trench in the western Pacific Ocean is the deepest known ocean trench.","पश्चिमी प्रशांत महासागर में स्थित मारियाना गर्त विश्व का सबसे गहरा ज्ञात महासागरीय गर्त है।"],
+
+["Which Indian state has the highest proportion of forest cover to its geographical area according to standard forest assessments?",["Madhya Pradesh","Mizoram","Arunachal Pradesh","Chhattisgarh"],1,"Mizoram has one of the highest proportions of forest cover relative to its geographical area.","मिजोरम के भौगोलिक क्षेत्रफल की तुलना में वनावरण का अनुपात भारत में सर्वाधिक में से एक है।"],
+
+["The Coriolis force is zero at the:",["North Pole","South Pole","Equator","Tropic of Cancer"],2,"The Coriolis force is zero at the Equator and increases towards the poles.","कोरिऑलिस बल भूमध्य रेखा पर शून्य होता है और ध्रुवों की ओर बढ़ता है।"]
+
+];
+
+let answers=Array(data.length).fill(null);
+let mode="test";
+let lang="en";
+let revealed=false;
+
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("test").style.display="block";
+ render();
+ window.scrollTo(0,0);
+}
+
+function setLang(value){
+ lang=value;
+ document.querySelector(".hero h1").textContent=
+ lang==="hi"?"सामान्य अध्ययन टेस्ट":"GENERAL STUDIES TEST";
+ document.querySelector(".hero p").textContent=
+ lang==="hi"?"मध्यम से उच्च स्तर":"Moderate to Advanced Level";
+}
+
+function render(){
+ let html="";
+ data.forEach((q,i)=>{
+  html+=`
+  <div class="question" id="q${i}">
+   <div class="qhead">
+    <span class="qno">Q${i+1}.</span>
+    <span class="level">Advanced</span>
+    <span class="level">Mixed GS</span>
+   </div>
+   <div class="qtext">${q[0]}</div>
+   ${q[1].map((op,j)=>`
+    <button class="option ${answers[i]===j?'selected':''}"
+     onclick="choose(${i},${j})">
+     (${String.fromCharCode(97+j)}) &nbsp; ${op}
+    </button>`).join("")}
+   <div class="explain" id="e${i}">
+    <b>Correct Answer:</b> ${q[1][q[2]]}<br>
+    <b>Explanation:</b> ${q[3]}<br>
+    <b>हिंदी व्याख्या:</b> ${q[4]}
+   </div>
+  </div>`;
+ });
+ document.getElementById("questions").innerHTML=html;
+ update();
+ if(revealed) showAnswers();
+}
+
+function choose(i,j){
+ if(revealed)return;
+ answers[i]=j;
+ if(mode==="practice"){
+  document.getElementById("e"+i).classList.add("show");
+  mark(i);
+ }
+ update();
+}
+
+function mark(i){
+ let q=data[i], card=document.getElementById("q"+i);
+ let buttons=card.querySelectorAll(".option");
+ buttons.forEach((b,j)=>{
+  b.classList.remove("correct","wrong");
+  if(j===q[2])b.classList.add("correct");
+  if(answers[i]===j && j!==q[2])b.classList.add("wrong");
+ });
+}
+
+function update(){
+ let attempted=answers.filter(a=>a!==null).length;
+ let correct=0,wrong=0;
+ answers.forEach((a,i)=>{
+  if(a===null)return;
+  if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("score").textContent=
+ `Attempted: ${attempted}/30 | Correct: ${correct} | Wrong: ${wrong} | Score: ${score.toFixed(2)}`;
+}
+
+function showAnswers(){
+ revealed=true;
+ data.forEach((q,i)=>{
+  mark(i);
+  document.getElementById("e"+i).classList.add("show");
+ });
+}
+
+function finish(){
+ showAnswers();
+ let correct=0,wrong=0,unattempted=0;
+ answers.forEach((a,i)=>{
+  if(a===null)unattempted++;
+  else if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("test").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").textContent="Your Score: "+score.toFixed(2)+" / 30";
+ document.getElementById("finalDetail").textContent=
+ `Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}`;
+ window.scrollTo(0,0);
+}
+
+function resetTest(){
+ answers=Array(data.length).fill(null);
+ revealed=false;
+ document.getElementById("result").style.display="none";
+ document.getElementById("welcome").style.display="block";
+ document.getElementById("test").style.display="none";
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
