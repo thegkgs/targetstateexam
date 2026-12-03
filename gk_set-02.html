@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f1f4f9;color:#172033}
+header{background:linear-gradient(120deg,#12305c,#075b79);color:white;padding:25px 5%}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{background:#f28b13;color:white;padding:15px;border-radius:50%;font-weight:bold}
+.brand h3{font-size:20px}
+.tag{font-size:13px;color:#ffd18c;margin-top:7px;letter-spacing:1px}
+.hero{margin-top:35px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d9e7f6;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.orange{background:#f28b13;color:white}
+.blue{background:#23466f;color:white}
+.white{background:white;color:#19385e;border:1px solid #ccd5e2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}
+.stat{background:#ffffff20;padding:15px;border-radius:10px}
+.stat b{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:13px;color:#dce8f5}
+main{max-width:950px;margin:20px auto;padding:0 12px}
+.intro,.question{background:white;border-radius:12px;padding:18px;margin-bottom:13px;box-shadow:0 2px 8px #0000000c}
+.intro{text-align:center;padding:35px 15px}
+.intro h2{color:#173b68;margin-bottom:15px}
+.question{border:1px solid #e1e6ed;border-left:4px solid #183c69}
+.qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qno{font-weight:bold;color:#173b68}
+.level{background:#fff1d9;color:#a65d00;padding:4px 8px;border-radius:12px;font-size:11px}
+.qtext{font-weight:bold;line-height:1.6;margin-bottom:12px}
+.option{display:block;width:100%;text-align:left;background:#f7f8fb;border:1px solid #dce2eb;margin:7px 0;padding:11px;border-radius:7px;font-weight:normal;color:#263449}
+.option.selected{border:1px solid #e98a12;background:#fff2dc}
+.option.correct{background:#dcfce7;border-color:#22a35a}
+.option.wrong{background:#fee2e2;border-color:#dc4444}
+.explain{display:none;background:#edf5ff;padding:12px;margin-top:10px;border-radius:7px;line-height:1.6;font-size:14px}
+.explain.show{display:block}
+.toolbar{background:white;padding:12px;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px}
+.small{font-size:13px;color:#334155}
+footer{text-align:center;padding:25px;color:#64748b;line-height:2}
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:23px}
+ .brand h3{font-size:16px}
+ .intro{padding:25px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div style="display:flex;gap:12px;align-items:center">
+   <div class="logo">TSE</div>
+   <div>
+    <h3>TARGET STATE EXAM</h3>
+    <div class="tag">RISE | REVISE | SUCCEED</div>
+   </div>
+  </div>
+  <div style="font-size:42px;font-weight:bold;color:#ff941c">02</div>
+ </div>
+
+ <div class="hero">
+  <h1>GENERAL STUDIES TEST</h1>
+  <p>Moderate to Advanced Level</p>
+  <div class="tag">RISE | REVISE | SUCCEED</div>
+
+  <div class="controls">
+   <button class="orange" onclick="setLang('en')">ENGLISH</button>
+   <button class="blue" onclick="setLang('hi')">हिंदी</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><b>30</b><span>Questions</span></div>
+   <div class="stat"><b>20 Sec</b><span>Per Question</span></div>
+   <div class="stat"><b>+1</b><span>Correct</span></div>
+   <div class="stat"><b>-0.25</b><span>Wrong</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="intro" id="welcome">
+  <h2>GS CHALLENGE 2026</h2>
+  <h3 style="margin:15px">30 Questions | Moderate to Advanced</h3>
+  <p style="margin:12px">Practice GK, GS, Current Affairs & Computer Science.</p>
+  <p style="margin:12px">Correct: +1 | Wrong: -0.25 | Unattempted: 0</p>
+  <br>
+  <button class="orange" onclick="start()">START TEST</button>
+ </section>
+
+ <section id="test" style="display:none">
+  <div class="toolbar">
+   <div>
+    <button class="white" onclick="mode='test';update()">Test</button>
+    <button class="blue" onclick="mode='practice';update()">Practice</button>
+   </div>
+   <div class="small" id="score">Attempted: 0/30 | Correct: 0 | Wrong: 0 | Score: 0</div>
+  </div>
+
+  <div class="toolbar">
+   <button class="white" onclick="showAnswers()">Show All Answers</button>
+   <button class="white" onclick="resetTest()">Reset</button>
+   <button class="orange" onclick="finish()">Submit Test</button>
+  </div>
+
+  <div id="questions"></div>
+ </section>
+
+ <section id="result" class="intro" style="display:none">
+  <h2>TEST RESULT</h2>
+  <h3 id="finalScore"></h3>
+  <p id="finalDetail" style="margin:15px"></p>
+  <button class="orange" onclick="resetTest()">RESTART TEST</button>
+ </section>
+</main>
+
+<footer>
+ <b>TARGET STATE EXAM</b><br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+    TARGET STATE EXAM
+</a>
+ RISE | REVISE | SUCCEED<br>
+ GK | GS | Current Affairs | Computer<br>
+ © 2026 TARGET STATE EXAM
+</footer>
+
+<script>
+const data=[
+["Which Harappan site provides evidence of a ploughed agricultural field?",["Harappa","Kalibangan","Lothal","Dholavira"],1,"Evidence of a ploughed field was discovered at Kalibangan in Rajasthan.","राजस्थान के कालीबंगा से जुते हुए खेत के प्रमाण मिले हैं।"],
+
+["The term 'Gavishthi' in the Rigvedic period was associated with:",["Agriculture","Search for cows or cattle raid","Religious sacrifice","Trade"],1,"Gavishthi literally referred to the search for cows and was associated with cattle raids.","गविष्टि का संबंध गायों की खोज तथा पशुधन के लिए होने वाले संघर्ष से था।"],
+
+["Which Harappan site is famous for its sophisticated water management system?",["Rakhigarhi","Dholavira","Banawali","Chanhudaro"],1,"Dholavira is renowned for its elaborate reservoirs and water conservation system.","धोलावीरा अपनी उन्नत जल संचयन एवं जल प्रबंधन प्रणाली के लिए प्रसिद्ध है।"],
+
+["Who was the author of the ancient Indian text 'Indica'?",["Megasthenes","Fa-Hien","Xuanzang","Pliny"],0,"Megasthenes wrote Indica based on his observations of the Mauryan Empire.","मेगस्थनीज ने मौर्य साम्राज्य के अपने अनुभवों के आधार पर इंडिका लिखी थी।"],
+
+["Which Ashokan inscription mentions the appointment of Dhamma Mahamatras?",["Major Rock Edict V","Major Rock Edict XIII","Pillar Edict VII","Minor Rock Edict I"],0,"Major Rock Edict V mentions the appointment of Dhamma Mahamatras.","प्रमुख शिलालेख V में धम्म महामात्रों की नियुक्ति का उल्लेख मिलता है।"],
+
+["The famous Hathigumpha inscription is associated with which ruler?",["Ashoka","Kharavela","Rudradaman","Pushyamitra Shunga"],1,"The Hathigumpha inscription in Odisha records the achievements of Kharavela.","ओडिशा का हाथीगुम्फा अभिलेख शासक खारवेल की उपलब्धियों का वर्णन करता है।"],
+
+["Which Buddhist council is traditionally associated with Kanishka?",["First","Second","Third","Fourth"],3,"The Fourth Buddhist Council is traditionally associated with Kanishka and Kashmir.","चतुर्थ बौद्ध संगीति परंपरागत रूप से कनिष्क और कश्मीर से संबंधित है।"],
+
+["The Allahabad Pillar inscription of Samudragupta was composed by:",["Banabhatta","Harishena","Kalidasa","Vishakhadatta"],1,"Harishena composed the Prayaga Prashasti describing Samudragupta's achievements.","हरिषेण ने प्रयाग प्रशस्ति की रचना की, जिसमें समुद्रगुप्त की उपलब्धियों का वर्णन है।"],
+
+["Which Gupta ruler issued the largest number of gold coins?",["Chandragupta I","Samudragupta","Kumaragupta I","Skandagupta"],1,"Samudragupta issued numerous gold coins depicting different aspects of his personality and achievements.","समुद्रगुप्त ने अपनी उपलब्धियों एवं विभिन्न रूपों को दर्शाने वाले अनेक स्वर्ण सिक्के जारी किए।"],
+
+["The ancient university of Valabhi was located in present-day:",["Bihar","Gujarat","Uttar Pradesh","Madhya Pradesh"],1,"Valabhi was an important centre of Buddhist and secular learning in present-day Gujarat.","वल्लभी वर्तमान गुजरात में स्थित बौद्ध एवं अन्य शिक्षा का प्रमुख केंद्र था।"],
+
+["Who was the author of 'Rajatarangini'?",["Bilhana","Kalhana","Somadeva","Kshemendra"],1,"Kalhana composed Rajatarangini in the 12th century, documenting the history of Kashmir.","कल्हण ने 12वीं शताब्दी में राजतरंगिणी की रचना की, जिसमें कश्मीर का इतिहास वर्णित है।"],
+
+["The Uttaramerur inscriptions provide detailed information about:",["Mauryan taxation","Chola village administration","Gupta military system","Mughal Mansabdari"],1,"Uttaramerur inscriptions describe the functioning and selection procedures of Chola village assemblies.","उत्तरमेरूर अभिलेख चोलकालीन ग्राम सभाओं की व्यवस्था एवं चयन प्रक्रिया की जानकारी देते हैं।"],
+
+["Which Chola ruler conquered the Srivijaya kingdom?",["Rajaraja I","Rajendra I","Kulottunga I","Aditya I"],1,"Rajendra Chola I led a naval expedition against Srivijaya in Southeast Asia.","राजेंद्र चोल प्रथम ने दक्षिण-पूर्व एशिया के श्रीविजय साम्राज्य के विरुद्ध नौसैनिक अभियान किया था।"],
+
+["The 'Kitab-ul-Hind' was written by:",["Al-Masudi","Al-Biruni","Ibn Battuta","Amir Khusrau"],1,"Al-Biruni wrote Kitab-ul-Hind, an important account of Indian society, religion and knowledge.","अल-बिरूनी ने किताब-उल-हिंद लिखी, जिसमें भारतीय समाज, धर्म एवं ज्ञान का वर्णन है।"],
+
+["Which Delhi Sultan introduced the token currency experiment?",["Alauddin Khalji","Muhammad bin Tughlaq","Firoz Shah Tughlaq","Iltutmish"],1,"Muhammad bin Tughlaq introduced token currency using copper and brass coins.","मुहम्मद बिन तुगलक ने तांबे एवं पीतल के सिक्कों के रूप में सांकेतिक मुद्रा शुरू की थी।"],
+
+["The market control policy of Alauddin Khalji was primarily supervised by:",["Diwan-i-Arz","Diwan-i-Riyasat","Diwan-i-Insha","Diwan-i-Kohi"],1,"Diwan-i-Riyasat was responsible for implementing market regulations and controls.","दीवान-ए-रियासत बाजार नियंत्रण एवं विनियमों को लागू करने के लिए जिम्मेदार था।"],
+
+["Who founded the Vijayanagara Empire in 1336?",["Harihara and Bukka","Krishnadevaraya and Achyuta","Devaraya I and II","Saluva and Tuluva"],0,"Harihara and Bukka founded the Vijayanagara Empire in 1336.","हरिहर और बुक्का ने 1336 में विजयनगर साम्राज्य की स्थापना की थी।"],
+
+["The Battle of Talikota was fought in:",["1526","1556","1565","1576"],2,"The Battle of Talikota was fought in 1565 and severely weakened the Vijayanagara Empire.","तालिकोटा का युद्ध 1565 में हुआ, जिसने विजयनगर साम्राज्य को गंभीर रूप से कमजोर कर दिया।"],
+
+["Who introduced the Mansabdari system in the Mughal Empire?",["Babur","Humayun","Akbar","Jahangir"],2,"Akbar systematically organised the Mansabdari system to regulate military and administrative services.","अकबर ने सैन्य एवं प्रशासनिक सेवाओं को व्यवस्थित करने के लिए मनसबदारी व्यवस्था विकसित की।"],
+
+["The Mughal revenue system known as Dahsala was associated with:",["Bairam Khan","Raja Todar Mal","Abul Fazl","Birbal"],1,"Raja Todar Mal developed the Dahsala system based on the average produce and prices of ten years.","राजा टोडरमल ने दस वर्षों की औसत उपज एवं कीमतों के आधार पर दहसाला व्यवस्था विकसित की।"],
+
+["Which strait separates Asia from North America?",["Malacca Strait","Bering Strait","Gibraltar Strait","Hormuz Strait"],1,"The Bering Strait separates the Asian and North American continents.","बेरिंग जलडमरूमध्य एशिया और उत्तरी अमेरिका को अलग करता है।"],
+
+["Which river has the largest drainage basin in Peninsular India?",["Krishna","Godavari","Kaveri","Mahanadi"],1,"The Godavari has the largest drainage basin among the Peninsular rivers of India.","गोदावरी का अपवाह क्षेत्र प्रायद्वीपीय भारत की नदियों में सबसे बड़ा है।"],
+
+["The Narmada River flows through which type of valley?",["Glacial valley","Rift valley","U-shaped valley","Dendritic valley"],1,"The Narmada flows westward through a rift valley between the Vindhya and Satpura ranges.","नर्मदा विंध्य और सतपुड़ा पर्वत श्रेणियों के बीच भ्रंश घाटी से पश्चिम की ओर बहती है।"],
+
+["Which of the following is an example of a cold ocean current?",["Gulf Stream","Kuroshio Current","Labrador Current","Brazil Current"],2,"The Labrador Current is a cold ocean current flowing southward in the North Atlantic.","लैब्राडोर धारा उत्तरी अटलांटिक महासागर में दक्षिण की ओर बहने वाली ठंडी महासागरीय धारा है।"],
+
+["The phenomenon of El Nino is associated with the warming of:",["Western Indian Ocean","Central and Eastern Equatorial Pacific","North Atlantic Ocean","Southern Indian Ocean"],1,"El Nino involves abnormal warming of surface waters in the central and eastern equatorial Pacific Ocean.","एल नीनो मध्य एवं पूर्वी भूमध्यरेखीय प्रशांत महासागर के सतही जल के असामान्य गर्म होने से संबंधित है।"],
+
+["Which Indian state has the largest coastline?",["Tamil Nadu","Andhra Pradesh","Gujarat","Maharashtra"],2,"Gujarat has the longest coastline among Indian states.","भारतीय राज्यों में गुजरात की समुद्री तटरेखा सबसे लंबी है।"],
+
+["Black soil in India is primarily derived from:",["Granite","Basaltic lava","Sandstone","Limestone"],1,"Black soil is largely formed from the weathering of basaltic lava rocks of the Deccan Trap.","काली मिट्टी मुख्यतः दक्कन ट्रैप की बेसाल्टिक लावा चट्टानों के अपक्षय से बनी है।"],
+
+["Which pass connects Srinagar with Leh?",["Nathu La","Zoji La","Shipki La","Bomdi La"],1,"Zoji La connects the Kashmir Valley with Ladakh and lies on the Srinagar-Leh route.","जोजिला दर्रा कश्मीर घाटी को लद्दाख से जोड़ता है और श्रीनगर-लेह मार्ग पर स्थित है।"],
+
+["The rain shadow region of the Western Ghats is mainly located in:",["Konkan coast","Western coastal plain","Deccan Plateau","Malabar coast"],2,"The Deccan Plateau lies in the rain shadow of the Western Ghats, especially in its eastern interior.","दक्कन का पठार पश्चिमी घाट के वर्षाछाया क्षेत्र में स्थित है, विशेषकर इसके पूर्वी आंतरिक भाग में।"],
+
+["Which layer of the atmosphere contains the maximum concentration of ozone?",["Troposphere","Stratosphere","Mesosphere","Exosphere"],1,"The stratosphere contains the ozone layer, which absorbs much of the Sun's harmful ultraviolet radiation.","समताप मंडल में ओजोन परत पाई जाती है, जो सूर्य की अधिकांश हानिकारक पराबैंगनी किरणों को अवशोषित करती है।"]
+
+];
+
+let answers=Array(data.length).fill(null);
+let mode="test";
+let lang="en";
+let revealed=false;
+
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("test").style.display="block";
+ render();
+ window.scrollTo(0,0);
+}
+
+function setLang(value){
+ lang=value;
+ document.querySelector(".hero h1").textContent=
+ lang==="hi"?"सामान्य अध्ययन टेस्ट":"GENERAL STUDIES TEST";
+ document.querySelector(".hero p").textContent=
+ lang==="hi"?"मध्यम से उच्च स्तर":"Moderate to Advanced Level";
+}
+
+function render(){
+ let html="";
+ data.forEach((q,i)=>{
+  html+=`
+  <div class="question" id="q${i}">
+   <div class="qhead">
+    <span class="qno">Q${i+1}.</span>
+    <span class="level">Advanced</span>
+    <span class="level">Mixed GS</span>
+   </div>
+   <div class="qtext">${q[0]}</div>
+   ${q[1].map((op,j)=>`
+    <button class="option ${answers[i]===j?'selected':''}"
+     onclick="choose(${i},${j})">
+     (${String.fromCharCode(97+j)}) &nbsp; ${op}
+    </button>`).join("")}
+   <div class="explain" id="e${i}">
+    <b>Correct Answer:</b> ${q[1][q[2]]}<br>
+    <b>Explanation:</b> ${q[3]}<br>
+    <b>हिंदी व्याख्या:</b> ${q[4]}
+   </div>
+  </div>`;
+ });
+ document.getElementById("questions").innerHTML=html;
+ update();
+ if(revealed) showAnswers();
+}
+
+function choose(i,j){
+ if(revealed)return;
+ answers[i]=j;
+ if(mode==="practice"){
+  document.getElementById("e"+i).classList.add("show");
+  mark(i);
+ }
+ update();
+}
+
+function mark(i){
+ let q=data[i], card=document.getElementById("q"+i);
+ let buttons=card.querySelectorAll(".option");
+ buttons.forEach((b,j)=>{
+  b.classList.remove("correct","wrong");
+  if(j===q[2])b.classList.add("correct");
+  if(answers[i]===j && j!==q[2])b.classList.add("wrong");
+ });
+}
+
+function update(){
+ let attempted=answers.filter(a=>a!==null).length;
+ let correct=0,wrong=0;
+ answers.forEach((a,i)=>{
+  if(a===null)return;
+  if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("score").textContent=
+ `Attempted: ${attempted}/30 | Correct: ${correct} | Wrong: ${wrong} | Score: ${score.toFixed(2)}`;
+}
+
+function showAnswers(){
+ revealed=true;
+ data.forEach((q,i)=>{
+  mark(i);
+  document.getElementById("e"+i).classList.add("show");
+ });
+}
+
+function finish(){
+ showAnswers();
+ let correct=0,wrong=0,unattempted=0;
+ answers.forEach((a,i)=>{
+  if(a===null)unattempted++;
+  else if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("test").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").textContent="Your Score: "+score.toFixed(2)+" / 30";
+ document.getElementById("finalDetail").textContent=
+ `Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}`;
+ window.scrollTo(0,0);
+}
+
+function resetTest(){
+ answers=Array(data.length).fill(null);
+ revealed=false;
+ document.getElementById("result").style.display="none";
+ document.getElementById("welcome").style.display="block";
+ document.getElementById("test").style.display="none";
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
