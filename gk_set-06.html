@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f1f4f9;color:#172033}
+header{background:linear-gradient(120deg,#12305c,#075b79);color:white;padding:25px 5%}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{background:#f28b13;color:white;padding:15px;border-radius:50%;font-weight:bold}
+.brand h3{font-size:20px}
+.tag{font-size:13px;color:#ffd18c;margin-top:7px;letter-spacing:1px}
+.hero{margin-top:35px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d9e7f6;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.orange{background:#f28b13;color:white}
+.blue{background:#23466f;color:white}
+.white{background:white;color:#19385e;border:1px solid #ccd5e2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}
+.stat{background:#ffffff20;padding:15px;border-radius:10px}
+.stat b{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:13px;color:#dce8f5}
+main{max-width:950px;margin:20px auto;padding:0 12px}
+.intro,.question{background:white;border-radius:12px;padding:18px;margin-bottom:13px;box-shadow:0 2px 8px #0000000c}
+.intro{text-align:center;padding:35px 15px}
+.intro h2{color:#173b68;margin-bottom:15px}
+.question{border:1px solid #e1e6ed;border-left:4px solid #183c69}
+.qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qno{font-weight:bold;color:#173b68}
+.level{background:#fff1d9;color:#a65d00;padding:4px 8px;border-radius:12px;font-size:11px}
+.qtext{font-weight:bold;line-height:1.6;margin-bottom:12px}
+.option{display:block;width:100%;text-align:left;background:#f7f8fb;border:1px solid #dce2eb;margin:7px 0;padding:11px;border-radius:7px;font-weight:normal;color:#263449}
+.option.selected{border:1px solid #e98a12;background:#fff2dc}
+.option.correct{background:#dcfce7;border-color:#22a35a}
+.option.wrong{background:#fee2e2;border-color:#dc4444}
+.explain{display:none;background:#edf5ff;padding:12px;margin-top:10px;border-radius:7px;line-height:1.6;font-size:14px}
+.explain.show{display:block}
+.toolbar{background:white;padding:12px;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px}
+.small{font-size:13px;color:#334155}
+footer{text-align:center;padding:25px;color:#64748b;line-height:2}
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:23px}
+ .brand h3{font-size:16px}
+ .intro{padding:25px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div style="display:flex;gap:12px;align-items:center">
+   <div class="logo">TSE</div>
+   <div>
+    <h3>TARGET STATE EXAM</h3>
+    <div class="tag">RISE | REVISE | SUCCEED</div>
+   </div>
+  </div>
+  <div style="font-size:42px;font-weight:bold;color:#ff941c">06</div>
+ </div>
+
+ <div class="hero">
+  <h1>GENERAL STUDIES TEST</h1>
+  <p>Moderate to Advanced Level</p>
+  <div class="tag">RISE | REVISE | SUCCEED</div>
+
+  <div class="controls">
+   <button class="orange" onclick="setLang('en')">ENGLISH</button>
+   <button class="blue" onclick="setLang('hi')">हिंदी</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><b>30</b><span>Questions</span></div>
+   <div class="stat"><b>20 Sec</b><span>Per Question</span></div>
+   <div class="stat"><b>+1</b><span>Correct</span></div>
+   <div class="stat"><b>-0.25</b><span>Wrong</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="intro" id="welcome">
+  <h2>GS CHALLENGE 2026</h2>
+  <h3 style="margin:15px">30 Questions | Moderate to Advanced</h3>
+  <p style="margin:12px">Practice GK, GS, Current Affairs & Computer Science.</p>
+  <p style="margin:12px">Correct: +1 | Wrong: -0.25 | Unattempted: 0</p>
+  <br>
+  <button class="orange" onclick="start()">START TEST</button>
+ </section>
+
+ <section id="test" style="display:none">
+  <div class="toolbar">
+   <div>
+    <button class="white" onclick="mode='test';update()">Test</button>
+    <button class="blue" onclick="mode='practice';update()">Practice</button>
+   </div>
+   <div class="small" id="score">Attempted: 0/30 | Correct: 0 | Wrong: 0 | Score: 0</div>
+  </div>
+
+  <div class="toolbar">
+   <button class="white" onclick="showAnswers()">Show All Answers</button>
+   <button class="white" onclick="resetTest()">Reset</button>
+   <button class="orange" onclick="finish()">Submit Test</button>
+  </div>
+
+  <div id="questions"></div>
+ </section>
+
+ <section id="result" class="intro" style="display:none">
+  <h2>TEST RESULT</h2>
+  <h3 id="finalScore"></h3>
+  <p id="finalDetail" style="margin:15px"></p>
+  <button class="orange" onclick="resetTest()">RESTART TEST</button>
+ </section>
+</main>
+
+<footer>
+ <b>TARGET STATE EXAM</b><br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+    TARGET STATE EXAM
+</a>
+ RISE | REVISE | SUCCEED<br>
+ GK | GS | Current Affairs | Computer<br>
+ © 2026 TARGET STATE EXAM
+</footer>
+
+<script>
+const data=[
+["Consider the following statements:\n1. Mehrgarh is located in Balochistan.\n2. Burzahom is known for its pit-dwellings.\n3. Daimabad is located in Gujarat.\nWhich of the statements given above are correct?",["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],0,"Daimabad, a Chalcolithic site known for bronze finds, is in Maharashtra, not Gujarat.","ताम्र-पाषाणकालीन स्थल दैमाबाद (कांस्य वस्तुओं के लिए प्रसिद्ध) महाराष्ट्र में है, गुजरात में नहीं।"],
+
+["Consider the following statements:\n1. The First Jain Council was held at Pataliputra under Sthulabhadra.\n2. Mahavira attained Kaivalya (omniscience) at Pavapuri.\n3. The Second Jain Council was held at Vallabhi.\nWhich of the statements given above are correct?",["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],2,"Mahavira attained Kaivalya at Jrimbhikagrama on the bank of the Rijupalika; Pavapuri is where he attained nirvana.","महावीर को कैवल्य ऋजुपालिका नदी के तट पर जृम्भिकग्राम में मिला था; पावापुरी में उन्हें निर्वाण प्राप्त हुआ।"],
+
+["Which of the following is NOT one of the Five Great Epics of Tamil literature?",["Silappadikaram","Manimekalai","Tirukkural","Jivaka Chintamani"],2,"Tirukkural is a work of couplets on ethics, not an epic; the five epics are Silappadikaram, Manimekalai, Jivaka Chintamani, Valayapathi and Kundalakesi.","तिरुक्कुरल नैतिकता पर दोहों की रचना है, महाकाव्य नहीं; पाँच महाकाव्य हैं: शिलप्पदिकारम्, मणिमेकलै, जीवक चिंतामणि, वलयापति और कुंडलकेशी।"],
+
+["The Shore Temple at Mamallapuram was built by:",["Narasimhavarman II (Rajasimha)","Mahendravarman I","Narasimhavarman I","Nandivarman II"],0,"The Shore Temple was built by the Pallava king Narasimhavarman II (Rajasimha); the rathas were built earlier under Narasimhavarman I.","तटीय मंदिर पल्लव राजा नरसिंहवर्मन द्वितीय (राजसिंह) ने बनवाया था; रथ मंदिर नरसिंहवर्मन प्रथम के काल में बने थे।"],
+
+["The Kailasa Temple at Ellora was built by the Rashtrakuta ruler:",["Dantidurga","Krishna I","Amoghavarsha I","Govinda III"],1,"Krishna I commissioned the rock-cut Kailasa Temple at Ellora.","कृष्ण प्रथम ने एलोरा का चट्टान काटकर बना कैलास मंदिर बनवाया था।"],
+
+["Assertion (A): The Chola Empire had a well-developed system of local self-government.\nReason (R): The Chola empire was divided into Mandalams, which were further divided into Valanadus and Nadus.\nChoose the correct answer:",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],1,"Both are true, but the administrative divisions do not explain the local self-government (sabha and ur assemblies).","दोनों कथन सत्य हैं, पर प्रशासनिक विभाजन स्थानीय स्वशासन (सभा और उर) की व्याख्या नहीं करते।"],
+
+["Consider the following statements:\n1. The Qutb Minar was completed by Iltutmish.\n2. Tughlaqabad was built by Muhammad bin Tughlaq.\n3. The Alai Darwaza was built by Alauddin Khalji.\nWhich of the statements given above are correct?",["1 and 2 only","1 and 3 only","2 and 3 only","1, 2 and 3"],1,"Tughlaqabad was founded by Ghiyasuddin Tughlaq, not Muhammad bin Tughlaq.","तुगलकाबाद की स्थापना गयासुद्दीन तुगलक ने की थी, मुहम्मद बिन तुगलक ने नहीं।"],
+
+["Consider the following statements about Vijayanagara:\n1. Krishnadevaraya composed the Telugu work Amuktamalyada.\n2. The Battle of Talikota was fought in 1565.\n3. Krishnadevaraya's court was adorned by the Ashtadiggajas.\n4. The empire was founded by Devaraya I.\nWhich of the statements given above are correct?",["1, 2 and 3 only","1 and 2 only","2 and 3 only","1, 2, 3 and 4"],0,"Vijayanagara was founded in 1336 by Harihara I and Bukka I, not Devaraya I.","विजयनगर की स्थापना 1336 में हरिहर प्रथम और बुक्का प्रथम ने की थी, देवराय प्रथम ने नहीं।"],
+
+["Aurangzeb re-imposed Jizya in which year?",["1658","1669","1679","1687"],2,"Aurangzeb re-imposed Jizya in 1679; the order to destroy some temples came in 1669.","औरंगज़ेब ने 1679 में जज़िया पुनः लागू किया; कुछ मंदिरों को तोड़ने का आदेश 1669 में आया था।"],
+
+["Which Sikh Guru was executed on the orders of the Mughal emperor Jahangir?",["Guru Arjan Dev","Guru Tegh Bahadur","Guru Hargobind","Guru Ram Das"],0,"Guru Arjan Dev, who compiled the Adi Granth, was executed in 1606 under Jahangir; Guru Tegh Bahadur was executed under Aurangzeb.","आदि ग्रंथ का संकलन करने वाले गुरु अर्जन देव को 1606 में जहाँगीर के आदेश पर मृत्युदंड दिया गया; गुरु तेग बहादुर को औरंगज़ेब ने।"],
+
+["Consider the following statements:\n1. Raja Ram Mohan Roy founded the Brahmo Samaj in 1828.\n2. The Prarthana Samaj was founded by Keshab Chandra Sen.\n3. The Ramakrishna Mission was founded by Vivekananda in 1897.\n4. The Satyashodhak Samaj was founded by Jyotiba Phule in 1873.\nWhich of the statements given above are correct?",["1, 2 and 3 only","1, 3 and 4 only","2, 3 and 4 only","1, 2, 3 and 4"],1,"The Prarthana Samaj (1867) was founded by Atmaram Pandurang; Keshab Chandra Sen was associated with the Brahmo Samaj.","प्रार्थना समाज (1867) की स्थापना आत्माराम पांडुरंग ने की थी; केशवचंद्र सेन ब्रह्म समाज से जुड़े थे।"],
+
+["Which princely state was the first to be annexed by Lord Dalhousie under the Doctrine of Lapse?",["Jaitpur","Satara","Sambalpur","Jhansi"],1,"Satara was annexed in 1848, the first under the Doctrine of Lapse; Jhansi followed in 1853.","सतारा का 1848 में विलय हुआ, जो व्यपगत सिद्धांत के तहत पहला था; झाँसी का 1853 में हुआ।"],
+
+["Which one of the following Viceroy–event pairs is NOT correctly matched?",["Lytton – Vernacular Press Act, 1878","Ripon – Local Self-Government Resolution, 1882","Dufferin – Indian Councils Act, 1892","Curzon – Indian Universities Act, 1904"],2,"The Indian Councils Act of 1892 was passed under Lord Lansdowne, not Dufferin.","1892 का भारतीय परिषद अधिनियम लॉर्ड लैंसडाउन के काल में पारित हुआ था, डफरिन के नहीं।"],
+
+["Who presided over the Lucknow session of the Indian National Congress in 1916?",["Ambica Charan Mazumdar","Annie Besant","Madan Mohan Malaviya","Bal Gangadhar Tilak"],0,"Ambica Charan Mazumdar presided over the 1916 Lucknow session, where the Lucknow Pact was signed.","1916 के लखनऊ अधिवेशन की अध्यक्षता अंबिका चरण मजूमदार ने की थी, जिसमें लखनऊ समझौता हुआ।"],
+
+["Arrange the following in chronological order:\nA. Poona Pact\nB. August Offer\nC. Gandhi–Irwin Pact\nD. Dandi March",["D, A, C, B","D, C, A, B","C, D, A, B","D, C, B, A"],1,"Dandi March (1930), Gandhi–Irwin Pact (1931), Poona Pact (1932), August Offer (1940).","दांडी मार्च (1930), गांधी-इरविन समझौता (1931), पूना समझौता (1932), अगस्त प्रस्ताव (1940)।"],
+
+["The Gateway of India in Mumbai was designed by:",["Edwin Lutyens","George Wittet","Herbert Baker","Robert Chisholm"],1,"George Wittet designed the Gateway of India, built to commemorate the visit of George V and Queen Mary in 1911.","गेटवे ऑफ इंडिया का डिज़ाइन जॉर्ज विटेट ने बनाया था, जो 1911 में जॉर्ज पंचम और रानी मेरी की यात्रा की स्मृति में बना।"],
+
+["Which of the following dance forms was given classical status in 2000?",["Odissi","Kathak","Manipuri","Sattriya"],3,"Sattriya, the dance-drama tradition of Assam, was recognised as a classical dance by the Sangeet Natak Akademi in 2000.","असम की नृत्य-नाट्य परंपरा सत्त्रिया को संगीत नाटक अकादमी ने 2000 में शास्त्रीय नृत्य का दर्जा दिया।"],
+
+["Which pair of Indian rivers flows through rift valleys?",["Narmada and Tapi","Godavari and Krishna","Mahanadi and Brahmani","Kaveri and Vaigai"],0,"The Narmada and Tapi flow westward through rift valleys and form estuaries instead of deltas.","नर्मदा और तापी भ्रंश घाटियों में पश्चिम की ओर बहती हैं और डेल्टा की जगह ज्वारनदमुख बनाती हैं।"],
+
+["Anamudi, the highest peak of the Western Ghats and peninsular India, is located in which hills?",["Nilgiri Hills","Anaimalai Hills","Cardamom Hills","Palani Hills"],1,"Anamudi (about 2,695 m) lies in the Anaimalai Hills in Kerala.","अनाईमुडी (लगभग 2,695 मी.) केरल में अन्नामलाई पहाड़ियों में स्थित है।"],
+
+["Consider the following statements:\n1. The Loo is a hot, dry wind blowing over the northern plains in summer.\n2. Kal Baisakhi is a pre-monsoon thunderstorm in West Bengal.\n3. Mango showers occur in Himachal Pradesh in winter.\nWhich of the statements given above are correct?",["2 and 3 only","1 and 3 only","1 and 2 only","1, 2 and 3"],2,"Mango showers are pre-monsoon showers in Kerala and Karnataka, not winter showers in Himachal Pradesh.","आम्र वर्षा केरल और कर्नाटक में मानसून-पूर्व वर्षा है, हिमाचल प्रदेश में शीतकालीन वर्षा नहीं।"],
+
+["Which Indian state shares the longest international border with Bangladesh?",["Assam","West Bengal","Tripura","Meghalaya"],1,"West Bengal shares the longest border with Bangladesh, roughly 2,200 km.","पश्चिम बंगाल की बांग्लादेश से सबसे लंबी सीमा (लगभग 2,200 किमी) है।"],
+
+["Assertion (A): Mumbai receives heavy rainfall during the south-west monsoon.\nReason (R): The Western Ghats act as an orographic barrier to the moisture-laden monsoon winds.\nChoose the correct answer:",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],0,"Moist winds rise over the Western Ghats, cool and condense, giving heavy rain on the windward side.","नम पवनें पश्चिमी घाट पर चढ़कर ठंडी होती और संघनित होती हैं, जिससे वायुमुखी ढाल पर भारी वर्षा होती है।"],
+
+["Which is the deepest lake in the world?",["Lake Tanganyika","Lake Baikal","Lake Superior","Caspian Sea"],1,"Lake Baikal in Russia is the deepest lake, with a maximum depth of about 1,642 m.","रूस की बैकाल झील विश्व की सबसे गहरी झील है, जिसकी अधिकतम गहराई लगभग 1,642 मी. है।"],
+
+["Which of the following countries is NOT crossed by the Tropic of Capricorn?",["Paraguay","Bolivia","Botswana","Madagascar"],1,"The Tropic of Capricorn passes through Paraguay, Botswana and Madagascar but not Bolivia.","मकर रेखा पैराग्वे, बोत्सवाना और मेडागास्कर से गुजरती है, बोलीविया से नहीं।"],
+
+["Who was the first Indian woman to be elected President of the Indian National Congress?",["Annie Besant","Sarojini Naidu","Nellie Sengupta","Sucheta Kripalani"],1,"Sarojini Naidu presided over the 1925 Kanpur session; Annie Besant (1917) was not Indian-born.","सरोजिनी नायडू ने 1925 के कानपुर अधिवेशन की अध्यक्षता की; एनी बेसेंट (1917) भारतीय मूल की नहीं थीं।"],
+
+["Which of the following is NOT a greenhouse gas?",["Methane","Nitrous oxide","Argon","Water vapour"],2,"Argon is an inert gas that does not absorb infrared radiation.","आर्गन एक अक्रिय गैस है जो अवरक्त विकिरण को अवशोषित नहीं करती।"],
+
+["The normal pH of human blood is approximately:",["6.4","7.0","7.4","8.4"],2,"Human blood is slightly alkaline, with a pH of about 7.35 to 7.45.","मानव रक्त हल्का क्षारीय होता है, जिसका pH लगभग 7.35 से 7.45 होता है।"],
+
+["Which part of the human brain mainly controls balance and posture?",["Cerebrum","Cerebellum","Medulla oblongata","Hypothalamus"],1,"The cerebellum coordinates voluntary movement, balance and posture.","अनुमस्तिष्क (सेरिबेलम) ऐच्छिक गति, संतुलन और शारीरिक मुद्रा का समन्वय करता है।"],
+
+["Which was the first Indian satellite launched into space?",["Aryabhata","Bhaskara","Rohini","INSAT-1A"],0,"Aryabhata was launched on 19 April 1975 with the help of a Soviet launch vehicle.","आर्यभट्ट 19 अप्रैल 1975 को सोवियत प्रक्षेपण यान की सहायता से छोड़ा गया था।"],
+
+["Which city hosted the first Asian Games in 1951?",["Tokyo","New Delhi","Bangkok","Manila"],1,"The first Asian Games were held in New Delhi in 1951.","पहले एशियाई खेल 1951 में नई दिल्ली में आयोजित हुए थे।"]
+];
+let answers=Array(data.length).fill(null);
+let mode="test";
+let lang="en";
+let revealed=false;
+
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("test").style.display="block";
+ render();
+ window.scrollTo(0,0);
+}
+
+function setLang(value){
+ lang=value;
+ document.querySelector(".hero h1").textContent=
+ lang==="hi"?"सामान्य अध्ययन टेस्ट":"GENERAL STUDIES TEST";
+ document.querySelector(".hero p").textContent=
+ lang==="hi"?"मध्यम से उच्च स्तर":"Moderate to Advanced Level";
+}
+
+function render(){
+ let html="";
+ data.forEach((q,i)=>{
+  html+=`
+  <div class="question" id="q${i}">
+   <div class="qhead">
+    <span class="qno">Q${i+1}.</span>
+    <span class="level">Advanced</span>
+    <span class="level">Mixed GS</span>
+   </div>
+   <div class="qtext">${q[0]}</div>
+   ${q[1].map((op,j)=>`
+    <button class="option ${answers[i]===j?'selected':''}"
+     onclick="choose(${i},${j})">
+     (${String.fromCharCode(97+j)}) &nbsp; ${op}
+    </button>`).join("")}
+   <div class="explain" id="e${i}">
+    <b>Correct Answer:</b> ${q[1][q[2]]}<br>
+    <b>Explanation:</b> ${q[3]}<br>
+    <b>हिंदी व्याख्या:</b> ${q[4]}
+   </div>
+  </div>`;
+ });
+ document.getElementById("questions").innerHTML=html;
+ update();
+ if(revealed) showAnswers();
+}
+
+function choose(i,j){
+ if(revealed)return;
+ answers[i]=j;
+ if(mode==="practice"){
+  document.getElementById("e"+i).classList.add("show");
+  mark(i);
+ }
+ update();
+}
+
+function mark(i){
+ let q=data[i], card=document.getElementById("q"+i);
+ let buttons=card.querySelectorAll(".option");
+ buttons.forEach((b,j)=>{
+  b.classList.remove("correct","wrong");
+  if(j===q[2])b.classList.add("correct");
+  if(answers[i]===j && j!==q[2])b.classList.add("wrong");
+ });
+}
+
+function update(){
+ let attempted=answers.filter(a=>a!==null).length;
+ let correct=0,wrong=0;
+ answers.forEach((a,i)=>{
+  if(a===null)return;
+  if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("score").textContent=
+ `Attempted: ${attempted}/30 | Correct: ${correct} | Wrong: ${wrong} | Score: ${score.toFixed(2)}`;
+}
+
+function showAnswers(){
+ revealed=true;
+ data.forEach((q,i)=>{
+  mark(i);
+  document.getElementById("e"+i).classList.add("show");
+ });
+}
+
+function finish(){
+ showAnswers();
+ let correct=0,wrong=0,unattempted=0;
+ answers.forEach((a,i)=>{
+  if(a===null)unattempted++;
+  else if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("test").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").textContent="Your Score: "+score.toFixed(2)+" / 30";
+ document.getElementById("finalDetail").textContent=
+ `Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}`;
+ window.scrollTo(0,0);
+}
+
+function resetTest(){
+ answers=Array(data.length).fill(null);
+ revealed=false;
+ document.getElementById("result").style.display="none";
+ document.getElementById("welcome").style.display="block";
+ document.getElementById("test").style.display="none";
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
