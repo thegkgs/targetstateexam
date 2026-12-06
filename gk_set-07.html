@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f1f4f9;color:#172033}
+header{background:linear-gradient(120deg,#12305c,#075b79);color:white;padding:25px 5%}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{background:#f28b13;color:white;padding:15px;border-radius:50%;font-weight:bold}
+.brand h3{font-size:20px}
+.tag{font-size:13px;color:#ffd18c;margin-top:7px;letter-spacing:1px}
+.hero{margin-top:35px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d9e7f6;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.orange{background:#f28b13;color:white}
+.blue{background:#23466f;color:white}
+.white{background:white;color:#19385e;border:1px solid #ccd5e2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}
+.stat{background:#ffffff20;padding:15px;border-radius:10px}
+.stat b{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:13px;color:#dce8f5}
+main{max-width:950px;margin:20px auto;padding:0 12px}
+.intro,.question{background:white;border-radius:12px;padding:18px;margin-bottom:13px;box-shadow:0 2px 8px #0000000c}
+.intro{text-align:center;padding:35px 15px}
+.intro h2{color:#173b68;margin-bottom:15px}
+.question{border:1px solid #e1e6ed;border-left:4px solid #183c69}
+.qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qno{font-weight:bold;color:#173b68}
+.level{background:#fff1d9;color:#a65d00;padding:4px 8px;border-radius:12px;font-size:11px}
+.qtext{font-weight:bold;line-height:1.6;margin-bottom:12px}
+.option{display:block;width:100%;text-align:left;background:#f7f8fb;border:1px solid #dce2eb;margin:7px 0;padding:11px;border-radius:7px;font-weight:normal;color:#263449}
+.option.selected{border:1px solid #e98a12;background:#fff2dc}
+.option.correct{background:#dcfce7;border-color:#22a35a}
+.option.wrong{background:#fee2e2;border-color:#dc4444}
+.explain{display:none;background:#edf5ff;padding:12px;margin-top:10px;border-radius:7px;line-height:1.6;font-size:14px}
+.explain.show{display:block}
+.toolbar{background:white;padding:12px;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px}
+.small{font-size:13px;color:#334155}
+footer{text-align:center;padding:25px;color:#64748b;line-height:2}
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:23px}
+ .brand h3{font-size:16px}
+ .intro{padding:25px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div style="display:flex;gap:12px;align-items:center">
+   <div class="logo">TSE</div>
+   <div>
+    <h3>TARGET STATE EXAM</h3>
+    <div class="tag">RISE | REVISE | SUCCEED</div>
+   </div>
+  </div>
+  <div style="font-size:42px;font-weight:bold;color:#ff941c">07</div>
+ </div>
+
+ <div class="hero">
+  <h1>GENERAL STUDIES TEST</h1>
+  <p>Moderate to Advanced Level</p>
+  <div class="tag">RISE | REVISE | SUCCEED</div>
+
+  <div class="controls">
+   <button class="orange" onclick="setLang('en')">ENGLISH</button>
+   <button class="blue" onclick="setLang('hi')">हिंदी</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><b>30</b><span>Questions</span></div>
+   <div class="stat"><b>20 Sec</b><span>Per Question</span></div>
+   <div class="stat"><b>+1</b><span>Correct</span></div>
+   <div class="stat"><b>-0.25</b><span>Wrong</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="intro" id="welcome">
+  <h2>GS CHALLENGE 2026</h2>
+  <h3 style="margin:15px">30 Questions | Moderate to Advanced</h3>
+  <p style="margin:12px">Practice GK, GS, Current Affairs & Computer Science.</p>
+  <p style="margin:12px">Correct: +1 | Wrong: -0.25 | Unattempted: 0</p>
+  <br>
+  <button class="orange" onclick="start()">START TEST</button>
+ </section>
+
+ <section id="test" style="display:none">
+  <div class="toolbar">
+   <div>
+    <button class="white" onclick="mode='test';update()">Test</button>
+    <button class="blue" onclick="mode='practice';update()">Practice</button>
+   </div>
+   <div class="small" id="score">Attempted: 0/30 | Correct: 0 | Wrong: 0 | Score: 0</div>
+  </div>
+
+  <div class="toolbar">
+   <button class="white" onclick="showAnswers()">Show All Answers</button>
+   <button class="white" onclick="resetTest()">Reset</button>
+   <button class="orange" onclick="finish()">Submit Test</button>
+  </div>
+
+  <div id="questions"></div>
+ </section>
+
+ <section id="result" class="intro" style="display:none">
+  <h2>TEST RESULT</h2>
+  <h3 id="finalScore"></h3>
+  <p id="finalDetail" style="margin:15px"></p>
+  <button class="orange" onclick="resetTest()">RESTART TEST</button>
+ </section>
+</main>
+
+<footer>
+ <b>TARGET STATE EXAM</b><br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+    TARGET STATE EXAM
+</a>
+ RISE | REVISE | SUCCEED<br>
+ GK | GS | Current Affairs | Computer<br>
+ © 2026 TARGET STATE EXAM
+</footer>
+
+<script>
+const data=[
+["Consider the following statements:\n1. Article 14 is available to both citizens and foreigners.\n2. Article 15 prohibits discrimination by the State on grounds of religion, race, caste, sex or place of birth.\n3. The rights under Article 19 are available to foreigners also.\nWhich of the statements given above are correct?",["2 and 3 only","1 and 3 only","1 and 2 only","1, 2 and 3"],2,"The rights under Article 19 are available only to citizens, not to foreigners.","अनुच्छेद 19 के अधिकार केवल नागरिकों को उपलब्ध हैं, विदेशियों को नहीं।"],
+
+["Which writ is issued by a higher court to quash an order already passed by a lower court or tribunal?",["Mandamus","Certiorari","Prohibition","Quo Warranto"],1,"Certiorari quashes an order already passed, while Prohibition prevents a lower court from proceeding.","उत्प्रेषण (सर्टियोरारी) पहले से पारित आदेश को रद्द करता है, जबकि प्रतिषेध निचली अदालत को कार्यवाही से रोकता है।"],
+
+["Consider the following statements about a Money Bill:\n1. It cannot be introduced in the Rajya Sabha.\n2. The Rajya Sabha must return it within 14 days.\n3. The Rajya Sabha can amend it.\nWhich of the statements given above are correct?",["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],0,"The Rajya Sabha can only recommend changes to a Money Bill, which the Lok Sabha may accept or reject.","राज्यसभा धन विधेयक में केवल सिफारिश कर सकती है, जिसे लोकसभा स्वीकार या अस्वीकार कर सकती है।"],
+
+["Consider the following statements about the impeachment of the President:\n1. It is provided in Article 61.\n2. The charge can be initiated in either House of Parliament.\n3. The notice must be signed by at least one-tenth of the members of the House.\n4. The resolution must be passed by two-thirds of the total membership of the House.\nWhich of the statements given above are correct?",["1, 3 and 4 only","2, 3 and 4 only","1, 2 and 4 only","1, 2, 3 and 4"],2,"The notice must be signed by at least one-fourth of the members of the House, not one-tenth.","नोटिस पर सदन के कम से कम एक-चौथाई सदस्यों के हस्ताक्षर आवश्यक हैं, एक-दशमांश के नहीं।"],
+
+["Assertion (A): The President cannot return a Money Bill to Parliament for reconsideration.\nReason (R): Article 111 provides for the return of a Bill only in the case of Bills other than Money Bills.\nChoose the correct answer:",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],0,"Article 111 allows return only of bills other than Money Bills, so a Money Bill cannot be returned.","अनुच्छेद 111 धन विधेयक के अतिरिक्त अन्य विधेयकों को ही लौटाने की अनुमति देता है, इसलिए धन विधेयक नहीं लौटाया जा सकता।"],
+
+["Which Constitutional Amendment replaced 'internal disturbance' with 'armed rebellion' in Article 352?",["38th Amendment","42nd Amendment","44th Amendment","52nd Amendment"],2,"The 44th Amendment (1978) made this change in Article 352.","44वें संशोधन (1978) ने अनुच्छेद 352 में यह परिवर्तन किया।"],
+
+["The Inter-State Council is provided for under which Article?",["Article 262","Article 263","Article 264","Article 265"],1,"Article 263 empowers the President to establish an Inter-State Council; Article 262 relates to inter-state water disputes.","अनुच्छेद 263 राष्ट्रपति को अंतर-राज्यीय परिषद गठित करने की शक्ति देता है; अनुच्छेद 262 अंतर-राज्यीय जल विवादों से संबंधित है।"],
+
+["Which committee recommended constitutional recognition for Panchayati Raj Institutions in 1986?",["Balwant Rai Mehta Committee","Ashok Mehta Committee","L.M. Singhvi Committee","G.V.K. Rao Committee"],2,"The L.M. Singhvi Committee (1986) recommended constitutional status for PRIs, which led to the 73rd Amendment.","एल.एम. सिंघवी समिति (1986) ने पंचायती राज संस्थाओं को संवैधानिक दर्जा देने की सिफारिश की, जिससे 73वाँ संशोधन आया।"],
+
+["The advisory jurisdiction of the Supreme Court is provided in which Article?",["Article 131","Article 136","Article 142","Article 143"],3,"Article 143 empowers the President to seek the Supreme Court's opinion on questions of law or fact.","अनुच्छेद 143 राष्ट्रपति को विधि या तथ्य के प्रश्नों पर सर्वोच्च न्यायालय की राय लेने का अधिकार देता है।"],
+
+["Consider the following statements:\n1. A Supreme Court judge retires at the age of 65.\n2. A High Court judge retires at the age of 65.\n3. A Supreme Court judge can be removed only by the President after an address by both Houses of Parliament with a special majority.\nWhich of the statements given above are correct?",["1 and 2 only","1 and 3 only","2 and 3 only","1, 2 and 3"],1,"A High Court judge retires at 62, not 65.","उच्च न्यायालय के न्यायाधीश 62 वर्ष की आयु में सेवानिवृत्त होते हैं, 65 में नहीं।"],
+
+["Consider the following statements about the Comptroller and Auditor General (CAG):\n1. The CAG is appointed by the President under Article 148.\n2. The CAG submits audit reports on Union accounts to the President.\n3. The CAG can be removed in the same manner as a Supreme Court judge.\n4. After retirement, the CAG is eligible for further office under the Government of India.\nWhich of the statements given above are correct?",["1, 2 and 4 only","2, 3 and 4 only","1, 2, 3 and 4","1, 2 and 3 only"],3,"The CAG is not eligible for any further office under the Government of India or a State after retirement.","CAG सेवानिवृत्ति के बाद भारत सरकार या किसी राज्य के अधीन किसी अन्य पद के लिए पात्र नहीं होता।"],
+
+["An amendment to which of the following matters requires ratification by at least half of the State legislatures?",["Fundamental Rights","Directive Principles of State Policy","Representation of States in Parliament","Fundamental Duties"],2,"Under Article 368(2), representation of States in Parliament is one of the entrenched provisions that require ratification by half of the States.","अनुच्छेद 368(2) के अनुसार संसद में राज्यों का प्रतिनिधित्व उन प्रावधानों में है जिनके संशोधन के लिए आधे राज्यों का अनुसमर्थन चाहिए।"],
+
+["Which one of the following pairs of Constitutional features and their sources is NOT correctly matched?",["Concurrent List – Australia","Procedure established by law – Japan","Judicial review – USA","Fundamental Duties – Ireland"],3,"Fundamental Duties were borrowed from the USSR constitution; Ireland is the source of the Directive Principles.","मूल कर्तव्य सोवियत संघ के संविधान से लिए गए हैं; आयरलैंड नीति निदेशक तत्वों का स्रोत है।"],
+
+["The 'Doctrine of Eclipse' relates to which of the following?",["Pre-Constitution laws inconsistent with Fundamental Rights become dormant, not void","Separation of powers among the organs of government","Judicial review of ordinances","Supremacy of the Union over the States"],0,"Under Article 13, such a law is overshadowed (eclipsed) but is not dead and revives if the inconsistency is removed.","अनुच्छेद 13 के तहत ऐसा कानून निष्क्रिय हो जाता है, समाप्त नहीं होता और असंगति हटने पर पुनः प्रभावी हो जाता है।"],
+
+["Consider the following statements:\n1. Fiscal deficit equals total expenditure minus total receipts excluding borrowings.\n2. Primary deficit equals fiscal deficit plus interest payments.\n3. Revenue deficit equals revenue expenditure minus revenue receipts.\nWhich of the statements given above are correct?",["1 and 2 only","1 and 3 only","2 and 3 only","1, 2 and 3"],1,"Primary deficit equals fiscal deficit minus interest payments.","प्राथमिक घाटा = राजकोषीय घाटा − ब्याज भुगतान।"],
+
+["The Contingency Fund of India is established under which Article?",["Article 266","Article 267","Article 268","Article 269"],1,"Article 267 provides for the Contingency Fund of India; Article 266 provides for the Consolidated Fund and Public Account.","अनुच्छेद 267 भारत की आकस्मिकता निधि का प्रावधान करता है; अनुच्छेद 266 संचित निधि और लोक लेखा का।"],
+
+["The Marginal Cost of Funds based Lending Rate (MCLR) system was introduced by the RBI in:",["2010","2014","2016","2018"],2,"MCLR replaced the Base Rate system in April 2016.","MCLR ने अप्रैल 2016 में आधार दर प्रणाली का स्थान लिया।"],
+
+["Which currency was included in the IMF's SDR basket in 2016?",["Indian Rupee","Chinese Renminbi","Russian Ruble","South Korean Won"],1,"The Chinese Renminbi was added to the SDR basket in October 2016.","चीनी रेनमिनबी को अक्टूबर 2016 में SDR टोकरी में शामिल किया गया।"],
+
+["Assertion (A): GDP at market prices exceeds GDP at factor cost when indirect taxes are greater than subsidies.\nReason (R): GDP at market prices equals GDP at factor cost plus indirect taxes minus subsidies.\nChoose the correct answer:",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],0,"The relationship in R directly explains A.","R में दिया गया संबंध सीधे A की व्याख्या करता है।"],
+
+["The Bhoodan Movement of Vinoba Bhave began in 1951 at:",["Wardha","Sevagram","Pavnar","Pochampalli"],3,"Vinoba Bhave started the Bhoodan Movement at Pochampalli in present-day Telangana.","विनोबा भावे ने भूदान आंदोलन वर्तमान तेलंगाना के पोचमपल्ली में शुरू किया था।"],
+
+["The 'Plan Holiday' (1966–69) came after which Five Year Plan?",["Third Plan","Second Plan","Fourth Plan","Fifth Plan"],0,"Annual plans were followed for three years after the Third Plan due to wars and crop failures.","युद्धों और फसल विफलता के कारण तृतीय योजना के बाद तीन वर्ष वार्षिक योजनाएँ चलीं।"],
+
+["The headquarters of the New Development Bank (BRICS Bank) is located in:",["Moscow","Shanghai","New Delhi","Brasília"],1,"The New Development Bank is headquartered in Shanghai, China.","न्यू डेवलपमेंट बैंक का मुख्यालय चीन के शंघाई में है।"],
+
+["The Kigali Amendment (2016) to the Montreal Protocol aims to phase down:",["CFCs","HFCs","Methane","Sulphur hexafluoride"],1,"The Kigali Amendment seeks to phase down hydrofluorocarbons (HFCs).","किगाली संशोधन हाइड्रोफ्लोरोकार्बन (HFC) को चरणबद्ध ढंग से कम करने का लक्ष्य रखता है।"],
+
+["India's first Biosphere Reserve, designated in 1986, is:",["Nanda Devi","Sundarbans","Gulf of Mannar","Nilgiri"],3,"The Nilgiri Biosphere Reserve was the first in India, designated in 1986.","नीलगिरि बायोस्फीयर रिजर्व 1986 में घोषित भारत का पहला बायोस्फीयर रिजर्व था।"],
+
+["Project Tiger was launched in 1973 first at:",["Jim Corbett National Park","Kanha National Park","Ranthambore National Park","Bandipur National Park"],0,"Project Tiger was launched on 1 April 1973 from Jim Corbett National Park.","बाघ परियोजना 1 अप्रैल 1973 को जिम कॉर्बेट राष्ट्रीय उद्यान से शुरू हुई थी।"],
+
+["Consider the following statements:\n1. The Environment (Protection) Act was enacted in 1986 after the Bhopal gas tragedy.\n2. The Biological Diversity Act was enacted in 2002.\n3. The Water (Prevention and Control of Pollution) Act was enacted in 1981.\nWhich of the statements given above are correct?",["1 and 3 only","2 and 3 only","1, 2 and 3","1 and 2 only"],3,"The Water Act was enacted in 1974; the Air Act came in 1981.","जल अधिनियम 1974 में बना था; वायु अधिनियम 1981 में आया।"],
+
+["The SI unit of magnetic flux density is:",["Weber","Tesla","Henry","Gauss"],1,"Tesla is the SI unit of magnetic flux density, while Weber is the unit of magnetic flux.","टेस्ला चुंबकीय अभिवाह घनत्व की SI इकाई है, जबकि वेबर चुंबकीय अभिवाह की।"],
+
+["Bakelite is an example of a:",["Thermoplastic","Thermosetting plastic","Elastomer","Natural polymer"],1,"Bakelite hardens permanently on heating and cannot be remoulded, so it is thermosetting.","बैकेलाइट गर्म करने पर स्थायी रूप से कठोर हो जाता है और दोबारा ढाला नहीं जा सकता, इसलिए यह ऊष्मासमुच्य प्लास्टिक है।"],
+
+["Which cell organelle contains its own DNA apart from the nucleus?",["Golgi apparatus","Mitochondria","Lysosome","Endoplasmic reticulum"],1,"Mitochondria (and chloroplasts in plants) contain their own circular DNA.","माइटोकॉन्ड्रिया (और पादपों में क्लोरोप्लास्ट) में अपना वृत्ताकार DNA होता है।"],
+
+["Consider the following statements:\n1. Haemophilia is an X-linked recessive disorder.\n2. Down syndrome is caused by trisomy of chromosome 18.\n3. Colour blindness is an X-linked recessive disorder.\nWhich of the statements given above are correct?",["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],2,"Down syndrome is caused by trisomy of chromosome 21; trisomy 18 causes Edwards syndrome.","डाउन सिंड्रोम गुणसूत्र 21 के ट्राइसोमी से होता है; गुणसूत्र 18 का ट्राइसोमी एडवर्ड्स सिंड्रोम करता है।"]
+];
+let answers=Array(data.length).fill(null);
+let mode="test";
+let lang="en";
+let revealed=false;
+
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("test").style.display="block";
+ render();
+ window.scrollTo(0,0);
+}
+
+function setLang(value){
+ lang=value;
+ document.querySelector(".hero h1").textContent=
+ lang==="hi"?"सामान्य अध्ययन टेस्ट":"GENERAL STUDIES TEST";
+ document.querySelector(".hero p").textContent=
+ lang==="hi"?"मध्यम से उच्च स्तर":"Moderate to Advanced Level";
+}
+
+function render(){
+ let html="";
+ data.forEach((q,i)=>{
+  html+=`
+  <div class="question" id="q${i}">
+   <div class="qhead">
+    <span class="qno">Q${i+1}.</span>
+    <span class="level">Advanced</span>
+    <span class="level">Mixed GS</span>
+   </div>
+   <div class="qtext">${q[0]}</div>
+   ${q[1].map((op,j)=>`
+    <button class="option ${answers[i]===j?'selected':''}"
+     onclick="choose(${i},${j})">
+     (${String.fromCharCode(97+j)}) &nbsp; ${op}
+    </button>`).join("")}
+   <div class="explain" id="e${i}">
+    <b>Correct Answer:</b> ${q[1][q[2]]}<br>
+    <b>Explanation:</b> ${q[3]}<br>
+    <b>हिंदी व्याख्या:</b> ${q[4]}
+   </div>
+  </div>`;
+ });
+ document.getElementById("questions").innerHTML=html;
+ update();
+ if(revealed) showAnswers();
+}
+
+function choose(i,j){
+ if(revealed)return;
+ answers[i]=j;
+ if(mode==="practice"){
+  document.getElementById("e"+i).classList.add("show");
+  mark(i);
+ }
+ update();
+}
+
+function mark(i){
+ let q=data[i], card=document.getElementById("q"+i);
+ let buttons=card.querySelectorAll(".option");
+ buttons.forEach((b,j)=>{
+  b.classList.remove("correct","wrong");
+  if(j===q[2])b.classList.add("correct");
+  if(answers[i]===j && j!==q[2])b.classList.add("wrong");
+ });
+}
+
+function update(){
+ let attempted=answers.filter(a=>a!==null).length;
+ let correct=0,wrong=0;
+ answers.forEach((a,i)=>{
+  if(a===null)return;
+  if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("score").textContent=
+ `Attempted: ${attempted}/30 | Correct: ${correct} | Wrong: ${wrong} | Score: ${score.toFixed(2)}`;
+}
+
+function showAnswers(){
+ revealed=true;
+ data.forEach((q,i)=>{
+  mark(i);
+  document.getElementById("e"+i).classList.add("show");
+ });
+}
+
+function finish(){
+ showAnswers();
+ let correct=0,wrong=0,unattempted=0;
+ answers.forEach((a,i)=>{
+  if(a===null)unattempted++;
+  else if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("test").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").textContent="Your Score: "+score.toFixed(2)+" / 30";
+ document.getElementById("finalDetail").textContent=
+ `Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}`;
+ window.scrollTo(0,0);
+}
+
+function resetTest(){
+ answers=Array(data.length).fill(null);
+ revealed=false;
+ document.getElementById("result").style.display="none";
+ document.getElementById("welcome").style.display="block";
+ document.getElementById("test").style.display="none";
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
