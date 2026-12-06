@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f1f4f9;color:#172033}
+header{background:linear-gradient(120deg,#12305c,#075b79);color:white;padding:25px 5%}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{background:#f28b13;color:white;padding:15px;border-radius:50%;font-weight:bold}
+.brand h3{font-size:20px}
+.tag{font-size:13px;color:#ffd18c;margin-top:7px;letter-spacing:1px}
+.hero{margin-top:35px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d9e7f6;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.orange{background:#f28b13;color:white}
+.blue{background:#23466f;color:white}
+.white{background:white;color:#19385e;border:1px solid #ccd5e2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}
+.stat{background:#ffffff20;padding:15px;border-radius:10px}
+.stat b{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:13px;color:#dce8f5}
+main{max-width:950px;margin:20px auto;padding:0 12px}
+.intro,.question{background:white;border-radius:12px;padding:18px;margin-bottom:13px;box-shadow:0 2px 8px #0000000c}
+.intro{text-align:center;padding:35px 15px}
+.intro h2{color:#173b68;margin-bottom:15px}
+.question{border:1px solid #e1e6ed;border-left:4px solid #183c69}
+.qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qno{font-weight:bold;color:#173b68}
+.level{background:#fff1d9;color:#a65d00;padding:4px 8px;border-radius:12px;font-size:11px}
+.qtext{font-weight:bold;line-height:1.6;margin-bottom:12px}
+.option{display:block;width:100%;text-align:left;background:#f7f8fb;border:1px solid #dce2eb;margin:7px 0;padding:11px;border-radius:7px;font-weight:normal;color:#263449}
+.option.selected{border:1px solid #e98a12;background:#fff2dc}
+.option.correct{background:#dcfce7;border-color:#22a35a}
+.option.wrong{background:#fee2e2;border-color:#dc4444}
+.explain{display:none;background:#edf5ff;padding:12px;margin-top:10px;border-radius:7px;line-height:1.6;font-size:14px}
+.explain.show{display:block}
+.toolbar{background:white;padding:12px;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px}
+.small{font-size:13px;color:#334155}
+footer{text-align:center;padding:25px;color:#64748b;line-height:2}
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:23px}
+ .brand h3{font-size:16px}
+ .intro{padding:25px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div style="display:flex;gap:12px;align-items:center">
+   <div class="logo">TSE</div>
+   <div>
+    <h3>TARGET STATE EXAM</h3>
+    <div class="tag">RISE | REVISE | SUCCEED</div>
+   </div>
+  </div>
+  <div style="font-size:42px;font-weight:bold;color:#ff941c">02</div>
+ </div>
+
+ <div class="hero">
+  <h1>GENERAL STUDIES TEST</h1>
+  <p>Moderate to Advanced Level</p>
+  <div class="tag">RISE | REVISE | SUCCEED</div>
+
+  <div class="controls">
+   <button class="orange" onclick="setLang('en')">ENGLISH</button>
+   <button class="blue" onclick="setLang('hi')">हिंदी</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><b>30</b><span>Questions</span></div>
+   <div class="stat"><b>20 Sec</b><span>Per Question</span></div>
+   <div class="stat"><b>+1</b><span>Correct</span></div>
+   <div class="stat"><b>-0.25</b><span>Wrong</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="intro" id="welcome">
+  <h2>GS CHALLENGE 2026</h2>
+  <h3 style="margin:15px">30 Questions | Moderate to Advanced</h3>
+  <p style="margin:12px">Practice GK, GS, Current Affairs & Computer Science.</p>
+  <p style="margin:12px">Correct: +1 | Wrong: -0.25 | Unattempted: 0</p>
+  <br>
+  <button class="orange" onclick="start()">START TEST</button>
+ </section>
+
+ <section id="test" style="display:none">
+  <div class="toolbar">
+   <div>
+    <button class="white" onclick="mode='test';update()">Test</button>
+    <button class="blue" onclick="mode='practice';update()">Practice</button>
+   </div>
+   <div class="small" id="score">Attempted: 0/30 | Correct: 0 | Wrong: 0 | Score: 0</div>
+  </div>
+
+  <div class="toolbar">
+   <button class="white" onclick="showAnswers()">Show All Answers</button>
+   <button class="white" onclick="resetTest()">Reset</button>
+   <button class="orange" onclick="finish()">Submit Test</button>
+  </div>
+
+  <div id="questions"></div>
+ </section>
+
+ <section id="result" class="intro" style="display:none">
+  <h2>TEST RESULT</h2>
+  <h3 id="finalScore"></h3>
+  <p id="finalDetail" style="margin:15px"></p>
+  <button class="orange" onclick="resetTest()">RESTART TEST</button>
+ </section>
+</main>
+
+<footer>
+ <b>TARGET STATE EXAM</b><br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+    TARGET STATE EXAM
+</a>
+ RISE | REVISE | SUCCEED<br>
+ GK | GS | Current Affairs | Computer<br>
+ © 2026 TARGET STATE EXAM
+</footer>
+
+<script>
+const data=[
+["Consider the following statements:\n1. Rakhigarhi is located in Haryana.\n2. Banawali is located in Haryana.\n3. Ropar is located in Himachal Pradesh.\nWhich of the statements given above are correct?",["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],0,"Rakhigarhi (Hisar) and Banawali (Fatehabad) are in Haryana, while Ropar (Rupnagar) is in Punjab.","राखीगढ़ी (हिसार) और बनावली (फतेहाबाद) हरियाणा में हैं, जबकि रोपड़ (रूपनगर) पंजाब में है।"],
+
+["Consider the following statements:\n1. The Gayatri Mantra is found in the Rigveda.\n2. The Atharvaveda describes the Sabha and Samiti as daughters of Prajapati.\n3. The Dasarajna battle is described in the tenth Mandala of the Rigveda.\nWhich of the statements given above are correct?",["2 and 3 only","1 and 2 only","1 and 3 only","1, 2 and 3"],1,"The Gayatri Mantra is in Rigveda (3.62.10) and the Atharvaveda calls Sabha and Samiti daughters of Prajapati. The Dasarajna battle is in the seventh Mandala, not the tenth.","गायत्री मंत्र ऋग्वेद में है और अथर्ववेद सभा व समिति को प्रजापति की पुत्रियाँ कहता है। दाशराज्ञ युद्ध का वर्णन दसवें नहीं, सातवें मंडल में है।"],
+
+["Consider the following statements about the Buddhist Councils:\n1. The First Council was held at Rajagriha under the patronage of Ajatashatru.\n2. The Second Council was held at Vaishali under the patronage of Ashoka.\n3. The Third Council was held at Pataliputra under Ashoka and presided over by Moggaliputta Tissa.\nWhich of the statements given above are correct?",["1 and 2 only","2 and 3 only","1, 2 and 3","1 and 3 only"],3,"The Second Council at Vaishali was held under Kalashoka (Kakavarni), not Ashoka.","वैशाली की द्वितीय बौद्ध संगीति कालाशोक के संरक्षण में हुई थी, अशोक के नहीं।"],
+
+["Assertion (A): Most inscriptions of Ashoka are written in the Prakrit language and Brahmi script.\nReason (R): Some of Ashoka's edicts in the north-western region were written in Kharoshthi, Greek and Aramaic.\nChoose the correct answer:",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],1,"Both statements are true, but the use of Kharoshthi, Greek and Aramaic in the north-west does not explain why most edicts are in Prakrit-Brahmi.","दोनों कथन सत्य हैं, लेकिन उत्तर-पश्चिम में खरोष्ठी, यूनानी व अरमाइक का प्रयोग यह नहीं समझाता कि अधिकांश अभिलेख प्राकृत-ब्राह्मी में क्यों हैं।"],
+
+["Consider the following statements:\n1. Hiuen Tsang visited India during the Gupta rule.\n2. The gold coins of the Gupta period were called Dinaras.\n3. Fa-hien visited India during the reign of Chandragupta II.\nWhich of the statements given above are correct?",["1 and 2 only","1 and 3 only","2 and 3 only","1, 2 and 3"],2,"Hiuen Tsang visited India during Harshavardhana's reign (7th century), not under the Guptas.","ह्वेनसांग हर्षवर्धन के काल (7वीं सदी) में भारत आया था, गुप्त काल में नहीं।"],
+
+["Consider the following statements:\n1. Kulottunga I founded the Chola dynasty.\n2. Rajendra I assumed the title Gangaikonda Chola.\n3. Gangaikondacholapuram was founded by Rajendra I.\nWhich of the statements given above are correct?",["2 and 3 only","1 and 2 only","1 and 3 only","1, 2 and 3"],0,"The Chola dynasty was revived by Vijayalaya; Rajendra I took the title Gangaikonda Chola and founded Gangaikondacholapuram.","चोल वंश का पुनरुद्धार विजयालय ने किया था; राजेंद्र प्रथम ने गंगैकोंड चोल की उपाधि ली और गंगैकोंडचोलपुरम बसाया।"],
+
+["Consider the following statements:\n1. Balban introduced the practices of Sijda and Paibos.\n2. Iltutmish introduced the Dagh (branding of horses) system.\n3. Firoz Shah Tughlaq founded the city of Firozabad.\nWhich of the statements given above are correct?",["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],2,"The Dagh system was introduced by Alauddin Khalji, not Iltutmish.","दाग प्रथा अलाउद्दीन खिलजी ने शुरू की थी, इल्तुतमिश ने नहीं।"],
+
+["Consider the following statements:\n1. Humayun's Tomb was built under the supervision of Hamida Banu Begum.\n2. Fatehpur Sikri was built by Jahangir.\n3. Buland Darwaza was built to commemorate Akbar's victory over Gujarat.\nWhich of the statements given above are correct?",["1, 2 and 3","1 and 2 only","2 and 3 only","1 and 3 only"],3,"Fatehpur Sikri was built by Akbar, not Jahangir.","फतेहपुर सीकरी का निर्माण अकबर ने करवाया था, जहाँगीर ने नहीं।"],
+
+["Consider the following statements about the Marathas:\n1. The Peshwa was the Prime Minister among the Ashta Pradhan.\n2. Chauth was one-fourth and Sardeshmukhi an additional one-tenth of the revenue.\n3. The Treaty of Salbai (1782) ended the First Anglo-Maratha War.\n4. The Treaty of Bassein (1802) was signed by Peshwa Baji Rao II with the British.\nWhich of the statements given above are correct?",["1 and 2 only","2 and 3 only","1, 2 and 3 only","1, 2, 3 and 4"],3,"All four statements are correct.","चारों कथन सही हैं।"],
+
+["Which one of the following pairs related to the Revolt of 1857 is NOT correctly matched?",["Kunwar Singh – Jagdishpur","Begum Hazrat Mahal – Lucknow","Khan Bahadur Khan – Bareilly","Maulvi Ahmadullah Shah – Jhansi"],3,"Maulvi Ahmadullah Shah led the revolt in Faizabad and Awadh, not Jhansi (Rani Lakshmibai).","मौलवी अहमदुल्लाह शाह ने फैजाबाद और अवध में विद्रोह का नेतृत्व किया था, झाँसी में नहीं (वहाँ रानी लक्ष्मीबाई थीं)।"],
+
+["The post of 'Governor-General of India' (instead of Governor-General of Bengal) was created by:",["Charter Act, 1833","Regulating Act, 1773","Pitt's India Act, 1784","Charter Act, 1813"],0,"The Charter Act of 1833 made the Governor-General of Bengal the Governor-General of India; Lord William Bentinck was the first.","1833 के चार्टर अधिनियम ने बंगाल के गवर्नर-जनरल को भारत का गवर्नर-जनरल बनाया; लॉर्ड विलियम बेंटिंक पहले थे।"],
+
+["Consider the following statements:\n1. The Charter Act of 1853 introduced open competition for the civil services.\n2. The Indian Councils Act of 1861 introduced the portfolio system.\n3. The Indian Councils Act of 1892 introduced separate electorates.\n4. The Government of India Act, 1919 introduced dyarchy in the provinces.\nWhich of the statements given above are correct?",["1, 2 and 3 only","1, 2 and 4 only","2, 3 and 4 only","1, 3 and 4 only"],1,"Separate electorates were introduced by the Indian Councils Act of 1909 (Morley-Minto), not 1892.","पृथक निर्वाचन मंडल 1909 के भारतीय परिषद अधिनियम (मॉर्ले-मिंटो) द्वारा लागू हुए, 1892 के नहीं।"],
+
+["Consider the following statements:\n1. The Swadeshi Movement began in 1905 in response to the Partition of Bengal.\n2. The Surat Split of the Congress took place in 1908.\n3. The Muslim League was founded in 1906 at Dhaka.\n4. The Morley-Minto Reforms of 1909 provided separate electorates for Muslims.\nWhich of the statements given above are correct?",["1, 2 and 3 only","1, 3 and 4 only","2, 3 and 4 only","1, 2, 3 and 4"],1,"The Surat Split took place in 1907, not 1908.","सूरत विभाजन 1907 में हुआ था, 1908 में नहीं।"],
+
+["Consider the following statements:\n1. Champaran Satyagraha (1917) was launched in support of indigo cultivators.\n2. Gandhi's first Satyagraha in India was at Kheda.\n3. The Ahmedabad Mill Strike (1918) saw Gandhi's first hunger strike in India.\nWhich of the statements given above are correct?",["1 and 2 only","2 and 3 only","1 and 3 only","1, 2 and 3"],2,"Gandhi's first Satyagraha in India was at Champaran (1917), not Kheda (1918).","भारत में गांधीजी का पहला सत्याग्रह चंपारण (1917) में हुआ था, खेड़ा (1918) में नहीं।"],
+
+["Arrange the following in chronological order:\nA. Cabinet Mission\nB. Wavell Plan\nC. C. Rajagopalachari Formula\nD. Cripps Mission",["C, D, B, A","D, C, B, A","D, B, C, A","D, C, A, B"],1,"Cripps Mission (1942), C.R. Formula (1944), Wavell Plan (1945), Cabinet Mission (1946).","क्रिप्स मिशन (1942), सी.आर. फॉर्मूला (1944), वेवेल योजना (1945), कैबिनेट मिशन (1946)।"],
+
+["Consider the following statements:\n1. The Supreme Court first declared the Right to Privacy a Fundamental Right in the Maneka Gandhi case (1978).\n2. Article 21A was inserted by the 86th Amendment.\n3. Article 51A(k) was also added by the 86th Amendment.\nWhich of the statements given above are correct?",["1 and 2 only","1 and 3 only","2 and 3 only","1, 2 and 3"],2,"Privacy was declared a Fundamental Right in Justice K.S. Puttaswamy v. Union of India (2017); Maneka Gandhi widened Article 21.","निजता को मौलिक अधिकार के.एस. पुट्टास्वामी मामले (2017) में घोषित किया गया; मेनका गांधी मामले ने अनुच्छेद 21 का दायरा बढ़ाया था।"],
+
+["Which Article of the Directive Principles of State Policy directs the State to separate the judiciary from the executive?",["Article 39A","Article 44","Article 50","Article 51"],2,"Article 50 directs the State to separate the judiciary from the executive in public services.","अनुच्छेद 50 राज्य को लोक सेवाओं में न्यायपालिका को कार्यपालिका से पृथक करने का निर्देश देता है।"],
+
+["Consider the following statements about the Governor of a State:\n1. The Governor can reserve a bill for the consideration of the President.\n2. The Governor can promulgate an ordinance when the Legislature is not in session.\n3. The Governor can be removed by impeachment by the State Legislature.\nWhich of the statements given above are correct?",["1 and 2 only","1 and 3 only","2 and 3 only","1, 2 and 3"],0,"A Governor holds office during the pleasure of the President and there is no impeachment procedure for a Governor.","राज्यपाल राष्ट्रपति के प्रसादपर्यंत पद धारण करता है और उस पर महाभियोग की कोई प्रक्रिया नहीं है।"],
+
+["Consider the following statements about the removal of the Vice President of India:\n1. The resolution can be introduced only in the Rajya Sabha.\n2. At least 14 days' notice is required.\n3. The Lok Sabha must agree to the resolution by an absolute majority of its total membership.\nWhich of the statements given above are correct?",["1 only","1 and 2 only","2 and 3 only","1, 2 and 3"],1,"The Rajya Sabha passes it by an effective majority and the Lok Sabha only needs to agree by a simple majority.","राज्यसभा प्रभावी बहुमत से इसे पारित करती है और लोकसभा को केवल साधारण बहुमत से सहमत होना होता है।"],
+
+["Which of the following is an exclusive power of the Rajya Sabha?",["Introduce a Money Bill","Pass a no-confidence motion against the Council of Ministers","Authorise Parliament to create a new All-India Service","Elect the President"],2,"Under Article 312, only the Rajya Sabha can pass a resolution (two-thirds majority) to create a new All-India Service.","अनुच्छेद 312 के तहत केवल राज्यसभा दो-तिहाई बहुमत से नई अखिल भारतीय सेवा बनाने का प्रस्ताव पारित कर सकती है।"],
+
+["Assertion (A): The Rajya Sabha is a permanent House and is not subject to dissolution.\nReason (R): One-third of its members retire every year.\nChoose the correct answer:",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],2,"One-third of the members retire every second year, not every year.","राज्यसभा के एक-तिहाई सदस्य प्रत्येक दूसरे वर्ष सेवानिवृत्त होते हैं, प्रत्येक वर्ष नहीं।"],
+
+["Which one of the following Constitutional Amendments is NOT correctly matched with its subject?",["42nd Amendment – Added Fundamental Duties","44th Amendment – Removed Right to Property from Fundamental Rights","61st Amendment – Reduced voting age to 18 years","73rd Amendment – Constitutional status to Urban Local Bodies"],3,"The 73rd Amendment relates to Panchayati Raj; Urban Local Bodies were given constitutional status by the 74th Amendment.","73वाँ संशोधन पंचायती राज से संबंधित है; शहरी स्थानीय निकायों को संवैधानिक दर्जा 74वें संशोधन ने दिया।"],
+
+["Consider the following statements:\n1. Banks earn interest on their Cash Reserve Ratio (CRR) balances held with the RBI.\n2. CRR is calculated as a percentage of a bank's Net Demand and Time Liabilities (NDTL).\n3. Statutory Liquidity Ratio (SLR) can be maintained in cash, gold or approved securities.\nWhich of the statements given above are correct?",["1 and 2 only","1 and 3 only","2 and 3 only","1, 2 and 3"],2,"The RBI does not pay interest on CRR balances.","RBI CRR के रूप में रखे गए शेष पर ब्याज नहीं देता।"],
+
+["The Laffer Curve depicts the relationship between:",["Inflation and unemployment","Tax rate and tax revenue","Income and inequality","Price and quantity demanded"],1,"The Laffer Curve shows that tax revenue first rises with tax rate, then falls beyond an optimum rate.","लैफर वक्र दर्शाता है कि कर दर बढ़ने पर कर राजस्व पहले बढ़ता है और एक सीमा के बाद घटने लगता है।"],
+
+["Which committee (2014) recommended a flexible inflation targeting framework for India with CPI as the nominal anchor?",["Rangarajan Committee","Urjit Patel Committee","Chakravarty Committee","Kelkar Committee"],1,"The Urjit Patel Committee (2014) recommended inflation targeting with CPI as the nominal anchor.","उर्जित पटेल समिति (2014) ने CPI को नाममात्र आधार मानकर लचीले मुद्रास्फीति लक्ष्यीकरण की सिफारिश की थी।"],
+
+["Which of the following is NOT a constitutional body?",["Union Public Service Commission","Finance Commission","NITI Aayog","Election Commission"],2,"NITI Aayog is a non-constitutional, non-statutory executive body created by a Cabinet resolution in 2015.","नीति आयोग गैर-संवैधानिक और गैर-सांविधिक कार्यकारी निकाय है, जिसे 2015 में कैबिनेट प्रस्ताव से बनाया गया।"],
+
+["Which of the following states is NOT crossed by the Tropic of Cancer?",["Chhattisgarh","Jharkhand","Odisha","Tripura"],2,"The Tropic of Cancer passes through eight states: Gujarat, Rajasthan, Madhya Pradesh, Chhattisgarh, Jharkhand, West Bengal, Tripura and Mizoram.","कर्क रेखा आठ राज्यों से गुजरती है: गुजरात, राजस्थान, मध्य प्रदेश, छत्तीसगढ़, झारखंड, पश्चिम बंगाल, त्रिपुरा और मिजोरम।"],
+
+["Which one of the following waterfall–river pairs is NOT correctly matched?",["Jog Falls – Sharavati","Dudhsagar – Mandovi","Hogenakkal – Godavari","Kapildhara – Narmada"],2,"Hogenakkal Falls is on the Kaveri river.","होगेनक्कल जलप्रपात कावेरी नदी पर स्थित है।"],
+
+["Assertion (A): Black (Regur) soil is known as a self-ploughing soil.\nReason (R): It develops deep cracks in the dry season, allowing its upper and lower layers to mix.\nChoose the correct answer:",["Both A and R are true and R is the correct explanation of A","Both A and R are true but R is not the correct explanation of A","A is true but R is false","A is false but R is true"],0,"The deep cracks let air and soil mix, so black soil is called self-ploughing.","गहरी दरारों से मिट्टी की ऊपरी और निचली परतें मिल जाती हैं, इसलिए काली मिट्टी को स्वयं जुताई वाली मिट्टी कहा जाता है।"],
+
+["Which of the following hormones is NOT secreted by the anterior pituitary gland?",["Oxytocin","Prolactin","ACTH","Growth hormone"],0,"Oxytocin is made in the hypothalamus and released from the posterior pituitary.","ऑक्सीटोसिन हाइपोथैलेमस में बनता है और पश्च पीयूष ग्रंथि से मुक्त होता है।"]
+];
+let answers=Array(data.length).fill(null);
+let mode="test";
+let lang="en";
+let revealed=false;
+
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("test").style.display="block";
+ render();
+ window.scrollTo(0,0);
+}
+
+function setLang(value){
+ lang=value;
+ document.querySelector(".hero h1").textContent=
+ lang==="hi"?"सामान्य अध्ययन टेस्ट":"GENERAL STUDIES TEST";
+ document.querySelector(".hero p").textContent=
+ lang==="hi"?"मध्यम से उच्च स्तर":"Moderate to Advanced Level";
+}
+
+function render(){
+ let html="";
+ data.forEach((q,i)=>{
+  html+=`
+  <div class="question" id="q${i}">
+   <div class="qhead">
+    <span class="qno">Q${i+1}.</span>
+    <span class="level">Advanced</span>
+    <span class="level">Mixed GS</span>
+   </div>
+   <div class="qtext">${q[0]}</div>
+   ${q[1].map((op,j)=>`
+    <button class="option ${answers[i]===j?'selected':''}"
+     onclick="choose(${i},${j})">
+     (${String.fromCharCode(97+j)}) &nbsp; ${op}
+    </button>`).join("")}
+   <div class="explain" id="e${i}">
+    <b>Correct Answer:</b> ${q[1][q[2]]}<br>
+    <b>Explanation:</b> ${q[3]}<br>
+    <b>हिंदी व्याख्या:</b> ${q[4]}
+   </div>
+  </div>`;
+ });
+ document.getElementById("questions").innerHTML=html;
+ update();
+ if(revealed) showAnswers();
+}
+
+function choose(i,j){
+ if(revealed)return;
+ answers[i]=j;
+ if(mode==="practice"){
+  document.getElementById("e"+i).classList.add("show");
+  mark(i);
+ }
+ update();
+}
+
+function mark(i){
+ let q=data[i], card=document.getElementById("q"+i);
+ let buttons=card.querySelectorAll(".option");
+ buttons.forEach((b,j)=>{
+  b.classList.remove("correct","wrong");
+  if(j===q[2])b.classList.add("correct");
+  if(answers[i]===j && j!==q[2])b.classList.add("wrong");
+ });
+}
+
+function update(){
+ let attempted=answers.filter(a=>a!==null).length;
+ let correct=0,wrong=0;
+ answers.forEach((a,i)=>{
+  if(a===null)return;
+  if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("score").textContent=
+ `Attempted: ${attempted}/30 | Correct: ${correct} | Wrong: ${wrong} | Score: ${score.toFixed(2)}`;
+}
+
+function showAnswers(){
+ revealed=true;
+ data.forEach((q,i)=>{
+  mark(i);
+  document.getElementById("e"+i).classList.add("show");
+ });
+}
+
+function finish(){
+ showAnswers();
+ let correct=0,wrong=0,unattempted=0;
+ answers.forEach((a,i)=>{
+  if(a===null)unattempted++;
+  else if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("test").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").textContent="Your Score: "+score.toFixed(2)+" / 30";
+ document.getElementById("finalDetail").textContent=
+ `Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}`;
+ window.scrollTo(0,0);
+}
+
+function resetTest(){
+ answers=Array(data.length).fill(null);
+ revealed=false;
+ document.getElementById("result").style.display="none";
+ document.getElementById("welcome").style.display="block";
+ document.getElementById("test").style.display="none";
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
