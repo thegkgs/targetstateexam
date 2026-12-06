@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f1f4f9;color:#172033}
+header{background:linear-gradient(120deg,#12305c,#075b79);color:white;padding:25px 5%}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{background:#f28b13;color:white;padding:15px;border-radius:50%;font-weight:bold}
+.brand h3{font-size:20px}
+.tag{font-size:13px;color:#ffd18c;margin-top:7px;letter-spacing:1px}
+.hero{margin-top:35px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d9e7f6;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.orange{background:#f28b13;color:white}
+.blue{background:#23466f;color:white}
+.white{background:white;color:#19385e;border:1px solid #ccd5e2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}
+.stat{background:#ffffff20;padding:15px;border-radius:10px}
+.stat b{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:13px;color:#dce8f5}
+main{max-width:950px;margin:20px auto;padding:0 12px}
+.intro,.question{background:white;border-radius:12px;padding:18px;margin-bottom:13px;box-shadow:0 2px 8px #0000000c}
+.intro{text-align:center;padding:35px 15px}
+.intro h2{color:#173b68;margin-bottom:15px}
+.question{border:1px solid #e1e6ed;border-left:4px solid #183c69}
+.qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qno{font-weight:bold;color:#173b68}
+.level{background:#fff1d9;color:#a65d00;padding:4px 8px;border-radius:12px;font-size:11px}
+.qtext{font-weight:bold;line-height:1.6;margin-bottom:12px}
+.option{display:block;width:100%;text-align:left;background:#f7f8fb;border:1px solid #dce2eb;margin:7px 0;padding:11px;border-radius:7px;font-weight:normal;color:#263449}
+.option.selected{border:1px solid #e98a12;background:#fff2dc}
+.option.correct{background:#dcfce7;border-color:#22a35a}
+.option.wrong{background:#fee2e2;border-color:#dc4444}
+.explain{display:none;background:#edf5ff;padding:12px;margin-top:10px;border-radius:7px;line-height:1.6;font-size:14px}
+.explain.show{display:block}
+.toolbar{background:white;padding:12px;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px}
+.small{font-size:13px;color:#334155}
+footer{text-align:center;padding:25px;color:#64748b;line-height:2}
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:23px}
+ .brand h3{font-size:16px}
+ .intro{padding:25px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div style="display:flex;gap:12px;align-items:center">
+   <div class="logo">TSE</div>
+   <div>
+    <h3>TARGET STATE EXAM</h3>
+    <div class="tag">RISE | REVISE | SUCCEED</div>
+   </div>
+  </div>
+  <div style="font-size:42px;font-weight:bold;color:#ff941c">04</div>
+ </div>
+
+ <div class="hero">
+  <h1>GENERAL STUDIES TEST</h1>
+  <p>Moderate to Advanced Level</p>
+  <div class="tag">RISE | REVISE | SUCCEED</div>
+
+  <div class="controls">
+   <button class="orange" onclick="setLang('en')">ENGLISH</button>
+   <button class="blue" onclick="setLang('hi')">हिंदी</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><b>30</b><span>Questions</span></div>
+   <div class="stat"><b>20 Sec</b><span>Per Question</span></div>
+   <div class="stat"><b>+1</b><span>Correct</span></div>
+   <div class="stat"><b>-0.25</b><span>Wrong</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="intro" id="welcome">
+  <h2>GS CHALLENGE 2026</h2>
+  <h3 style="margin:15px">30 Questions | Moderate to Advanced</h3>
+  <p style="margin:12px">Practice GK, GS, Current Affairs & Computer Science.</p>
+  <p style="margin:12px">Correct: +1 | Wrong: -0.25 | Unattempted: 0</p>
+  <br>
+  <button class="orange" onclick="start()">START TEST</button>
+ </section>
+
+ <section id="test" style="display:none">
+  <div class="toolbar">
+   <div>
+    <button class="white" onclick="mode='test';update()">Test</button>
+    <button class="blue" onclick="mode='practice';update()">Practice</button>
+   </div>
+   <div class="small" id="score">Attempted: 0/30 | Correct: 0 | Wrong: 0 | Score: 0</div>
+  </div>
+
+  <div class="toolbar">
+   <button class="white" onclick="showAnswers()">Show All Answers</button>
+   <button class="white" onclick="resetTest()">Reset</button>
+   <button class="orange" onclick="finish()">Submit Test</button>
+  </div>
+
+  <div id="questions"></div>
+ </section>
+
+ <section id="result" class="intro" style="display:none">
+  <h2>TEST RESULT</h2>
+  <h3 id="finalScore"></h3>
+  <p id="finalDetail" style="margin:15px"></p>
+  <button class="orange" onclick="resetTest()">RESTART TEST</button>
+ </section>
+</main>
+
+<footer>
+ <b>TARGET STATE EXAM</b><br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+    TARGET STATE EXAM
+</a>
+ RISE | REVISE | SUCCEED<br>
+ GK | GS | Current Affairs | Computer<br>
+ © 2026 TARGET STATE EXAM
+</footer>
+
+<script>
+const data = [
+
+["Which Harappan site is known for its elaborate water conservation system and a large signboard with ten big Indus script signs?",["Dholavira","Banawali","Surkotada","Chanhudaro"],0,"Dholavira in Kutch, Gujarat has a sophisticated system of reservoirs and a signboard with ten large Indus script signs.","गुजरात के कच्छ में स्थित धोलावीरा में जल संरक्षण की उन्नत प्रणाली और सिंधु लिपि के दस बड़े चिह्नों वाला साइनबोर्ड मिला है।"],
+
+["Which Mahajanapada had its capital at Suktimati?",["Chedi","Vatsa","Avanti","Kuru"],0,"Chedi, one of the sixteen Mahajanapadas, had its capital at Suktimati.","सोलह महाजनपदों में से चेदि की राजधानी शुक्तिमती थी।"],
+
+["In Kautilya's Arthashastra, the chief officer in charge of collecting revenue was called:",["Sannidhata","Samaharta","Pradeshtri","Akshapataladhyaksha"],1,"The Samaharta was the chief collector of revenue, while the Sannidhata was the chief treasurer.","समाहर्ता राजस्व संग्रह का प्रमुख अधिकारी था, जबकि सन्निधाता मुख्य कोषाध्यक्ष था।"],
+
+["Which Major Rock Edict of Ashoka describes the Kalinga War and his remorse?",["Major Rock Edict II","Major Rock Edict V","Major Rock Edict XIII","Pillar Edict VII"],2,"Major Rock Edict XIII describes the Kalinga War and Ashoka's change of heart.","अशोक के तेरहवें बृहद शिलालेख में कलिंग युद्ध और उसके पश्चाताप का वर्णन है।"],
+
+["The Prayaga Prashasti (Allahabad Pillar inscription) of Samudragupta was composed by:",["Harisena","Ravikirti","Vatsabhatti","Vishakhadatta"],0,"Harisena, the court poet and minister of Samudragupta, composed the Prayaga Prashasti.","समुद्रगुप्त के दरबारी कवि और मंत्री हरिषेण ने प्रयाग प्रशस्ति की रचना की थी।"],
+
+["The Aihole inscription composed by Ravikirti praises which Chalukya ruler?",["Pulakeshin I","Pulakeshin II","Vikramaditya I","Kirtivarman I"],1,"The Aihole inscription (634 CE) praises Pulakeshin II and mentions his victory over Harshavardhana.","ऐहोल अभिलेख (634 ई.) पुलकेशिन द्वितीय की प्रशंसा करता है और हर्षवर्धन पर उसकी विजय का उल्लेख करता है।"],
+
+["The Uttaramerur inscriptions of the Chola period (Parantaka I) throw light on:",["Naval administration","Village assembly election system","Temple architecture","Trade guilds"],1,"The Uttaramerur inscriptions describe the rules for election of members of village committees.","उत्तरमेरूर अभिलेख ग्राम समितियों के सदस्यों के चुनाव की प्रक्रिया पर प्रकाश डालते हैं।"],
+
+["Diwan-i-Kohi, a department for agricultural development, was established by:",["Alauddin Khalji","Muhammad bin Tughlaq","Firoz Shah Tughlaq","Sikandar Lodi"],1,"Muhammad bin Tughlaq set up Diwan-i-Kohi to promote agriculture, though the scheme largely failed.","मुहम्मद बिन तुगलक ने कृषि विकास के लिए दीवान-ए-कोही की स्थापना की थी, परंतु यह योजना काफी हद तक असफल रही।"],
+
+["In the Mughal Mansabdari system, the 'zat' rank indicated:",["Number of horsemen to be maintained","Personal rank and salary","Land revenue of the jagir","Judicial powers"],1,"Zat denoted the personal status and salary of the mansabdar, while sawar denoted the cavalry strength.","ज़ात मनसबदार की व्यक्तिगत प्रतिष्ठा और वेतन को दर्शाता था, जबकि सवार घुड़सवारों की संख्या को।"],
+
+["The Dahsala system of land revenue under Akbar was based on the average produce and prices of the preceding:",["5 years","10 years","15 years","20 years"],1,"Dahsala, associated with Raja Todar Mal, used the average of the previous ten years' produce and prices.","राजा टोडरमल से संबद्ध दहसाला प्रणाली पिछले दस वर्षों की औसत उपज और कीमतों पर आधारित थी।"],
+
+["The Suhrawardi Sufi order was firmly established in India by:",["Moinuddin Chishti","Bahauddin Zakariya","Nizamuddin Auliya","Fariduddin Ganj-i-Shakar"],1,"Shaikh Bahauddin Zakariya established the Suhrawardi silsila at Multan.","शेख बहाउद्दीन ज़कारिया ने मुल्तान में सुहरावर्दी सिलसिले की स्थापना की थी।"],
+
+["The Ilbert Bill controversy (1883) was related to:",["Press censorship","The right of Indian judges to try Europeans","Land revenue settlement","Restriction on arms"],1,"The Ilbert Bill proposed to let Indian judges try European offenders, and it was strongly opposed by Europeans.","इल्बर्ट बिल भारतीय न्यायाधीशों को यूरोपीय अपराधियों पर मुकदमा चलाने का अधिकार देने से संबंधित था, जिसका यूरोपीयों ने कड़ा विरोध किया।"],
+
+["In which Congress session was 'Swaraj' first declared as the goal of the Indian National Congress?",["Calcutta 1906","Surat 1907","Allahabad 1910","Lahore 1929"],0,"The 1906 Calcutta session under Dadabhai Naoroji declared Swaraj as the goal.","दादाभाई नौरोजी की अध्यक्षता में 1906 के कलकत्ता अधिवेशन में स्वराज को लक्ष्य घोषित किया गया।"],
+
+["Under the Poona Pact (1932), the number of seats reserved for the Depressed Classes in provincial legislatures was raised to:",["71","108","148","183"],2,"The Poona Pact increased the reserved seats from 71 (Communal Award) to 148.","पूना समझौते में आरक्षित सीटें सांप्रदायिक पंचाट के 71 से बढ़ाकर 148 कर दी गईं।"],
+
+["Which of the following was NOT a member of the Cabinet Mission (1946)?",["Pethick-Lawrence","Stafford Cripps","A.V. Alexander","Lord Mountbatten"],3,"The Cabinet Mission consisted of Pethick-Lawrence, Stafford Cripps and A.V. Alexander.","कैबिनेट मिशन में पेथिक लॉरेंस, स्टैफर्ड क्रिप्स और ए.वी. अलेक्जेंडर थे; माउंटबेटन इसके सदस्य नहीं थे।"],
+
+["Under which Article can Parliament legislate on a State List subject in the national interest after a Rajya Sabha resolution?",["Article 249","Article 250","Article 252","Article 254"],0,"Article 249 allows this if Rajya Sabha passes a resolution by a two-thirds majority of members present and voting.","अनुच्छेद 249 के तहत राज्यसभा के उपस्थित एवं मतदान करने वाले सदस्यों के दो-तिहाई बहुमत के प्रस्ताव पर संसद राज्य सूची के विषय पर कानून बना सकती है।"],
+
+["The 'Doctrine of Pleasure' regarding the tenure of civil servants is provided in:",["Article 310","Article 311","Article 312","Article 309"],0,"Article 310 provides that civil servants hold office during the pleasure of the President or Governor, subject to Article 311 safeguards.","अनुच्छेद 310 के अनुसार सिविल सेवक राष्ट्रपति या राज्यपाल के प्रसादपर्यंत पद धारण करते हैं, जो अनुच्छेद 311 के रक्षोपायों के अधीन है।"],
+
+["A Money Bill is defined in which Article of the Constitution?",["Article 109","Article 110","Article 111","Article 112"],1,"Article 110 defines a Money Bill; Article 109 deals with the special procedure for it in Rajya Sabha.","अनुच्छेद 110 धन विधेयक को परिभाषित करता है; अनुच्छेद 109 राज्यसभा में इसकी विशेष प्रक्रिया बताता है।"],
+
+["The Anti-Defection Law (Tenth Schedule) was added to the Constitution by which Amendment?",["42nd Amendment","52nd Amendment","61st Amendment","73rd Amendment"],1,"The 52nd Amendment (1985) added the Tenth Schedule.","52वें संशोधन (1985) द्वारा दसवीं अनुसूची जोड़ी गई।"],
+
+["The 'Basic Structure' doctrine was propounded by the Supreme Court in which case?",["Golaknath case","Kesavananda Bharati case","Minerva Mills case","Maneka Gandhi case"],1,"The Kesavananda Bharati v. State of Kerala (1973) case laid down the Basic Structure doctrine.","केशवानंद भारती बनाम केरल राज्य (1973) मामले में मूल संरचना का सिद्धांत प्रतिपादित हुआ।"],
+
+["A Proclamation of President's Rule under Article 356 must be approved by Parliament within:",["One month","Two months","Three months","Six months"],1,"After the 44th Amendment, the proclamation must be approved by both Houses within two months.","44वें संशोधन के बाद उद्घोषणा का दोनों सदनों द्वारा दो माह के भीतर अनुमोदन आवश्यक है।"],
+
+["The 29 subjects of Panchayats are listed in which Schedule of the Constitution?",["Ninth Schedule","Tenth Schedule","Eleventh Schedule","Twelfth Schedule"],2,"The Eleventh Schedule, added by the 73rd Amendment, lists 29 subjects for Panchayats.","73वें संशोधन द्वारा जोड़ी गई ग्यारहवीं अनुसूची में पंचायतों के 29 विषय हैं।"],
+
+["Who was the Constitutional Advisor to the Constituent Assembly of India?",["B.N. Rau","K.M. Munshi","Alladi Krishnaswami Ayyar","S.N. Mukherjee"],0,"B.N. Rau was the Constitutional Advisor and prepared the initial draft of the Constitution.","बी.एन. राव संविधान सभा के संवैधानिक सलाहकार थे और उन्होंने संविधान का प्रारंभिक प्रारूप तैयार किया था।"],
+
+["Regional Rural Banks (RRBs) were established in 1975 on the recommendation of which committee?",["Narasimham Committee","Kelkar Committee","Rangarajan Committee","Tarapore Committee"],0,"The Narasimham Working Group (1975) recommended RRBs, which were set up under the RRB Act, 1976.","नरसिम्हम कार्य समूह (1975) की सिफारिश पर क्षेत्रीय ग्रामीण बैंक बनाए गए, जो RRB अधिनियम 1976 के तहत स्थापित हुए।"],
+
+["The Mahalanobis model was the basis of which Five Year Plan?",["First Plan","Second Plan","Third Plan","Fourth Plan"],1,"The Second Plan (1956–61) was based on the Mahalanobis model, stressing heavy industry.","द्वितीय पंचवर्षीय योजना (1956–61) महालनोबिस मॉडल पर आधारित थी, जिसमें भारी उद्योगों पर बल दिया गया।"],
+
+["The GST Council is provided for under which Article of the Constitution?",["Article 246A","Article 268A","Article 279A","Article 280"],2,"Article 279A, inserted by the 101st Amendment, provides for the GST Council.","101वें संशोधन द्वारा जोड़ा गया अनुच्छेद 279A जीएसटी परिषद का प्रावधान करता है।"],
+
+["Winter rainfall brought by Western Disturbances in north-western India is most beneficial for which crop?",["Rice","Wheat","Cotton","Jute"],1,"Western Disturbances bring winter rain that benefits the Rabi crop, especially wheat.","पश्चिमी विक्षोभ से होने वाली शीतकालीन वर्षा रबी फसल, विशेषकर गेहूँ के लिए लाभदायक होती है।"],
+
+["The Zoji La pass connects which two places?",["Srinagar and Leh","Manali and Leh","Shimla and Kinnaur","Gangtok and Lhasa"],0,"Zoji La in the Himalayas connects the Kashmir Valley (Srinagar) with Ladakh (Leh).","हिमालय में स्थित ज़ोजिला दर्रा कश्मीर घाटी (श्रीनगर) को लद्दाख (लेह) से जोड़ता है।"],
+
+["The Humboldt Current in the Pacific Ocean is also known as:",["Peru Current","Benguela Current","Canary Current","California Current"],0,"The Humboldt Current is a cold current flowing along the western coast of South America, also called the Peru Current.","हम्बोल्ट धारा दक्षिण अमेरिका के पश्चिमी तट पर बहने वाली ठंडी धारा है, जिसे पेरू धारा भी कहते हैं।"],
+
+["Which Indian state has the largest mangrove cover?",["Gujarat","West Bengal","Odisha","Andhra Pradesh"],1,"West Bengal, with the Sundarbans, has the largest mangrove cover in India.","सुंदरबन के कारण पश्चिम बंगाल में भारत का सबसे बड़ा मैंग्रोव आवरण है।"]
+];
+
+let answers=Array(data.length).fill(null);
+let mode="test";
+let lang="en";
+let revealed=false;
+
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("test").style.display="block";
+ render();
+ window.scrollTo(0,0);
+}
+
+function setLang(value){
+ lang=value;
+ document.querySelector(".hero h1").textContent=
+ lang==="hi"?"सामान्य अध्ययन टेस्ट":"GENERAL STUDIES TEST";
+ document.querySelector(".hero p").textContent=
+ lang==="hi"?"मध्यम से उच्च स्तर":"Moderate to Advanced Level";
+}
+
+function render(){
+ let html="";
+ data.forEach((q,i)=>{
+  html+=`
+  <div class="question" id="q${i}">
+   <div class="qhead">
+    <span class="qno">Q${i+1}.</span>
+    <span class="level">Advanced</span>
+    <span class="level">Mixed GS</span>
+   </div>
+   <div class="qtext">${q[0]}</div>
+   ${q[1].map((op,j)=>`
+    <button class="option ${answers[i]===j?'selected':''}"
+     onclick="choose(${i},${j})">
+     (${String.fromCharCode(97+j)}) &nbsp; ${op}
+    </button>`).join("")}
+   <div class="explain" id="e${i}">
+    <b>Correct Answer:</b> ${q[1][q[2]]}<br>
+    <b>Explanation:</b> ${q[3]}<br>
+    <b>हिंदी व्याख्या:</b> ${q[4]}
+   </div>
+  </div>`;
+ });
+ document.getElementById("questions").innerHTML=html;
+ update();
+ if(revealed) showAnswers();
+}
+
+function choose(i,j){
+ if(revealed)return;
+ answers[i]=j;
+ if(mode==="practice"){
+  document.getElementById("e"+i).classList.add("show");
+  mark(i);
+ }
+ update();
+}
+
+function mark(i){
+ let q=data[i], card=document.getElementById("q"+i);
+ let buttons=card.querySelectorAll(".option");
+ buttons.forEach((b,j)=>{
+  b.classList.remove("correct","wrong");
+  if(j===q[2])b.classList.add("correct");
+  if(answers[i]===j && j!==q[2])b.classList.add("wrong");
+ });
+}
+
+function update(){
+ let attempted=answers.filter(a=>a!==null).length;
+ let correct=0,wrong=0;
+ answers.forEach((a,i)=>{
+  if(a===null)return;
+  if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("score").textContent=
+ `Attempted: ${attempted}/30 | Correct: ${correct} | Wrong: ${wrong} | Score: ${score.toFixed(2)}`;
+}
+
+function showAnswers(){
+ revealed=true;
+ data.forEach((q,i)=>{
+  mark(i);
+  document.getElementById("e"+i).classList.add("show");
+ });
+}
+
+function finish(){
+ showAnswers();
+ let correct=0,wrong=0,unattempted=0;
+ answers.forEach((a,i)=>{
+  if(a===null)unattempted++;
+  else if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("test").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").textContent="Your Score: "+score.toFixed(2)+" / 30";
+ document.getElementById("finalDetail").textContent=
+ `Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}`;
+ window.scrollTo(0,0);
+}
+
+function resetTest(){
+ answers=Array(data.length).fill(null);
+ revealed=false;
+ document.getElementById("result").style.display="none";
+ document.getElementById("welcome").style.display="block";
+ document.getElementById("test").style.display="none";
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
