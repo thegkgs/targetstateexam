@@ -240,12 +240,7 @@ ${(lang==="hi"?q[3]:q[2])[q[4]]}<br>
 <b>${lang==="hi"?"व्याख्या:":"Explanation:"}</b>
 ${lang==="hi"?q[6]:q[5]}
 </div>
-   <div class="explain" id="e${i}">
-    <b>Correct Answer:</b> ${q[1][q[2]]}<br>
-    <b>Explanation:</b> ${q[3]}<br>
-    <b>हिंदी व्याख्या:</b> ${q[4]}
-   </div>
-  </div>`;
+  
  });
  document.getElementById("questions").innerHTML=html;
  update();
