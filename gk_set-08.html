@@ -398,7 +398,7 @@ function finish() {
     document.getElementById("finalDetail").textContent =
         `${lang === "hi" ? "सही" : "Correct"}: ${correct} | ` +
         `${lang === "hi" ? "गलत" : "Wrong"}: ${wrong} | ` +
-        ${lang === "hi" ? "छोड़े गए" : "Unattempted"}: ${unattempted};
+        `${lang === "hi" ? "छोड़े गए" : "Unattempted"}: ${unattempted}`;
 
     window.scrollTo(0, 0);
 }
