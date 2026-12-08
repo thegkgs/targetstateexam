@@ -194,124 +194,226 @@ const data = [
 
 ];
 
-let answers=Array(data.length).fill(null);
-let mode="test";
-let lang="en";
-let revealed=false;
+let answers = Array(data.length).fill(null);
+let mode = "test";
+let lang = "en";
+let revealed = false;
 
-function start(){
- document.getElementById("welcome").style.display="none";
- document.getElementById("test").style.display="block";
- render();
- window.scrollTo(0,0);
+function start() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("test").style.display = "block";
+    document.getElementById("result").style.display = "none";
+
+    render();
+    window.scrollTo(0, 0);
 }
 
-function setLang(value){
-lang=value;
+function setLang(value) {
+    lang = value;
 
-document.querySelector(".hero h1").textContent=
-lang==="hi"?"सामान्य अध्ययन टेस्ट":"GENERAL STUDIES TEST";
+    document.querySelector(".hero h1").textContent =
+        lang === "hi" ? "सामान्य अध्ययन टेस्ट" : "GENERAL STUDIES TEST";
 
-document.querySelector(".hero p").textContent=
-lang==="hi"?"मध्यम से उच्च स्तर":"Moderate to Advanced Level";
+    document.querySelector(".hero p").textContent =
+        lang === "hi" ? "मध्यम से उच्च स्तर" : "Moderate to Advanced Level";
 
-render();
+    render();
 }
 
-function render(){
- let html="";
- data.forEach((q,i)=>{
-  html+=`
-  <div class="question" id="q${i}">
-   <div class="qhead">
-  <div class="qtext">${lang==="hi" ? q[1] : q[0]}</div>
+function render() {
+    let html = "";
 
-${(lang==="hi" ? q[3] : q[2]).map((op,j)=>`
-<button class="option ${answers[i]===j?'selected':''}"
-onclick="choose(${i},${j})">
-${String.fromCharCode(97+j)}) &nbsp; ${op}
-</button>
-`).join("")}
+    data.forEach((q, i) => {
 
-<div class="explain" id="e${i}">
-<b>${lang==="hi"?"सही उत्तर:":"Correct Answer:"}</b>
-${(lang==="hi"?q[3]:q[2])[q[4]]}<br>
+        // Hindi question/options: optional fields
+        let question = (lang === "hi" && q[5]) ? q[5] : q[0];
 
-<b>${lang==="hi"?"व्याख्या:":"Explanation:"}</b>
-${lang==="hi"?q[6]:q[5]}
-</div>
-  
- });
- document.getElementById("questions").innerHTML=html;
- update();
- if(revealed) showAnswers();
+        let options = (lang === "hi" && q[6]) ? q[6] : q[1];
+
+        let explanation = lang === "hi" ? q[4] : q[3];
+
+        html += `
+        <div class="question" id="q${i}">
+
+            <div class="qhead">
+                <span class="qno">
+                    ${lang === "hi" ? "प्रश्न" : "Question"} ${i + 1}
+                </span>
+                <span class="level">
+                    ${lang === "hi" ? "उच्च स्तर" : "Advanced Level"}
+                </span>
+            </div>
+
+            <div class="qtext">${question}</div>
+
+            ${options.map((op, j) => `
+                <button
+                    class="option ${answers[i] === j ? 'selected' : ''}"
+                    onclick="choose(${i},${j})">
+
+                    ${String.fromCharCode(65 + j)}. ${op}
+
+                </button>
+            `).join("")}
+
+            <div class="explain ${revealed || (mode === "practice" && answers[i] !== null) ? "show" : ""}"
+                 id="e${i}">
+
+                <b>${lang === "hi" ? "सही उत्तर:" : "Correct Answer:"}</b>
+                ${options[q[2]]}
+
+                <br><br>
+
+                <b>${lang === "hi" ? "व्याख्या:" : "Explanation:"}</b>
+                ${explanation}
+
+            </div>
+
+        </div>
+        `;
+    });
+
+    document.getElementById("questions").innerHTML = html;
+
+    update();
+
+    if (revealed) {
+        data.forEach((q, i) => mark(i));
+    }
+
+    if (mode === "practice") {
+        answers.forEach((a, i) => {
+            if (a !== null) mark(i);
+        });
+    }
 }
 
-function choose(i,j){
- if(revealed)return;
- answers[i]=j;
- if(mode==="practice"){
-  document.getElementById("e"+i).classList.add("show");
-  mark(i);
- }
- update();
+function choose(i, j) {
+    if (revealed) return;
+
+    answers[i] = j;
+
+    let card = document.getElementById("q" + i);
+    let buttons = card.querySelectorAll(".option");
+
+    buttons.forEach((b, index) => {
+        b.classList.toggle("selected", index === j);
+    });
+
+    if (mode === "practice") {
+        document.getElementById("e" + i).classList.add("show");
+        mark(i);
+    }
+
+    update();
 }
 
-function mark(i){
- let q=data[i], card=document.getElementById("q"+i);
- let buttons=card.querySelectorAll(".option");
- buttons.forEach((b,j)=>{
-  b.classList.remove("correct","wrong");
-  if(j===q[2])b.classList.add("correct");
-  if(answers[i]===j && j!==q[2])b.classList.add("wrong");
- });
+function mark(i) {
+    let q = data[i];
+    let card = document.getElementById("q" + i);
+
+    if (!card) return;
+
+    let buttons = card.querySelectorAll(".option");
+
+    buttons.forEach((b, j) => {
+
+        b.classList.remove("correct", "wrong");
+
+        if (j === q[2]) {
+            b.classList.add("correct");
+        }
+
+        if (answers[i] === j && j !== q[2]) {
+            b.classList.add("wrong");
+        }
+    });
 }
 
-function update(){
- let attempted=answers.filter(a=>a!==null).length;
- let correct=0,wrong=0;
- answers.forEach((a,i)=>{
-  if(a===null)return;
-  if(a===data[i][2])correct++;
-  else wrong++;
- });
- let score=correct-wrong*.25;
-document.getElementById("score").textContent =
-`Attempted: ${attempted}/30 | Correct: ${correct} | Wrong: ${wrong} | Score: ${score.toFixed(2)}`;
+function update() {
+    let attempted = answers.filter(a => a !== null).length;
+
+    let correct = 0;
+    let wrong = 0;
+
+    answers.forEach((a, i) => {
+        if (a === null) return;
+
+        if (a === data[i][2]) {
+            correct++;
+        } else {
+            wrong++;
+        }
+    });
+
+    let score = correct - wrong * 0.25;
+
+    document.getElementById("score").textContent =
+        `${lang === "hi" ? "प्रयास" : "Attempted"}: ${attempted}/${data.length} | ` +
+        `${lang === "hi" ? "सही" : "Correct"}: ${correct} | ` +
+        `${lang === "hi" ? "गलत" : "Wrong"}: ${wrong} | ` +
+        Score: ${score.toFixed(2)};
 }
 
-function showAnswers(){
- revealed=true;
- data.forEach((q,i)=>{
-  mark(i);
-  document.getElementById("e"+i).classList.add("show");
- });
+function showAnswers() {
+    revealed = true;
+
+    data.forEach((q, i) => {
+        mark(i);
+
+        let explanation = document.getElementById("e" + i);
+
+        if (explanation) {
+            explanation.classList.add("show");
+        }
+    });
 }
 
-function finish(){
- showAnswers();
- let correct=0,wrong=0,unattempted=0;
- answers.forEach((a,i)=>{
-  if(a===null)unattempted++;
-  else if(a===data[i][2])correct++;
-  else wrong++;
- });
- let score=correct-wrong*.25;
- document.getElementById("test").style.display="none";
- document.getElementById("result").style.display="block";
- document.getElementById("finalScore").textContent="Your Score: "+score.toFixed(2)+" / 30";
- document.getElementById("finalDetail").textContent=
- `Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}`;
- window.scrollTo(0,0);
+function finish() {
+    showAnswers();
+
+    let correct = 0;
+    let wrong = 0;
+    let unattempted = 0;
+
+    answers.forEach((a, i) => {
+        if (a === null) {
+            unattempted++;
+        } else if (a === data[i][2]) {
+            correct++;
+        } else {
+            wrong++;
+        }
+    });
+
+    let score = correct - wrong * 0.25;
+
+    document.getElementById("test").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+        (lang === "hi" ? "आपका स्कोर: " : "Your Score: ") +
+        score.toFixed(2) + " / " + data.length;
+
+    document.getElementById("finalDetail").textContent =
+        `${lang === "hi" ? "सही" : "Correct"}: ${correct} | ` +
+        `${lang === "hi" ? "गलत" : "Wrong"}: ${wrong} | ` +
+        ${lang === "hi" ? "छोड़े गए" : "Unattempted"}: ${unattempted};
+
+    window.scrollTo(0, 0);
 }
 
-function resetTest(){
- answers=Array(data.length).fill(null);
- revealed=false;
- document.getElementById("result").style.display="none";
- document.getElementById("welcome").style.display="block";
- document.getElementById("test").style.display="none";
- window.scrollTo(0,0);
+function resetTest() {
+    answers = Array(data.length).fill(null);
+
+    revealed = false;
+    mode = "test";
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("test").style.display = "none";
+    document.getElementById("welcome").style.display = "block";
+
+    window.scrollTo(0, 0);
 }
 </script>
 </body>
