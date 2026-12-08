@@ -207,11 +207,15 @@ function start(){
 }
 
 function setLang(value){
- lang=value;
- document.querySelector(".hero h1").textContent=
- lang==="hi"?"सामान्य अध्ययन टेस्ट":"GENERAL STUDIES TEST";
- document.querySelector(".hero p").textContent=
- lang==="hi"?"मध्यम से उच्च स्तर":"Moderate to Advanced Level";
+lang=value;
+
+document.querySelector(".hero h1").textContent=
+lang==="hi"?"सामान्य अध्ययन टेस्ट":"GENERAL STUDIES TEST";
+
+document.querySelector(".hero p").textContent=
+lang==="hi"?"मध्यम से उच्च स्तर":"Moderate to Advanced Level";
+
+render();
 }
 
 function render(){
@@ -220,16 +224,22 @@ function render(){
   html+=`
   <div class="question" id="q${i}">
    <div class="qhead">
-    <span class="qno">Q${i+1}.</span>
-    <span class="level">Advanced</span>
-    <span class="level">Mixed GS</span>
-   </div>
-   <div class="qtext">${q[0]}</div>
-   ${q[1].map((op,j)=>`
-    <button class="option ${answers[i]===j?'selected':''}"
-     onclick="choose(${i},${j})">
-     (${String.fromCharCode(97+j)}) &nbsp; ${op}
-    </button>`).join("")}
+  <div class="qtext">${lang==="hi" ? q[1] : q[0]}</div>
+
+${(lang==="hi" ? q[3] : q[2]).map((op,j)=>`
+<button class="option ${answers[i]===j?'selected':''}"
+onclick="choose(${i},${j})">
+${String.fromCharCode(97+j)}) &nbsp; ${op}
+</button>
+`).join("")}
+
+<div class="explain" id="e${i}">
+<b>${lang==="hi"?"सही उत्तर:":"Correct Answer:"}</b>
+${(lang==="hi"?q[3]:q[2])[q[4]]}<br>
+
+<b>${lang==="hi"?"व्याख्या:":"Explanation:"}</b>
+${lang==="hi"?q[6]:q[5]}
+</div>
    <div class="explain" id="e${i}">
     <b>Correct Answer:</b> ${q[1][q[2]]}<br>
     <b>Explanation:</b> ${q[3]}<br>
