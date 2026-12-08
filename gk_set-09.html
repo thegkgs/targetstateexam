@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f1f4f9;color:#172033}
+header{background:linear-gradient(120deg,#12305c,#075b79);color:white;padding:25px 5%}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{background:#f28b13;color:white;padding:15px;border-radius:50%;font-weight:bold}
+.brand h3{font-size:20px}
+.tag{font-size:13px;color:#ffd18c;margin-top:7px;letter-spacing:1px}
+.hero{margin-top:35px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d9e7f6;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.orange{background:#f28b13;color:white}
+.blue{background:#23466f;color:white}
+.white{background:white;color:#19385e;border:1px solid #ccd5e2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}
+.stat{background:#ffffff20;padding:15px;border-radius:10px}
+.stat b{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:13px;color:#dce8f5}
+main{max-width:950px;margin:20px auto;padding:0 12px}
+.intro,.question{background:white;border-radius:12px;padding:18px;margin-bottom:13px;box-shadow:0 2px 8px #0000000c}
+.intro{text-align:center;padding:35px 15px}
+.intro h2{color:#173b68;margin-bottom:15px}
+.question{border:1px solid #e1e6ed;border-left:4px solid #183c69}
+.qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qno{font-weight:bold;color:#173b68}
+.level{background:#fff1d9;color:#a65d00;padding:4px 8px;border-radius:12px;font-size:11px}
+.qtext{font-weight:bold;line-height:1.6;margin-bottom:12px}
+.option{display:block;width:100%;text-align:left;background:#f7f8fb;border:1px solid #dce2eb;margin:7px 0;padding:11px;border-radius:7px;font-weight:normal;color:#263449}
+.option.selected{border:1px solid #e98a12;background:#fff2dc}
+.option.correct{background:#dcfce7;border-color:#22a35a}
+.option.wrong{background:#fee2e2;border-color:#dc4444}
+.explain{display:none;background:#edf5ff;padding:12px;margin-top:10px;border-radius:7px;line-height:1.6;font-size:14px}
+.explain.show{display:block}
+.toolbar{background:white;padding:12px;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px}
+.small{font-size:13px;color:#334155}
+footer{text-align:center;padding:25px;color:#64748b;line-height:2}
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:23px}
+ .brand h3{font-size:16px}
+ .intro{padding:25px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div style="display:flex;gap:12px;align-items:center">
+   <div class="logo">TSE</div>
+   <div>
+    <h3>TARGET STATE EXAM</h3>
+    <div class="tag">RISE | REVISE | SUCCEED</div>
+   </div>
+  </div>
+  <div style="font-size:42px;font-weight:bold;color:#ff941c">09</div>
+ </div>
+
+ <div class="hero">
+  <h1>GENERAL STUDIES TEST</h1>
+  <p>Moderate to Advanced Level</p>
+  <div class="tag">RISE | REVISE | SUCCEED</div>
+
+  <div class="controls">
+   <button class="orange" onclick="setLang('en')">ENGLISH</button>
+   <button class="blue" onclick="setLang('hi')">हिंदी</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><b>30</b><span>Questions</span></div>
+   <div class="stat"><b>20 Sec</b><span>Per Question</span></div>
+   <div class="stat"><b>+1</b><span>Correct</span></div>
+   <div class="stat"><b>-0.25</b><span>Wrong</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="intro" id="welcome">
+  <h2>GS CHALLENGE 2026</h2>
+  <h3 style="margin:15px">30 Questions | Moderate to Advanced</h3>
+  <p style="margin:12px">Practice GK, GS, Current Affairs & Computer Science.</p>
+  <p style="margin:12px">Correct: +1 | Wrong: -0.25 | Unattempted: 0</p>
+  <br>
+  <button class="orange" onclick="start()">START TEST</button>
+ </section>
+
+ <section id="test" style="display:none">
+  <div class="toolbar">
+   <div>
+    <button class="white" onclick="mode='test';update()">Test</button>
+    <button class="blue" onclick="mode='practice';update()">Practice</button>
+   </div>
+   <div class="small" id="score">Attempted: 0/30 | Correct: 0 | Wrong: 0 | Score: 0</div>
+  </div>
+
+  <div class="toolbar">
+   <button class="white" onclick="showAnswers()">Show All Answers</button>
+   <button class="white" onclick="resetTest()">Reset</button>
+   <button class="orange" onclick="finish()">Submit Test</button>
+  </div>
+
+  <div id="questions"></div>
+ </section>
+
+ <section id="result" class="intro" style="display:none">
+  <h2>TEST RESULT</h2>
+  <h3 id="finalScore"></h3>
+  <p id="finalDetail" style="margin:15px"></p>
+  <button class="orange" onclick="resetTest()">RESTART TEST</button>
+ </section>
+</main>
+
+<footer>
+ <b>TARGET STATE EXAM</b><br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+    TARGET STATE EXAM
+</a>
+ RISE | REVISE | SUCCEED<br>
+ GK | GS | Current Affairs | Computer<br>
+ © 2026 TARGET STATE EXAM
+</footer>
+
+<script>
+const data = [
+
+["Which Harappan site is associated with the discovery of a Persian Gulf seal?",["Lothal","Mohenjo-daro","Harappa","Rakhigarhi"],0,"Lothal has yielded seals and other artifacts indicating its overseas trade connections, including links with the Persian Gulf region.","लोथल से प्राप्त मुहरें और अन्य पुरावशेष फारस की खाड़ी क्षेत्र के साथ विदेशी व्यापारिक संबंधों का संकेत देते हैं।","फारस की खाड़ी की मुहर की खोज किस हड़प्पा स्थल से संबंधित है?",["लोथल","मोहनजोदड़ो","हड़प्पा","राखीगढ़ी"]],
+
+["Which archaeological site is famous for the discovery of a terracotta model of a plough?",["Banawali","Ropar","Daimabad","Surkotada"],0,"Banawali in Haryana is associated with the discovery of a terracotta model of a plough.","हरियाणा के बनावली से मिट्टी के हल का एक प्रतिरूप प्राप्त हुआ है।","मिट्टी के हल का प्रतिरूप किस पुरातात्विक स्थल से प्राप्त हुआ है?",["बनावली","रोपड़","दैमाबाद","सुरकोटदा"]],
+
+["Which Harappan site is located on the bank of the ancient river Ghaggar?",["Dholavira","Kalibangan","Lothal","Alamgirpur"],1,"Kalibangan was situated on the banks of the Ghaggar River in present-day Rajasthan.","कालीबंगा वर्तमान राजस्थान में प्राचीन घग्गर नदी के किनारे स्थित था।","कौन-सा हड़प्पा स्थल प्राचीन घग्गर नदी के किनारे स्थित था?",["धोलावीरा","कालीबंगा","लोथल","आलमगीरपुर"]],
+
+["Which Vedic deity was primarily associated with cosmic order (Rita)?",["Indra","Varuna","Agni","Soma"],1,"Varuna was associated with Rita, the cosmic and moral order governing the universe.","वरुण को ऋत अर्थात ब्रह्मांडीय और नैतिक व्यवस्था का संरक्षक माना गया था।","कौन-सा वैदिक देवता मुख्य रूप से ब्रह्मांडीय व्यवस्था (ऋत) से संबंधित था?",["इंद्र","वरुण","अग्नि","सोम"]],
+
+["Which Brahmana text is associated with the Shukla Yajurveda?",["Aitareya Brahmana","Shatapatha Brahmana","Gopatha Brahmana","Panchavimsha Brahmana"],1,"The Shatapatha Brahmana is associated with the Shukla Yajurveda and provides detailed descriptions of Vedic rituals.","शतपथ ब्राह्मण शुक्ल यजुर्वेद से संबंधित है और इसमें वैदिक यज्ञों का विस्तृत वर्णन है।","कौन-सा ब्राह्मण ग्रंथ शुक्ल यजुर्वेद से संबंधित है?",["ऐतरेय ब्राह्मण","शतपथ ब्राह्मण","गोपथ ब्राह्मण","पंचविंश ब्राह्मण"]],
+
+["Which ancient Indian grammarian wrote the Mahabhashya?",["Panini","Patanjali","Katyayana","Bhartrihari"],1,"Patanjali composed the Mahabhashya, an important commentary on Panini's Ashtadhyayi.","पतंजलि ने पाणिनि की अष्टाध्यायी पर महाभाष्य की रचना की थी।","किस प्राचीन भारतीय व्याकरणाचार्य ने महाभाष्य की रचना की थी?",["पाणिनि","पतंजलि","कात्यायन","भर्तृहरि"]],
+
+["Who was the first Tirthankara of the present Jain cosmic cycle?",["Parshvanatha","Mahavira","Rishabhanatha","Neminatha"],2,"Rishabhanatha, also known as Adinatha, is regarded as the first Tirthankara of the present Jain cycle.","ऋषभनाथ, जिन्हें आदिनाथ भी कहा जाता है, वर्तमान जैन कालचक्र के प्रथम तीर्थंकर माने जाते हैं।","वर्तमान जैन कालचक्र के प्रथम तीर्थंकर कौन थे?",["पार्श्वनाथ","महावीर","ऋषभनाथ","नेमिनाथ"]],
+
+["Which Buddhist philosophical school is especially associated with Nagarjuna?",["Yogachara","Madhyamaka","Vaibhashika","Sautrantika"],1,"Nagarjuna is regarded as the principal philosopher of the Madhyamaka school, emphasizing the doctrine of emptiness (Shunyata).","नागार्जुन माध्यमक दर्शन के प्रमुख आचार्य थे। इस दर्शन में शून्यता के सिद्धांत पर बल दिया गया है।","नागार्जुन का संबंध विशेष रूप से किस बौद्ध दार्शनिक संप्रदाय से था?",["योगाचार","माध्यमक","वैभाषिक","सौत्रांतिक"]],
+
+["Which ruler convened the Third Buddhist Council at Pataliputra according to Theravada tradition?",["Bimbisara","Ashoka","Kanishka","Ajatashatru"],1,"Ashoka is traditionally credited with convening the Third Buddhist Council at Pataliputra under the leadership of Moggaliputta Tissa.","थेरवाद परंपरा के अनुसार अशोक ने मोग्गलिपुत्त तिस्स के नेतृत्व में पाटलिपुत्र में तीसरी बौद्ध संगीति आयोजित कराई थी।","थेरवाद परंपरा के अनुसार पाटलिपुत्र में तीसरी बौद्ध संगीति किस शासक ने आयोजित कराई थी?",["बिंबिसार","अशोक","कनिष्क","अजातशत्रु"]],
+
+["Which ancient text is traditionally attributed to Kautilya?",["Mudrarakshasa","Arthashastra","Rajatarangini","Ashtadhyayi"],1,"Kautilya, also known as Chanakya, is traditionally credited with the Arthashastra, a treatise on statecraft and administration.","कौटिल्य, जिन्हें चाणक्य भी कहा जाता है, को अर्थशास्त्र का रचयिता माना जाता है।","परंपरागत रूप से किस प्राचीन ग्रंथ की रचना कौटिल्य को सौंपी जाती है?",["मुद्राराक्षस","अर्थशास्त्र","राजतरंगिणी","अष्टाध्यायी"]],
+
+["Which Mauryan ruler was known by the title Amitraghata?",["Chandragupta Maurya","Bindusara","Ashoka","Dasharatha"],1,"Bindusara was known by the title Amitraghata, commonly interpreted as slayer of enemies.","बिंदुसार को अमितघात की उपाधि से जाना जाता था, जिसका सामान्य अर्थ शत्रुओं का संहारक है।","किस मौर्य शासक को अमितघात की उपाधि से जाना जाता था?",["चंद्रगुप्त मौर्य","बिंदुसार","अशोक","दशरथ"]],
+
+["Which Greek ambassador visited the court of Bindusara?",["Megasthenes","Deimachus","Heliodorus","Dionysius"],1,"Deimachus was sent as an ambassador to the court of Bindusara by the Seleucid ruler Antiochus I.","सेल्यूकस वंश के शासक एंटियोकस प्रथम ने डाइमेकस को बिंदुसार के दरबार में राजदूत बनाकर भेजा था।","बिंदुसार के दरबार में किस यूनानी राजदूत ने यात्रा की थी?",["मेगस्थनीज","डाइमेकस","हेलियोडोरस","डायोनिसियस"]],
+
+["The Besnagar Garuda Pillar inscription is associated with which Indo-Greek ambassador?",["Menander","Heliodorus","Antialcidas","Apollodotus"],1,"Heliodorus, an ambassador of the Indo-Greek king Antialcidas, erected the Garuda pillar at Besnagar in devotion to Vasudeva.","इंडो-ग्रीक राजा एंटियाल्किडास के राजदूत हेलियोडोरस ने वासुदेव की भक्ति में बेसनगर में गरुड़ स्तंभ स्थापित कराया था।","बेसनगर का गरुड़ स्तंभ अभिलेख किस इंडो-ग्रीक राजदूत से संबंधित है?",["मिनांडर","हेलियोडोरस","एंटियाल्किडास","अपोलोडोटस"]],
+
+["Which Shaka ruler issued the famous Junagadh inscription in Sanskrit?",["Nahapana","Rudradaman I","Chashtana","Maues"],1,"Rudradaman I issued the Junagadh inscription around 150 CE, an important early long Sanskrit inscription.","रुद्रदामन प्रथम ने लगभग 150 ईस्वी में जूनागढ़ अभिलेख जारी किया था, जो प्रारंभिक विस्तृत संस्कृत अभिलेखों में महत्वपूर्ण है।","किस शक शासक ने प्रसिद्ध संस्कृत जूनागढ़ अभिलेख जारी किया था?",["नहपान","रुद्रदामन प्रथम","चष्टन","माउस"]],
+
+["Who was the author of the ancient medical treatise Charaka Samhita?",["Sushruta","Charaka","Vagbhata","Madhava"],1,"Charaka is traditionally associated with the Charaka Samhita, one of the foundational texts of Ayurveda.","चरक को चरक संहिता से संबंधित माना जाता है, जो आयुर्वेद के प्रमुख आधारभूत ग्रंथों में से एक है।","प्राचीन चिकित्सा ग्रंथ चरक संहिता के रचयिता कौन थे?",["सुश्रुत","चरक","वाग्भट","माधव"]],
+
+["Which Gupta ruler successfully repelled the Hunas during the early phase of their invasion?",["Chandragupta I","Skandagupta","Kumaragupta I","Samudragupta"],1,"Skandagupta is credited with resisting the Huna invasions, as indicated by his inscriptions.","स्कंदगुप्त को हूण आक्रमणों का सफलतापूर्वक प्रतिरोध करने का श्रेय दिया जाता है।","हूणों के आक्रमण के प्रारंभिक चरण में किस गुप्त शासक ने उनका सफलतापूर्वक प्रतिरोध किया था?",["चंद्रगुप्त प्रथम","स्कंदगुप्त","कुमारगुप्त प्रथम","समुद्रगुप्त"]],
+
+["Which inscription provides information about the construction of Sudarshana Lake during the Gupta period?",["Junagadh inscription of Skandagupta","Allahabad Pillar inscription","Mehrauli Iron Pillar inscription","Eran inscription"],0,"The Junagadh inscription of Skandagupta records the restoration of Sudarshana Lake by his provincial governor Parnadatta's son Chakrapalita.","स्कंदगुप्त के जूनागढ़ अभिलेख में प्रांतीय अधिकारी पर्णदत्त के पुत्र चक्रपालित द्वारा सुदर्शन झील के पुनर्निर्माण का उल्लेख है।","गुप्त काल में सुदर्शन झील के निर्माण या पुनर्निर्माण की जानकारी किस अभिलेख से मिलती है?",["स्कंदगुप्त का जूनागढ़ अभिलेख","इलाहाबाद स्तंभ अभिलेख","मेहरौली लौह स्तंभ अभिलेख","एरण अभिलेख"]],
+
+["Who composed the Sanskrit drama Malavikagnimitram?",["Vishakhadatta","Kalidasa","Bhavabhuti","Bhasa"],1,"Kalidasa composed Malavikagnimitram, a Sanskrit drama based on the life of Shunga ruler Agnimitra.","कालिदास ने मालविकाग्निमित्रम् नामक संस्कृत नाटक की रचना की, जो शुंग शासक अग्निमित्र से संबंधित है।","संस्कृत नाटक मालविकाग्निमित्रम् की रचना किसने की थी?",["विशाखदत्त","कालिदास","भवभूति","भास"]],
+
+["Which ancient Indian scholar is associated with the work Brihat Samhita?",["Aryabhata","Varahamihira","Brahmagupta","Bhaskara I"],1,"Varahamihira composed Brihat Samhita, an encyclopedic Sanskrit work dealing with astronomy, astrology and other subjects.","वराहमिहिर ने बृहत्संहिता की रचना की, जिसमें खगोल विज्ञान, ज्योतिष और अन्य विषयों का वर्णन है।","बृहत्संहिता ग्रंथ किस प्राचीन भारतीय विद्वान से संबंधित है?",["आर्यभट्ट","वराहमिहिर","ब्रह्मगुप्त","भास्कर प्रथम"]],
+
+["Which ruler of Kashmir is associated with the historical chronicle Rajatarangini?",["Lalitaditya","Kalhana","Avantivarman","Jayapida"],1,"Kalhana composed Rajatarangini in the 12th century, documenting the history of Kashmir's rulers.","कल्हण ने 12वीं शताब्दी में राजतरंगिणी की रचना की, जिसमें कश्मीर के शासकों का इतिहास वर्णित है।","कश्मीर के ऐतिहासिक ग्रंथ राजतरंगिणी की रचना किसने की थी?",["ललितादित्य","कल्हण","अवंतीवर्मन","जयापीड"]],
+
+["Who founded the Pala dynasty in Bengal?",["Dharmapala","Devapala","Gopala","Mahipala"],2,"Gopala founded the Pala dynasty in Bengal during the eighth century, reportedly selected by regional chiefs.","आठवीं शताब्दी में गोपाल ने बंगाल में पाल वंश की स्थापना की थी। परंपरा के अनुसार उसका चयन क्षेत्रीय प्रमुखों ने किया था।","बंगाल में पाल वंश की स्थापना किसने की थी?",["धर्मपाल","देवपाल","गोपाल","महिपाल"]],
+
+["Which Pala ruler established the Vikramashila Mahavihara?",["Gopala","Dharmapala","Devapala","Mahipala"],1,"Dharmapala is traditionally credited with establishing Vikramashila Mahavihara, an important centre of Buddhist learning.","धर्मपाल को विक्रमशिला महाविहार की स्थापना का श्रेय दिया जाता है, जो बौद्ध शिक्षा का प्रमुख केंद्र था।","किस पाल शासक ने विक्रमशिला महाविहार की स्थापना की थी?",["गोपाल","धर्मपाल","देवपाल","महिपाल"]],
+
+["Which Chola ruler introduced a powerful naval expedition against Srivijaya?",["Rajaraja I","Rajendra I","Kulottunga I","Aditya I"],1,"Rajendra Chola I conducted a major naval expedition against Srivijaya in Southeast Asia.","राजेंद्र चोल प्रथम ने दक्षिण-पूर्व एशिया के श्रीविजय साम्राज्य के विरुद्ध एक महत्वपूर्ण नौसैनिक अभियान चलाया था।","किस चोल शासक ने श्रीविजय के विरुद्ध एक शक्तिशाली नौसैनिक अभियान चलाया था?",["राजराज प्रथम","राजेंद्र प्रथम","कुलोत्तुंग प्रथम","आदित्य प्रथम"]],
+
+["Which Chola inscription provides detailed information about village self-government?",["Uttaramerur inscription","Aihole inscription","Hathigumpha inscription","Nasik inscription"],0,"The Uttaramerur inscriptions of the reign of Parantaka I describe village assemblies, committees and election procedures.","परांतक प्रथम के शासनकाल के उत्तरमेरूर अभिलेखों में ग्राम सभाओं, समितियों और निर्वाचन प्रक्रियाओं का विस्तृत वर्णन है।","ग्राम स्वशासन के बारे में विस्तृत जानकारी किस चोल अभिलेख से मिलती है?",["उत्तरमेरूर अभिलेख","ऐहोल अभिलेख","हाथीगुम्फा अभिलेख","नासिक अभिलेख"]],
+
+["Which Rashtrakuta ruler constructed the Kailasa temple at Ellora?",["Dantidurga","Krishna I","Amoghavarsha I","Govinda III"],1,"Krishna I of the Rashtrakuta dynasty is credited with commissioning the magnificent Kailasa temple at Ellora.","राष्ट्रकूट शासक कृष्ण प्रथम को एलोरा के प्रसिद्ध कैलाश मंदिर के निर्माण का श्रेय दिया जाता है।","एलोरा के कैलाश मंदिर का निर्माण किस राष्ट्रकूट शासक ने करवाया था?",["दंतिदुर्ग","कृष्ण प्रथम","अमोघवर्ष प्रथम","गोविंद तृतीय"]],
+
+["Who wrote the famous Sanskrit text Kavirajamarga?",["Amoghavarsha I","Krishna III","Govinda II","Dantidurga"],0,"Kavirajamarga is associated with Rashtrakuta ruler Amoghavarsha I and is an important early work on Kannada poetics.","कविराजमार्ग राष्ट्रकूट शासक अमोघवर्ष प्रथम से संबंधित है और कन्नड़ काव्यशास्त्र का एक महत्वपूर्ण प्रारंभिक ग्रंथ है।","प्रसिद्ध ग्रंथ कविराजमार्ग किसने लिखा था?",["अमोघवर्ष प्रथम","कृष्ण तृतीय","गोविंद द्वितीय","दंतिदुर्ग"]],
+
+["Which Chalukya ruler defeated Harshavardhana near the Narmada River?",["Vikramaditya I","Pulakeshin II","Mangalesha","Kirtivarman I"],1,"Pulakeshin II successfully resisted Harshavardhana's southward expansion near the Narmada River.","पुलकेशिन द्वितीय ने नर्मदा नदी के निकट हर्षवर्धन के दक्षिण की ओर विस्तार को रोक दिया था।","नर्मदा नदी के निकट हर्षवर्धन को किस चालुक्य शासक ने पराजित किया था?",["विक्रमादित्य प्रथम","पुलकेशिन द्वितीय","मंगलेश","कीर्तिवर्मन प्रथम"]],
+
+["Who was the author of Harshacharita?",["Kalhana","Banabhatta","Dandin","Subandhu"],1,"Banabhatta composed Harshacharita, a biographical account of Emperor Harshavardhana.","बाणभट्ट ने हर्षचरित की रचना की, जिसमें सम्राट हर्षवर्धन के जीवन का वर्णन है।","हर्षचरित के लेखक कौन थे?",["कल्हण","बाणभट्ट","दंडी","सुबन्धु"]],
+
+["Which Chinese traveller visited India during the reign of Harshavardhana?",["Faxian","Xuanzang","Yijing","Song Yun"],1,"Xuanzang visited India during Harshavardhana's reign and studied at Nalanda Mahavihara.","ह्वेनसांग ने हर्षवर्धन के शासनकाल में भारत की यात्रा की और नालंदा महाविहार में अध्ययन किया।","हर्षवर्धन के शासनकाल में किस चीनी यात्री ने भारत की यात्रा की थी?",["फाह्यान","ह्वेनसांग","इत्सिंग","सोंग युन"]],
+
+["Which ruler of the Chahamana dynasty defeated Muhammad Ghori in the First Battle of Tarain?",["Vigraharaja IV","Prithviraja III","Ajayaraja II","Someshvara"],1,"Prithviraja III defeated Muhammad Ghori in the First Battle of Tarain in 1191 CE.","पृथ्वीराज तृतीय ने 1191 ईस्वी में तराइन के प्रथम युद्ध में मुहम्मद गोरी को पराजित किया था।","तराइन के प्रथम युद्ध में मुहम्मद गोरी को किस चाहमान शासक ने पराजित किया था?",["विग्रहराज चतुर्थ","पृथ्वीराज तृतीय","अजयपाल द्वितीय","सोमेश्वर"]]
+];
+
+let answers = Array(data.length).fill(null);
+let mode = "test";
+let lang = "en";
+let revealed = false;
+
+function start() {
+    document.getElementById("welcome").style.display = "none";
+    document.getElementById("test").style.display = "block";
+    document.getElementById("result").style.display = "none";
+
+    render();
+    window.scrollTo(0, 0);
+}
+
+function setLang(value) {
+    lang = value;
+
+    document.querySelector(".hero h1").textContent =
+        lang === "hi" ? "सामान्य अध्ययन टेस्ट" : "GENERAL STUDIES TEST";
+
+    document.querySelector(".hero p").textContent =
+        lang === "hi" ? "मध्यम से उच्च स्तर" : "Moderate to Advanced Level";
+
+    render();
+}
+
+function render() {
+    let html = "";
+
+    data.forEach((q, i) => {
+
+        // Hindi question/options: optional fields
+        let question = (lang === "hi" && q[5]) ? q[5] : q[0];
+
+        let options = (lang === "hi" && q[6]) ? q[6] : q[1];
+
+        let explanation = lang === "hi" ? q[4] : q[3];
+
+        html += `
+        <div class="question" id="q${i}">
+
+            <div class="qhead">
+                <span class="qno">
+                    ${lang === "hi" ? "प्रश्न" : "Question"} ${i + 1}
+                </span>
+                <span class="level">
+                    ${lang === "hi" ? "उच्च स्तर" : "Advanced Level"}
+                </span>
+            </div>
+
+            <div class="qtext">${question}</div>
+
+            ${options.map((op, j) => `
+                <button
+                    class="option ${answers[i] === j ? 'selected' : ''}"
+                    onclick="choose(${i},${j})">
+
+                    ${String.fromCharCode(65 + j)}. ${op}
+
+                </button>
+            `).join("")}
+
+            <div class="explain ${revealed || (mode === "practice" && answers[i] !== null) ? "show" : ""}"
+                 id="e${i}">
+
+                <b>${lang === "hi" ? "सही उत्तर:" : "Correct Answer:"}</b>
+                ${options[q[2]]}
+
+                <br><br>
+
+                <b>${lang === "hi" ? "व्याख्या:" : "Explanation:"}</b>
+                ${explanation}
+
+            </div>
+
+        </div>
+        `;
+    });
+
+    document.getElementById("questions").innerHTML = html;
+
+    update();
+
+    if (revealed) {
+        data.forEach((q, i) => mark(i));
+    }
+
+    if (mode === "practice") {
+        answers.forEach((a, i) => {
+            if (a !== null) mark(i);
+        });
+    }
+}
+
+function choose(i, j) {
+    if (revealed) return;
+
+    answers[i] = j;
+
+    let card = document.getElementById("q" + i);
+    let buttons = card.querySelectorAll(".option");
+
+    buttons.forEach((b, index) => {
+        b.classList.toggle("selected", index === j);
+    });
+
+    if (mode === "practice") {
+        document.getElementById("e" + i).classList.add("show");
+        mark(i);
+    }
+
+    update();
+}
+
+function mark(i) {
+    let q = data[i];
+    let card = document.getElementById("q" + i);
+
+    if (!card) return;
+
+    let buttons = card.querySelectorAll(".option");
+
+    buttons.forEach((b, j) => {
+
+        b.classList.remove("correct", "wrong");
+
+        if (j === q[2]) {
+            b.classList.add("correct");
+        }
+
+        if (answers[i] === j && j !== q[2]) {
+            b.classList.add("wrong");
+        }
+    });
+}
+
+function update() {
+    let attempted = answers.filter(a => a !== null).length;
+
+    let correct = 0;
+    let wrong = 0;
+
+    answers.forEach((a, i) => {
+        if (a === null) return;
+
+        if (a === data[i][2]) {
+            correct++;
+        } else {
+            wrong++;
+        }
+    });
+
+    let score = correct - wrong * 0.25;
+
+    document.getElementById("score").textContent =
+        `${lang === "hi" ? "प्रयास" : "Attempted"}: ${attempted}/${data.length} | ` +
+        `${lang === "hi" ? "सही" : "Correct"}: ${correct} | ` +
+        `${lang === "hi" ? "गलत" : "Wrong"}: ${wrong} | ` +
+        `Score: ${score.toFixed(2)}`;
+}
+
+function showAnswers() {
+    revealed = true;
+
+    data.forEach((q, i) => {
+        mark(i);
+
+        let explanation = document.getElementById("e" + i);
+
+        if (explanation) {
+            explanation.classList.add("show");
+        }
+    });
+}
+
+function finish() {
+    showAnswers();
+
+    let correct = 0;
+    let wrong = 0;
+    let unattempted = 0;
+
+    answers.forEach((a, i) => {
+        if (a === null) {
+            unattempted++;
+        } else if (a === data[i][2]) {
+            correct++;
+        } else {
+            wrong++;
+        }
+    });
+
+    let score = correct - wrong * 0.25;
+
+    document.getElementById("test").style.display = "none";
+    document.getElementById("result").style.display = "block";
+
+    document.getElementById("finalScore").textContent =
+        (lang === "hi" ? "आपका स्कोर: " : "Your Score: ") +
+        score.toFixed(2) + " / " + data.length;
+
+    document.getElementById("finalDetail").textContent =
+        `${lang === "hi" ? "सही" : "Correct"}: ${correct} | ` +
+        `${lang === "hi" ? "गलत" : "Wrong"}: ${wrong} | ` +
+        `${lang === "hi" ? "छोड़े गए" : "Unattempted"}: ${unattempted}`;
+
+    window.scrollTo(0, 0);
+}
+
+function resetTest() {
+    answers = Array(data.length).fill(null);
+
+    revealed = false;
+    mode = "test";
+
+    document.getElementById("result").style.display = "none";
+    document.getElementById("test").style.display = "none";
+    document.getElementById("welcome").style.display = "block";
+
+    window.scrollTo(0, 0);
+}
+</script>
+</body>
+</html>
