@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Arial;background:#f1f4f9;color:#172033}
+header{background:linear-gradient(120deg,#12305c,#075b79);color:white;padding:25px 5%}
+.brand{display:flex;justify-content:space-between;align-items:center}
+.logo{background:#f28b13;color:white;padding:15px;border-radius:50%;font-weight:bold}
+.brand h3{font-size:20px}
+.tag{font-size:13px;color:#ffd18c;margin-top:7px;letter-spacing:1px}
+.hero{margin-top:35px}
+.hero h1{font-size:27px;margin-bottom:10px}
+.hero p{color:#d9e7f6;margin:10px 0}
+.controls{display:flex;gap:10px;flex-wrap:wrap;margin:20px 0}
+button{border:0;border-radius:8px;padding:11px 17px;cursor:pointer;font-weight:bold}
+.orange{background:#f28b13;color:white}
+.blue{background:#23466f;color:white}
+.white{background:white;color:#19385e;border:1px solid #ccd5e2}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:25px}
+.stat{background:#ffffff20;padding:15px;border-radius:10px}
+.stat b{display:block;font-size:22px;margin-bottom:5px}
+.stat span{font-size:13px;color:#dce8f5}
+main{max-width:950px;margin:20px auto;padding:0 12px}
+.intro,.question{background:white;border-radius:12px;padding:18px;margin-bottom:13px;box-shadow:0 2px 8px #0000000c}
+.intro{text-align:center;padding:35px 15px}
+.intro h2{color:#173b68;margin-bottom:15px}
+.question{border:1px solid #e1e6ed;border-left:4px solid #183c69}
+.qhead{display:flex;gap:9px;align-items:center;flex-wrap:wrap;margin-bottom:12px}
+.qno{font-weight:bold;color:#173b68}
+.level{background:#fff1d9;color:#a65d00;padding:4px 8px;border-radius:12px;font-size:11px}
+.qtext{font-weight:bold;line-height:1.6;margin-bottom:12px}
+.option{display:block;width:100%;text-align:left;background:#f7f8fb;border:1px solid #dce2eb;margin:7px 0;padding:11px;border-radius:7px;font-weight:normal;color:#263449}
+.option.selected{border:1px solid #e98a12;background:#fff2dc}
+.option.correct{background:#dcfce7;border-color:#22a35a}
+.option.wrong{background:#fee2e2;border-color:#dc4444}
+.explain{display:none;background:#edf5ff;padding:12px;margin-top:10px;border-radius:7px;line-height:1.6;font-size:14px}
+.explain.show{display:block}
+.toolbar{background:white;padding:12px;border-radius:10px;display:flex;gap:8px;flex-wrap:wrap;align-items:center;justify-content:space-between;margin-bottom:15px}
+.small{font-size:13px;color:#334155}
+footer{text-align:center;padding:25px;color:#64748b;line-height:2}
+@media(max-width:550px){
+ .stats{grid-template-columns:repeat(2,1fr)}
+ .hero h1{font-size:23px}
+ .brand h3{font-size:16px}
+ .intro{padding:25px 12px}
+}
+</style>
+</head>
+<body>
+
+<header>
+ <div class="brand">
+  <div style="display:flex;gap:12px;align-items:center">
+   <div class="logo">TSE</div>
+   <div>
+    <h3>TARGET STATE EXAM</h3>
+    <div class="tag">RISE | REVISE | SUCCEED</div>
+   </div>
+  </div>
+  <div style="font-size:42px;font-weight:bold;color:#ff941c">08</div>
+ </div>
+
+ <div class="hero">
+  <h1>GENERAL STUDIES TEST</h1>
+  <p>Moderate to Advanced Level</p>
+  <div class="tag">RISE | REVISE | SUCCEED</div>
+
+  <div class="controls">
+   <button class="orange" onclick="setLang('en')">ENGLISH</button>
+   <button class="blue" onclick="setLang('hi')">हिंदी</button>
+  </div>
+
+  <div class="stats">
+   <div class="stat"><b>30</b><span>Questions</span></div>
+   <div class="stat"><b>20 Sec</b><span>Per Question</span></div>
+   <div class="stat"><b>+1</b><span>Correct</span></div>
+   <div class="stat"><b>-0.25</b><span>Wrong</span></div>
+  </div>
+ </div>
+</header>
+
+<main>
+ <section class="intro" id="welcome">
+  <h2>GS CHALLENGE 2026</h2>
+  <h3 style="margin:15px">30 Questions | Moderate to Advanced</h3>
+  <p style="margin:12px">Practice GK, GS, Current Affairs & Computer Science.</p>
+  <p style="margin:12px">Correct: +1 | Wrong: -0.25 | Unattempted: 0</p>
+  <br>
+  <button class="orange" onclick="start()">START TEST</button>
+ </section>
+
+ <section id="test" style="display:none">
+  <div class="toolbar">
+   <div>
+    <button class="white" onclick="mode='test';update()">Test</button>
+    <button class="blue" onclick="mode='practice';update()">Practice</button>
+   </div>
+   <div class="small" id="score">Attempted: 0/30 | Correct: 0 | Wrong: 0 | Score: 0</div>
+  </div>
+
+  <div class="toolbar">
+   <button class="white" onclick="showAnswers()">Show All Answers</button>
+   <button class="white" onclick="resetTest()">Reset</button>
+   <button class="orange" onclick="finish()">Submit Test</button>
+  </div>
+
+  <div id="questions"></div>
+ </section>
+
+ <section id="result" class="intro" style="display:none">
+  <h2>TEST RESULT</h2>
+  <h3 id="finalScore"></h3>
+  <p id="finalDetail" style="margin:15px"></p>
+  <button class="orange" onclick="resetTest()">RESTART TEST</button>
+ </section>
+</main>
+
+<footer>
+ <b>TARGET STATE EXAM</b><br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+    TARGET STATE EXAM
+</a>
+ RISE | REVISE | SUCCEED<br>
+ GK | GS | Current Affairs | Computer<br>
+ © 2026 TARGET STATE EXAM
+</footer>
+
+<script>
+const data = [
+
+["Which Harappan site provides evidence of a massive water reservoir and sophisticated water management?",["Dholavira","Lothal","Banawali","Ropar"],0,"Dholavira in Gujarat is famous for its sophisticated water conservation system, including large reservoirs and channels.","गुजरात का धोलावीरा अपनी उन्नत जल संरक्षण प्रणाली, विशाल जलाशयों और नहरों के लिए प्रसिद्ध है।"],
+
+["Which Harappan site has yielded evidence of a ploughed agricultural field?",["Harappa","Kalibangan","Surkotada","Chanhudaro"],1,"Kalibangan in Rajasthan provides evidence of a ploughed field with intersecting furrows.","राजस्थान के कालीबंगा से जुते हुए खेत के प्रमाण मिले हैं, जिसमें एक-दूसरे को काटती हुई नालियाँ थीं।"],
+
+["The famous bronze 'Dancing Girl' of the Indus Valley Civilization was discovered at:",["Harappa","Lothal","Mohenjo-daro","Dholavira"],2,"The bronze Dancing Girl was discovered at Mohenjo-daro and is an example of the lost-wax casting technique.","कांस्य की प्रसिद्ध नर्तकी की मूर्ति मोहनजोदड़ो से मिली थी। इसका निर्माण मोम-क्षय विधि से हुआ था।"],
+
+["Which Harappan site is particularly associated with evidence of a large signboard containing Harappan script?",["Dholavira","Rakhigarhi","Kalibangan","Lothal"],0,"Dholavira yielded a large signboard with ten large Harappan signs, an important discovery in understanding the script.","धोलावीरा से दस बड़े हड़प्पाई चिह्नों वाला एक विशाल साइनबोर्ड मिला था।"],
+
+["Which Rigvedic river is identified with the modern Ghaggar-Hakra river system by many scholars?",["Sindhu","Saraswati","Vitasta","Parushni"],1,"The Rigvedic Saraswati is often associated with the Ghaggar-Hakra river system, although its identification remains debated.","ऋग्वैदिक सरस्वती नदी को अनेक विद्वान आधुनिक घग्गर-हकरा नदी तंत्र से जोड़ते हैं, हालांकि इसकी पहचान विवादित है।"],
+
+["Which Vedic text is primarily associated with sacrificial formulas and ritual instructions?",["Rigveda","Samaveda","Yajurveda","Atharvaveda"],2,"The Yajurveda contains sacrificial formulas and instructions used by priests during Vedic rituals.","यजुर्वेद में वैदिक यज्ञों के दौरान प्रयुक्त मंत्र और कर्मकांड संबंधी निर्देश मिलते हैं।"],
+
+["The term 'Gotra' in its early Vedic context was primarily associated with:",["Territorial administration","Lineage and descent","Land revenue","Military organization"],1,"Gotra originally referred to a clan or lineage, and later became important in regulating marriage relations.","गोत्र का प्रारंभिक अर्थ वंश या कुल से संबंधित था, बाद में यह विवाह संबंधों के नियमन में महत्वपूर्ण हुआ।"],
+
+["Which Upanishad contains the dialogue between Nachiketa and Yama?",["Chandogya Upanishad","Katha Upanishad","Brihadaranyaka Upanishad","Aitareya Upanishad"],1,"The Katha Upanishad presents the philosophical dialogue between Nachiketa and Yama concerning death and the nature of the self.","कठोपनिषद में नचिकेता और यम के बीच मृत्यु तथा आत्मा के स्वरूप पर दार्शनिक संवाद मिलता है।"],
+
+["Who was the author of the Buddhist text 'Milindapanho'?",["Nagarjuna","Traditionally attributed to Nagasena","Ashvaghosha","Vasumitra"],1,"Milindapanho records philosophical discussions between King Menander (Milinda) and the Buddhist monk Nagasena.","मिलिंदपन्हो में राजा मिनांडर और बौद्ध भिक्षु नागसेन के बीच दार्शनिक संवाद का वर्णन है।"],
+
+["Which Buddhist council is traditionally associated with the compilation of the Abhidhamma Pitaka?",["First Buddhist Council","Second Buddhist Council","Third Buddhist Council","Fourth Buddhist Council"],0,"According to Buddhist tradition, the First Council at Rajagriha organized the early Buddhist teachings, though the final formation of the Pitakas was gradual.","बौद्ध परंपरा के अनुसार राजगृह की प्रथम संगीति में प्रारंभिक बौद्ध शिक्षाओं का संकलन हुआ, हालांकि पिटकों का अंतिम स्वरूप धीरे-धीरे विकसित हुआ।"],
+
+["Who among the following was the founder of the Ajivika sect?",["Mahavira","Makkhali Gosala","Parshvanatha","Sudharmana"],1,"Makkhali Gosala is traditionally regarded as the founder or leading figure of the Ajivika sect.","मक्खलि गोशाल को परंपरागत रूप से आजीवक संप्रदाय का संस्थापक या प्रमुख प्रवर्तक माना जाता है।"],
+
+["Which Jain Tirthankara is associated with the symbol of a bull?",["Rishabhanatha","Ajitanatha","Sambhavnatha","Abhinandannath"],0,"Rishabhanatha, the first Jain Tirthankara, is traditionally associated with the bull symbol.","प्रथम जैन तीर्थंकर ऋषभनाथ का प्रतीक चिह्न बैल है।"],
+
+["Which Mahajanapada had its capital at Kaushambi?",["Vatsa","Avanti","Kashi","Kosala"],0,"Kaushambi was the capital of the Vatsa Mahajanapada, located near present-day Prayagraj in Uttar Pradesh.","कौशांबी वत्स महाजनपद की राजधानी थी, जो वर्तमान उत्तर प्रदेश के प्रयागराज के निकट स्थित थी।"],
+
+["Which ruler shifted the Magadhan capital from Rajagriha to Pataliputra?",["Bimbisara","Ajatashatru","Udayin","Shishunaga"],2,"Udayin is traditionally credited with shifting the Magadhan capital from Rajagriha to Pataliputra.","परंपरागत रूप से उदायिन को मगध की राजधानी राजगृह से पाटलिपुत्र स्थानांतरित करने का श्रेय दिया जाता है।"],
+
+["Who was the Greek ambassador at the court of Chandragupta Maurya?",["Deimachus","Megasthenes","Dionysius","Pliny"],1,"Megasthenes served as the ambassador of Seleucus I at the Mauryan court and wrote Indica.","मेगस्थनीज सेल्यूकस प्रथम का राजदूत था और उसने मौर्य दरबार में रहकर इंडिका की रचना की।"],
+
+["Which Mauryan official was primarily associated with the administration of commerce and trade?",["Samaharta","Sannidhata","Panyadhyaksha","Akaradhyaksha"],2,"Panyadhyaksha was the superintendent of commerce and trade according to the Arthashastra.","अर्थशास्त्र के अनुसार पणाध्यक्ष व्यापार और वाणिज्य का प्रमुख अधिकारी था।"],
+
+["Which Ashokan inscription mentions the appointment of Dhamma Mahamatras?",["Major Rock Edict III","Major Rock Edict V","Major Rock Edict XIII","Pillar Edict VII"],1,"Major Rock Edict V refers to the appointment of Dhamma Mahamatras for the promotion of Dhamma and welfare.","प्रमुख शिलालेख पाँचवाँ धम्म महामात्रों की नियुक्ति का उल्लेख करता है।"],
+
+["Which Ashokan inscription describes the Kalinga War and Ashoka's remorse?",["Major Rock Edict XII","Major Rock Edict XIII","Major Rock Edict VI","Major Rock Edict XIV"],1,"Major Rock Edict XIII describes the Kalinga War, Ashoka's remorse and his preference for Dhamma-vijaya.","प्रमुख शिलालेख तेरहवाँ कलिंग युद्ध, अशोक के पश्चाताप और धम्म विजय की नीति का वर्णन करता है।"],
+
+["The Hathigumpha inscription is associated with which ruler?",["Kharavela","Rudradaman I","Pushyamitra Shunga","Nahapana"],0,"The Hathigumpha inscription in Odisha records the achievements of the Kalinga ruler Kharavela.","ओडिशा स्थित हाथीगुम्फा अभिलेख कलिंग शासक खारवेल की उपलब्धियों का वर्णन करता है।"],
+
+["Which inscription is considered the earliest long Sanskrit inscription of considerable historical importance?",["Allahabad Pillar inscription","Junagadh inscription of Rudradaman","Aihole inscription","Nasik inscription"],1,"The Junagadh inscription of Rudradaman I, dated around 150 CE, is a major early long Sanskrit inscription.","रुद्रदामन प्रथम का लगभग 150 ईस्वी का जूनागढ़ अभिलेख प्रारंभिक महत्वपूर्ण विस्तृत संस्कृत अभिलेखों में से एक है।"],
+
+["Who composed the Allahabad Pillar Prashasti of Samudragupta?",["Kalidasa","Harisena","Banabhatta","Virsen"],1,"Harisena, a court poet and official of Samudragupta, composed the Allahabad Pillar Prashasti.","हरिषेण, जो समुद्रगुप्त का दरबारी कवि और अधिकारी था, ने प्रयाग प्रशस्ति की रचना की।"],
+
+["Which Gupta ruler was known as 'Kaviraja' due to his poetic abilities?",["Chandragupta I","Samudragupta","Chandragupta II","Skandagupta"],1,"Samudragupta was known as Kaviraja, reflecting his literary and artistic abilities.","समुद्रगुप्त अपनी साहित्यिक और कलात्मक प्रतिभा के कारण कविराज कहलाता था।"],
+
+["Which Gupta ruler is associated with the establishment of Nalanda Mahavihara according to traditional accounts?",["Chandragupta II","Kumaragupta I","Skandagupta","Samudragupta"],1,"Kumaragupta I is traditionally credited with establishing or patronizing the early Nalanda Mahavihara.","परंपरागत मान्यता के अनुसार कुमारगुप्त प्रथम को प्रारंभिक नालंदा महाविहार की स्थापना या संरक्षण का श्रेय दिया जाता है।"],
+
+["The famous iron pillar inscription at Mehrauli is generally associated with which ruler?",["Chandragupta I","Chandragupta II","Samudragupta","Kumaragupta I"],1,"The Mehrauli Iron Pillar inscription refers to a king named Chandra, commonly identified with Chandragupta II.","मेहरौली लौह स्तंभ अभिलेख में चंद्र नामक राजा का उल्लेख है, जिसकी पहचान सामान्यतः चंद्रगुप्त द्वितीय से की जाती है।"],
+
+["Which ancient Indian text is attributed to Panini?",["Mahabhashya","Ashtadhyayi","Natyashastra","Nirukta"],1,"Panini composed the Ashtadhyayi, a foundational grammatical work consisting of eight chapters.","पाणिनि ने अष्टाध्यायी की रचना की, जो आठ अध्यायों वाला प्रसिद्ध व्याकरण ग्रंथ है।"],
+
+["Who wrote the famous Sanskrit work 'Buddhacharita'?",["Nagarjuna","Ashvaghosha","Vasubandhu","Dignaga"],1,"Ashvaghosha composed Buddhacharita, an epic biography of Gautama Buddha.","अश्वघोष ने बुद्धचरित नामक महाकाव्य की रचना की, जिसमें गौतम बुद्ध के जीवन का वर्णन है।"],
+
+["Which Kushana ruler is most closely associated with the Fourth Buddhist Council in Kashmir according to Buddhist tradition?",["Kujula Kadphises","Vima Kadphises","Kanishka","Huvishka"],2,"Kanishka is traditionally associated with the Fourth Buddhist Council, which is linked with Kashmir in northern Buddhist accounts.","परंपरागत रूप से कनिष्क को चौथी बौद्ध संगीति से जोड़ा जाता है, जिसका संबंध उत्तरी बौद्ध परंपरा में कश्मीर से है।"],
+
+["Which ancient Indian text is attributed to Bharata Muni and deals with performing arts?",["Kavyadarsha","Natyashastra","Dashakumaracharita","Brihat Samhita"],1,"Bharata Muni is traditionally credited with the Natyashastra, a foundational treatise on drama, dance and music.","भरतमुनि को नाट्यशास्त्र का रचयिता माना जाता है, जिसमें नाटक, नृत्य और संगीत का वर्णन है।"],
+
+["Which Pallava ruler is associated with the construction of the Shore Temple at Mahabalipuram?",["Mahendravarman I","Narasimhavarman I","Narasimhavarman II","Simhavishnu"],2,"Narasimhavarman II, also known as Rajasimha, is associated with the construction of the Shore Temple at Mahabalipuram.","नरसिंहवर्मन द्वितीय, जिन्हें राजसिंह भी कहा जाता है, महाबलीपुरम के शोर मंदिर के निर्माण से जुड़े हैं।"],
+
+["The Aihole inscription, which describes the achievements of Pulakeshin II, was composed by:",["Ravikirti","Harisena","Dandin","Bana"],0,"Ravikirti composed the Aihole inscription in 634 CE, praising the Chalukya ruler Pulakeshin II.","रविकीर्ति ने 634 ईस्वी में ऐहोल अभिलेख की रचना की, जिसमें चालुक्य शासक पुलकेशिन द्वितीय की प्रशंसा की गई है।"]
+
+];
+
+let answers=Array(data.length).fill(null);
+let mode="test";
+let lang="en";
+let revealed=false;
+
+function start(){
+ document.getElementById("welcome").style.display="none";
+ document.getElementById("test").style.display="block";
+ render();
+ window.scrollTo(0,0);
+}
+
+function setLang(value){
+ lang=value;
+ document.querySelector(".hero h1").textContent=
+ lang==="hi"?"सामान्य अध्ययन टेस्ट":"GENERAL STUDIES TEST";
+ document.querySelector(".hero p").textContent=
+ lang==="hi"?"मध्यम से उच्च स्तर":"Moderate to Advanced Level";
+}
+
+function render(){
+ let html="";
+ data.forEach((q,i)=>{
+  html+=`
+  <div class="question" id="q${i}">
+   <div class="qhead">
+    <span class="qno">Q${i+1}.</span>
+    <span class="level">Advanced</span>
+    <span class="level">Mixed GS</span>
+   </div>
+   <div class="qtext">${q[0]}</div>
+   ${q[1].map((op,j)=>`
+    <button class="option ${answers[i]===j?'selected':''}"
+     onclick="choose(${i},${j})">
+     (${String.fromCharCode(97+j)}) &nbsp; ${op}
+    </button>`).join("")}
+   <div class="explain" id="e${i}">
+    <b>Correct Answer:</b> ${q[1][q[2]]}<br>
+    <b>Explanation:</b> ${q[3]}<br>
+    <b>हिंदी व्याख्या:</b> ${q[4]}
+   </div>
+  </div>`;
+ });
+ document.getElementById("questions").innerHTML=html;
+ update();
+ if(revealed) showAnswers();
+}
+
+function choose(i,j){
+ if(revealed)return;
+ answers[i]=j;
+ if(mode==="practice"){
+  document.getElementById("e"+i).classList.add("show");
+  mark(i);
+ }
+ update();
+}
+
+function mark(i){
+ let q=data[i], card=document.getElementById("q"+i);
+ let buttons=card.querySelectorAll(".option");
+ buttons.forEach((b,j)=>{
+  b.classList.remove("correct","wrong");
+  if(j===q[2])b.classList.add("correct");
+  if(answers[i]===j && j!==q[2])b.classList.add("wrong");
+ });
+}
+
+function update(){
+ let attempted=answers.filter(a=>a!==null).length;
+ let correct=0,wrong=0;
+ answers.forEach((a,i)=>{
+  if(a===null)return;
+  if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("score").textContent=
+ `Attempted: ${attempted}/30 | Correct: ${correct} | Wrong: ${wrong} | Score: ${score.toFixed(2)}`;
+}
+
+function showAnswers(){
+ revealed=true;
+ data.forEach((q,i)=>{
+  mark(i);
+  document.getElementById("e"+i).classList.add("show");
+ });
+}
+
+function finish(){
+ showAnswers();
+ let correct=0,wrong=0,unattempted=0;
+ answers.forEach((a,i)=>{
+  if(a===null)unattempted++;
+  else if(a===data[i][2])correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*.25;
+ document.getElementById("test").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("finalScore").textContent="Your Score: "+score.toFixed(2)+" / 30";
+ document.getElementById("finalDetail").textContent=
+ `Correct: ${correct} | Wrong: ${wrong} | Unattempted: ${unattempted}`;
+ window.scrollTo(0,0);
+}
+
+function resetTest(){
+ answers=Array(data.length).fill(null);
+ revealed=false;
+ document.getElementById("result").style.display="none";
+ document.getElementById("welcome").style.display="block";
+ document.getElementById("test").style.display="none";
+ window.scrollTo(0,0);
+}
+</script>
+</body>
+</html>
