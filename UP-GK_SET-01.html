@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM - UP GK</title>
+
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+
+body{
+font-family:Arial,sans-serif;
+background:#eef2f7;
+color:#172033;
+padding:15px;
+}
+
+.container{
+max-width:750px;
+margin:auto;
+background:white;
+border-radius:15px;
+padding:20px;
+box-shadow:0 4px 15px #0001;
+}
+
+header{
+background:linear-gradient(120deg,#12305c,#087b91);
+color:white;
+padding:22px;
+border-radius:12px;
+text-align:center;
+margin-bottom:18px;
+}
+
+header h2{margin-bottom:8px}
+header p{font-size:13px}
+
+.info{
+display:flex;
+justify-content:space-between;
+flex-wrap:wrap;
+gap:10px;
+margin:15px 0;
+font-weight:bold;
+}
+
+.question{
+font-size:19px;
+font-weight:bold;
+margin:20px 0;
+line-height:1.5;
+}
+
+.options{
+display:grid;
+gap:12px;
+}
+
+.option{
+border:1px solid #ccd5e0;
+border-radius:9px;
+padding:13px;
+cursor:pointer;
+background:#fff;
+}
+
+.option.selected{
+background:#e1efff;
+border:2px solid #087bba;
+}
+
+.option:hover{background:#edf5ff}
+
+.buttons{
+display:flex;
+gap:10px;
+flex-wrap:wrap;
+margin-top:25px;
+}
+
+button{
+padding:12px 18px;
+border:none;
+border-radius:8px;
+background:#123e68;
+color:white;
+font-size:15px;
+cursor:pointer;
+flex:1;
+}
+
+button:disabled{
+opacity:.4;
+cursor:not-allowed;
+}
+
+.submit{background:#168344}
+.start{background:#e87916}
+
+#testArea,#result{display:none}
+
+#result{
+text-align:center;
+line-height:2;
+}
+
+#result h2{color:#087b55}
+
+.footer{
+ text-align:center;
+  margin-top:25px;
+  padding:18px 10px;
+  background:#12305c;
+  color:white;
+  border-radius:10px;
+  line-height:2;
+  font-size:13px;
+}
+
+.footer a{
+  color:#ffb347;
+  font-weight:bold;
+  text-decoration:none;
+}
+
+.footer a:hover{
+  text-decoration:underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<header>
+<h2>TARGET STATE EXAM</h2>
+<p>RISE | REVISE | SUCCEED</p>
+<p>UTTAR PRADESH GK MOCK TEST</p>
+</header>
+
+<div id="intro">
+<h3>UP GK Practice Test 01</h3>
+<p style="margin:15px 0;line-height:1.8">
+Total Questions: 20<br>
+Time: 20 Minutes<br>
+Maximum Marks: 20<br>
+Each Question: 1 Mark
+</p>
+<button class="start" onclick="startTest()">START TEST</button>
+</div>
+
+<div id="testArea">
+
+<div class="info">
+<span id="qNumber">Question 1/20</span>
+<span id="timer">20:00</span>
+</div>
+
+<div class="question" id="question"></div>
+
+<div class="options" id="options"></div>
+
+<div class="buttons">
+<button onclick="previousQuestion()" id="prev">Previous</button>
+<button onclick="nextQuestion()" id="next">Next</button>
+<button class="submit" onclick="submitTest()">Submit</button>
+</div>
+
+</div>
+
+<div id="result">
+<h2>TEST RESULT</h2>
+<h3 id="score"></h3>
+<p id="correct"></p>
+<p id="wrong"></p>
+<p id="unattempted"></p>
+<button onclick="location.reload()">RESTART TEST</button>
+</div>
+
+<div class="footer">
+  <p>© 2026 TARGET STATE EXAM</p>
+  <p>RISE | REVISE | SUCCEED</p>
+  <a href="https://t.me/stateexam_2027"
+     target="_blank"
+     rel="noopener noreferrer">
+     TARGET STATE EXAM 
+  </a>
+</div>
+
+</div>
+
+<script>
+
+const questions = [
+
+{
+q:"उत्तर प्रदेश की राजधानी कौन-सी है?",
+h:"उत्तर प्रदेश की राजधानी कौन-सी है?",
+o:["लखनऊ","कानपुर","प्रयागराज","वाराणसी"],
+e:["Lucknow","Kanpur","Prayagraj","Varanasi"],
+a:0
+},
+
+{
+q:"उत्तर प्रदेश का सबसे बड़ा जिला क्षेत्रफल की दृष्टि से कौन-सा है?",
+h:"उत्तर प्रदेश का सबसे बड़ा जिला क्षेत्रफल की दृष्टि से कौन-सा है?",
+o:["लखीमपुर खीरी","प्रयागराज","सोनभद्र","हरदोई"],
+e:["Lakhimpur Kheri","Prayagraj","Sonbhadra","Hardoi"],
+a:0
+},
+
+{
+q:"उत्तर प्रदेश का राजकीय पशु कौन-सा है?",
+h:"उत्तर प्रदेश का राजकीय पशु कौन-सा है?",
+o:["बाघ","बारहसिंगा","हाथी","नीलगाय"],
+e:["Tiger","Swamp Deer","Elephant","Nilgai"],
+a:1
+},
+
+{
+q:"काकोरी ट्रेन एक्शन किस वर्ष हुआ था?",
+h:"काकोरी ट्रेन एक्शन किस वर्ष हुआ था?",
+o:["1922","1925","1927","1930"],
+e:["1922","1925","1927","1930"],
+a:1
+},
+
+{
+q:"उत्तर प्रदेश का राजकीय पक्षी कौन-सा है?",
+h:"उत्तर प्रदेश का राजकीय पक्षी कौन-सा है?",
+o:["मोर","सारस","तोता","हंस"],
+e:["Peacock","Sarus Crane","Parrot","Swan"],
+a:1
+},
+
+{
+q:"दुधवा राष्ट्रीय उद्यान किस जिले में स्थित है?",
+h:"दुधवा राष्ट्रीय उद्यान किस जिले में स्थित है?",
+o:["पीलीभीत","लखीमपुर खीरी","बहराइच","गोंडा"],
+e:["Pilibhit","Lakhimpur Kheri","Bahraich","Gonda"],
+a:1
+},
+
+{
+q:"1857 की क्रांति में लखनऊ का नेतृत्व किसने किया था?",
+h:"1857 की क्रांति में लखनऊ का नेतृत्व किसने किया था?",
+o:["रानी लक्ष्मीबाई","बेगम हजरत महल","नाना साहेब","कुँवर सिंह"],
+e:["Rani Lakshmibai","Begum Hazrat Mahal","Nana Sahib","Kunwar Singh"],
+a:1
+},
+
+{
+q:"उत्तर प्रदेश का कौन-सा शहर पीतल उद्योग के लिए प्रसिद्ध है?",
+h:"उत्तर प्रदेश का कौन-सा शहर पीतल उद्योग के लिए प्रसिद्ध है?",
+o:["आगरा","मुरादाबाद","कानपुर","मेरठ"],
+e:["Agra","Moradabad","Kanpur","Meerut"],
+a:1
+},
+
+{
+q:"गोमती नदी का उद्गम किस जिले में होता है?",
+h:"गोमती नदी का उद्गम किस जिले में होता है?",
+o:["पीलीभीत","प्रयागराज","बिजनौर","आगरा"],
+e:["Pilibhit","Prayagraj","Bijnor","Agra"],
+a:0
+},
+
+{
+q:"उत्तर प्रदेश की प्रथम महिला मुख्यमंत्री कौन थीं?",
+h:"उत्तर प्रदेश की प्रथम महिला मुख्यमंत्री कौन थीं?",
+o:["मायावती","सुचेता कृपलानी","सरोजिनी नायडू","विजयलक्ष्मी पंडित"],
+e:["Mayawati","Sucheta Kripalani","Sarojini Naidu","Vijaya Lakshmi Pandit"],
+a:1
+},
+
+{
+q:"कन्नौज किस उद्योग के लिए प्रसिद्ध है?",
+h:"कन्नौज किस उद्योग के लिए प्रसिद्ध है?",
+o:["कांच","इत्र","पीतल","चमड़ा"],
+e:["Glass","Perfume","Brass","Leather"],
+a:1
+},
+
+{
+q:"बुद्ध ने अपना प्रथम उपदेश कहाँ दिया था?",
+h:"बुद्ध ने अपना प्रथम उपदेश कहाँ दिया था?",
+o:["कुशीनगर","सारनाथ","श्रावस्ती","कौशाम्बी"],
+e:["Kushinagar","Sarnath","Shravasti","Kaushambi"],
+a:1
+},
+
+{
+q:"फिरोजाबाद किस उद्योग के लिए प्रसिद्ध है?",
+h:"फिरोजाबाद किस उद्योग के लिए प्रसिद्ध है?",
+o:["कांच एवं चूड़ी","पीतल","इत्र","कालीन"],
+e:["Glass and Bangles","Brass","Perfume","Carpet"],
+a:0
+},
+
+{
+q:"चौरी-चौरा की घटना किस वर्ष हुई थी?",
+h:"चौरी-चौरा की घटना किस वर्ष हुई थी?",
+o:["1919","1920","1922","1925"],
+e:["1919","1920","1922","1925"],
+a:2
+},
+
+{
+q:"रिहंद बाँध किस नदी पर स्थित है?",
+h:"रिहंद बाँध किस नदी पर स्थित है?",
+o:["सोन","रिहंद","बेतवा","केन"],
+e:["Son","Rihand","Betwa","Ken"],
+a:1
+},
+
+{
+q:"उत्तर प्रदेश का राजकीय वृक्ष कौन-सा है?",
+h:"उत्तर प्रदेश का राजकीय वृक्ष कौन-सा है?",
+o:["नीम","पीपल","अशोक","बरगद"],
+e:["Neem","Peepal","Ashoka","Banyan"],
+a:2
+},
+
+{
+q:"महात्मा बुद्ध ने महापरिनिर्वाण कहाँ प्राप्त किया था?",
+h:"महात्मा बुद्ध ने महापरिनिर्वाण कहाँ प्राप्त किया था?",
+o:["सारनाथ","कुशीनगर","श्रावस्ती","कपिलवस्तु"],
+e:["Sarnath","Kushinagar","Shravasti","Kapilvastu"],
+a:1
+},
+
+{
+q:"उत्तर प्रदेश का कौन-सा जिला काला नमक चावल के लिए प्रसिद्ध है?",
+h:"उत्तर प्रदेश का कौन-सा जिला काला नमक चावल के लिए प्रसिद्ध है?",
+o:["सिद्धार्थनगर","आगरा","झांसी","मेरठ"],
+e:["Siddharthnagar","Agra","Jhansi","Meerut"],
+a:0
+},
+
+{
+q:"हस्तिनापुर किस महाकाव्य से संबंधित है?",
+h:"हस्तिनापुर किस महाकाव्य से संबंधित है?",
+o:["रामायण","महाभारत","ऋग्वेद","अर्थशास्त्र"],
+e:["Ramayana","Mahabharata","Rigveda","Arthashastra"],
+a:1
+},
+
+{
+q:"उत्तर प्रदेश का राजकीय पुष्प कौन-सा है?",
+h:"उत्तर प्रदेश का राजकीय पुष्प कौन-सा है?",
+o:["कमल","गुलाब","पलाश","चमेली"],
+e:["Lotus","Rose","Palash","Jasmine"],
+a:2
+}
+
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+let time=1200;
+let interval;
+let submitted=false;
+let lang="hi";
+
+function startTest(){
+document.getElementById("intro").style.display="none";
+document.getElementById("testArea").style.display="block";
+showQuestion();
+
+interval=setInterval(()=>{
+if(submitted)return;
+time--;
+let m=Math.floor(time/60);
+let s=time%60;
+document.getElementById("timer").innerText=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+
+if(time<=0)submitTest();
+},1000);
+}
+
+function showQuestion(){
+let q=questions[current];
+
+document.getElementById("qNumber").innerText=
+"Question "+(current+1)+"/"+questions.length;
+
+document.getElementById("question").innerText=
+(lang==="hi"?q.h:q.q);
+
+let options=lang==="hi"?q.o:q.e;
+
+document.getElementById("options").innerHTML="";
+
+options.forEach((op,i)=>{
+let div=document.createElement("div");
+div.className="option"+(answers[current]===i?" selected":"");
+div.innerText=String.fromCharCode(65+i)+". "+op;
+
+div.onclick=()=>{
+if(submitted)return;
+answers[current]=i;
+showQuestion();
+};
+
+document.getElementById("options").appendChild(div);
+});
+
+document.getElementById("prev").disabled=current===0;
+document.getElementById("next").disabled=current===questions.length-1;
+}
+
+function nextQuestion(){
+if(current<questions.length-1){
+current++;
+showQuestion();
+}
+}
+
+function previousQuestion(){
+if(current>0){
+current--;
+showQuestion();
+}
+}
+
+function submitTest(){
+if(submitted)return;
+
+if(!confirm("Are you sure you want to submit the test?"))return;
+
+submitted=true;
+clearInterval(interval);
+
+let correct=0,wrong=0,unattempted=0;
+
+questions.forEach((q,i)=>{
+if(answers[i]===null)unattempted++;
+else if(answers[i]===q.a)correct++;
+else wrong++;
+});
+
+document.getElementById("testArea").style.display="none";
+document.getElementById("result").style.display="block";
+
+document.getElementById("score").innerText=
+"Your Score: "+correct+" / 20";
+
+document.getElementById("correct").innerText=
+"Correct Answers: "+correct;
+
+document.getElementById("wrong").innerText=
+"Wrong Answers: "+wrong;
+
+document.getElementById("unattempted").innerText=
+"Unattempted: "+unattempted;
+}
+
+</script>
+</body>
+</html>
