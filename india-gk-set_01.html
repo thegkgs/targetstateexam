@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+body{
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#172033;
+}
+header{
+ background:linear-gradient(120deg,#101f43,#075b79);
+ color:white;
+ text-align:center;
+ padding:20px 10px;
+}
+.logo{
+ width:55px;
+ height:55px;
+ border-radius:50%;
+ background:#ff9d24;
+ color:#102344;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:22px;
+ font-weight:bold;
+ margin:auto auto 8px;
+}
+header h2{font-size:23px}
+header p{font-size:12px;margin-top:5px}
+.container{
+ max-width:700px;
+ margin:18px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ border-radius:12px;
+ padding:18px;
+ box-shadow:0 3px 12px #0001;
+}
+.controls{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:15px;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.lang{
+ background:#e1e8f0;
+ color:#172033;
+}
+.lang.active{
+ background:#ff941e;
+ color:white;
+}
+.info{
+ display:flex;
+ justify-content:space-between;
+ margin:12px 0;
+ font-weight:bold;
+ font-size:14px;
+}
+#timer{color:#e34b32}
+#question{
+ font-size:18px;
+ font-weight:bold;
+ line-height:1.5;
+ margin:18px 0;
+}
+.option{
+ display:block;
+ padding:13px;
+ border:1px solid #d6deea;
+ border-radius:8px;
+ margin:10px 0;
+ cursor:pointer;
+}
+.option.selected{
+ background:#e4f2ff;
+ border:2px solid #0875c9;
+}
+.option.correct{
+ background:#d8f7df;
+ border:2px solid #159447;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d93030;
+}
+.actions{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ margin-top:18px;
+}
+.btn{
+ background:#0875a8;
+ color:white;
+}
+.submit{background:#159447}
+.start{
+ background:#ff941e;
+ color:white;
+ width:100%;
+ margin-top:15px;
+ font-size:16px;
+}
+#result{
+ display:none;
+ margin-top:15px;
+ padding:15px;
+ background:#e7f5eb;
+ border-radius:8px;
+}
+#review{margin-top:15px}
+.review{
+ background:#f7f9fc;
+ padding:14px;
+ border-left:4px solid #0875a8;
+ border-radius:6px;
+ margin:12px 0;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ background:#101f43;
+ color:white;
+ margin-top:20px;
+}
+footer a{
+ color:#ffad35;
+ text-decoration:none;
+ font-weight:bold;
+}
+.hidden{display:none}
+@media(max-width:450px){
+ .container{padding:10px}
+ button{padding:10px 12px;font-size:13px}
+ #question{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <p>ONLINE MOCK TEST SERIES</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<div class="controls">
+ <div>
+  <button class="lang active" id="enBtn"
+  onclick="setLanguage('en')">English</button>
+  <button class="lang" id="hiBtn"
+  onclick="setLanguage('hi')">हिंदी</button>
+ </div>
+</div>
+
+<div id="intro">
+ <h3>Welcome to Mock Test</h3>
+ <p style="margin-top:12px;line-height:1.7">
+ Total Questions: 20<br>
+ Time: 15 Seconds Per Question<br>
+ Select the correct answer.
+ </p>
+ <button class="start" onclick="startTest()">START TEST</button>
+</div>
+
+<div id="testArea" class="hidden">
+
+<div class="info">
+ <span id="qCount"></span>
+ <span id="timer">Time: 15s</span>
+</div>
+
+<div id="question"></div>
+<div id="options"></div>
+
+<div class="actions">
+ <button class="btn" onclick="previousQuestion()">Previous</button>
+ <button class="btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<button class="start submit" onclick="submitTest()">
+ SUBMIT TEST
+</button>
+
+</div>
+
+<div id="result">
+ <h3>TEST RESULT</h3>
+ <h2 id="score"></h2>
+ <p id="percentage"></p>
+ <div id="review"></div>
+ <button class="start" onclick="location.reload()">RESTART TEST</button>
+</div>
+
+</div>
+</div>
+
+<footer>
+ <p>© 2026 TARGET STATE EXAM</p>
+ <p style="margin-top:8px">
+ <a href="https://t.me/stateexam_2027"
+ target="_blank">Join Telegram Channel</a>
+ </p>
+</footer>
+
+<script>
+
+// QUESTION FORMAT
+// [English Question, Hindi Question,
+// English Options, Hindi Options,
+// Correct Answer Index, English Explanation, Hindi Explanation]
+
+const questions = [
+
+[
+"Which Article of the Indian Constitution deals with the establishment of the Finance Commission?",
+"भारतीय संविधान का कौन-सा अनुच्छेद वित्त आयोग के गठन से संबंधित है?",
+["Article 263","Article 280","Article 324","Article 356"],
+["अनुच्छेद 263","अनुच्छेद 280","अनुच्छेद 324","अनुच्छेद 356"],
+1,
+"Article 280 provides for the constitution of a Finance Commission by the President of India. It is generally constituted every five years.",
+"अनुच्छेद 280 भारत के राष्ट्रपति द्वारा वित्त आयोग के गठन का प्रावधान करता है। इसका गठन सामान्यतः प्रत्येक पाँच वर्ष में किया जाता है।"
+],
+
+[
+"Which Harappan site is famous for its evidence of a ploughed field?",
+"किस हड़प्पा स्थल से जुते हुए खेत के प्रमाण प्राप्त हुए हैं?",
+["Lothal","Dholavira","Kalibangan","Banawali"],
+["लोथल","धोलावीरा","कालीबंगा","बनावली"],
+2,
+"Kalibangan, located in Rajasthan, is famous for the discovery of a ploughed field and evidence of agricultural practices.",
+"राजस्थान में स्थित कालीबंगा जुते हुए खेत और कृषि गतिविधियों के प्रमाणों के लिए प्रसिद्ध है।"
+],
+
+[
+"Who was the first Indian Governor-General of independent India?",
+"स्वतंत्र भारत के प्रथम भारतीय गवर्नर जनरल कौन थे?",
+["Lord Mountbatten","C. Rajagopalachari","Dr. Rajendra Prasad","Jawaharlal Nehru"],
+["लॉर्ड माउंटबेटन","सी. राजगोपालाचारी","डॉ. राजेंद्र प्रसाद","जवाहरलाल नेहरू"],
+1,
+"C. Rajagopalachari became the first and only Indian Governor-General of independent India in 1948.",
+"सी. राजगोपालाचारी 1948 में स्वतंत्र भारत के पहले और एकमात्र भारतीय गवर्नर जनरल बने थे।"
+],
+
+[
+"Which river is known as the Dakshin Ganga?",
+"किस नदी को दक्षिण गंगा कहा जाता है?",
+["Krishna","Kaveri","Godavari","Tungabhadra"],
+["कृष्णा","कावेरी","गोदावरी","तुंगभद्रा"],
+2,
+"The Godavari is known as the Dakshin Ganga because of its length and significance in peninsular India.",
+"गोदावरी को उसकी लंबाई और प्रायद्वीपीय भारत में महत्त्व के कारण दक्षिण गंगा कहा जाता है।"
+],
+
+[
+"Who introduced the Permanent Settlement in Bengal in 1793?",
+"1793 में बंगाल में स्थायी बंदोबस्त किसने लागू किया था?",
+["Lord Wellesley","Lord Cornwallis","Warren Hastings","Lord Dalhousie"],
+["लॉर्ड वेलेजली","लॉर्ड कॉर्नवालिस","वॉरेन हेस्टिंग्स","लॉर्ड डलहौजी"],
+1,
+"Lord Cornwallis introduced the Permanent Settlement in Bengal in 1793. It fixed land revenue payable by zamindars.",
+"लॉर्ड कॉर्नवालिस ने 1793 में बंगाल में स्थायी बंदोबस्त लागू किया था। इसमें जमींदारों द्वारा दिए जाने वाले भू-राजस्व को स्थायी रूप से निर्धारित किया गया।"
+],
+
+[
+"Which Schedule of the Indian Constitution contains provisions related to anti-defection?",
+"भारतीय संविधान की किस अनुसूची में दल-बदल विरोधी प्रावधान दिए गए हैं?",
+["Eighth Schedule","Ninth Schedule","Tenth Schedule","Eleventh Schedule"],
+["आठवीं अनुसूची","नौवीं अनुसूची","दसवीं अनुसूची","ग्यारहवीं अनुसूची"],
+2,
+"The Tenth Schedule was added by the 52nd Constitutional Amendment Act, 1985, to deal with defection by legislators.",
+"दल-बदल से संबंधित प्रावधान 52वें संविधान संशोधन अधिनियम, 1985 द्वारा दसवीं अनुसूची में जोड़े गए थे।"
+],
+
+[
+"Which Indian state has the largest area under forest cover in absolute terms according to the India State of Forest Report 2023?",
+"भारत वन स्थिति रिपोर्ट 2023 के अनुसार कुल वन क्षेत्रफल की दृष्टि से सबसे आगे कौन-सा राज्य है?",
+["Arunachal Pradesh","Chhattisgarh","Madhya Pradesh","Odisha"],
+["अरुणाचल प्रदेश","छत्तीसगढ़","मध्य प्रदेश","ओडिशा"],
+2,
+"Madhya Pradesh has the largest forest cover in terms of area among Indian states according to the ISFR 2023.",
+"भारत वन स्थिति रिपोर्ट 2023 के अनुसार राज्यों में मध्य प्रदेश का कुल वन क्षेत्रफल सबसे अधिक है।"
+],
+
+[
+"Which committee recommended the establishment of Panchayati Raj institutions in India?",
+"भारत में पंचायती राज संस्थाओं की स्थापना की सिफारिश किस समिति ने की थी?",
+["Ashok Mehta Committee","Balwant Rai Mehta Committee","Sarkaria Commission","Kothari Commission"],
+["अशोक मेहता समिति","बलवंत राय मेहता समिति","सरकारिया आयोग","कोठारी आयोग"],
+1,
+"The Balwant Rai Mehta Committee (1957) recommended democratic decentralisation through a three-tier Panchayati Raj system.",
+"बलवंत राय मेहता समिति (1957) ने त्रिस्तरीय पंचायती राज व्यवस्था के माध्यम से लोकतांत्रिक विकेंद्रीकरण की सिफारिश की थी।"
+],
+
+[
+"Which is the oldest mountain range in India?",
+"भारत की सबसे प्राचीन पर्वत श्रृंखला कौन-सी है?",
+["Himalayas","Aravalli Range","Western Ghats","Satpura Range"],
+["हिमालय","अरावली पर्वतमाला","पश्चिमी घाट","सतपुड़ा पर्वतमाला"],
+1,
+"The Aravalli Range is one of the oldest fold mountain systems in the world and is among the oldest geological formations in India.",
+"अरावली पर्वतमाला विश्व की सबसे प्राचीन वलित पर्वत प्रणालियों में से एक है और भारत की सबसे पुरानी भूवैज्ञानिक संरचनाओं में शामिल है।"
+],
+
+[
+"Who founded the Servants of India Society in 1905?",
+"1905 में सर्वेंट्स ऑफ इंडिया सोसाइटी की स्थापना किसने की थी?",
+["Bal Gangadhar Tilak","Gopal Krishna Gokhale","Dadabhai Naoroji","M. G. Ranade"],
+["बाल गंगाधर तिलक","गोपाल कृष्ण गोखले","दादाभाई नौरोजी","एम. जी. रानाडे"],
+1,
+"Gopal Krishna Gokhale founded the Servants of India Society in Pune in 1905 to promote public service and national development.",
+"गोपाल कृष्ण गोखले ने 1905 में पुणे में सार्वजनिक सेवा और राष्ट्रीय विकास को बढ़ावा देने के लिए सर्वेंट्स ऑफ इंडिया सोसाइटी की स्थापना की थी।"
+],
+
+[
+"Which Constitutional Amendment lowered the voting age from 21 to 18 years?",
+"किस संविधान संशोधन द्वारा मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष की गई?",
+["42nd Amendment","44th Amendment","61st Amendment","73rd Amendment"],
+["42वाँ संशोधन","44वाँ संशोधन","61वाँ संशोधन","73वाँ संशोधन"],
+2,
+"The 61st Constitutional Amendment Act, 1988 lowered the voting age from 21 to 18 years.",
+"61वें संविधान संशोधन अधिनियम, 1988 द्वारा मतदान की आयु 21 वर्ष से घटाकर 18 वर्ष की गई थी।"
+],
+
+[
+"Which pass connects Srinagar with Leh?",
+"कौन-सा दर्रा श्रीनगर को लेह से जोड़ता है?",
+["Nathu La","Zoji La","Shipki La","Bomdi La"],
+["नाथू ला","जोजि ला","शिपकी ला","बोमडिला"],
+1,
+"Zoji La is a high mountain pass in the Himalayas that connects the Kashmir Valley with Ladakh.",
+"जोजि ला हिमालय का एक ऊँचा पर्वतीय दर्रा है, जो कश्मीर घाटी को लद्दाख से जोड़ता है।"
+],
+
+[
+"Who was the chairman of the Union Powers Committee of the Constituent Assembly?",
+"संविधान सभा की संघ शक्ति समिति के अध्यक्ष कौन थे?",
+["Dr. B. R. Ambedkar","Jawaharlal Nehru","Sardar Patel","Dr. Rajendra Prasad"],
+["डॉ. बी. आर. अम्बेडकर","जवाहरलाल नेहरू","सरदार पटेल","डॉ. राजेंद्र प्रसाद"],
+1,
+"Jawaharlal Nehru chaired the Union Powers Committee, which examined the distribution of powers between the Union and the provinces.",
+"जवाहरलाल नेहरू संघ शक्ति समिति के अध्यक्ष थे। इस समिति ने केंद्र और प्रांतों के बीच शक्तियों के वितरण का अध्ययन किया था।"
+],
+
+[
+"Which soil is also known as Regur soil?",
+"किस मिट्टी को रेगुर मिट्टी भी कहा जाता है?",
+["Alluvial Soil","Laterite Soil","Black Soil","Red Soil"],
+["जलोढ़ मिट्टी","लैटेराइट मिट्टी","काली मिट्टी","लाल मिट्टी"],
+2,
+"Black soil is called Regur soil. It is particularly suitable for cotton cultivation due to its moisture-retaining capacity.",
+"काली मिट्टी को रेगुर मिट्टी कहा जाता है। नमी बनाए रखने की क्षमता के कारण यह कपास की खेती के लिए विशेष रूप से उपयुक्त है।"
+],
+
+[
+"Which ruler issued the famous Allahabad Pillar inscription praising his achievements?",
+"अपनी उपलब्धियों की प्रशंसा वाला प्रसिद्ध प्रयाग प्रशस्ति अभिलेख किस शासक से संबंधित है?",
+["Chandragupta Maurya","Samudragupta","Ashoka","Chandragupta II"],
+["चंद्रगुप्त मौर्य","समुद्रगुप्त","अशोक","चंद्रगुप्त द्वितीय"],
+1,
+"The Prayag Prashasti describes the achievements of Samudragupta. It was composed by his court poet Harisena.",
+"प्रयाग प्रशस्ति में समुद्रगुप्त की उपलब्धियों का वर्णन है। इसकी रचना उनके दरबारी कवि हरिषेण ने की थी।"
+],
+
+[
+"Which Article provides for the appointment of the Comptroller and Auditor General of India?",
+"भारत के नियंत्रक एवं महालेखा परीक्षक की नियुक्ति का प्रावधान किस अनुच्छेद में है?",
+["Article 148","Article 149","Article 150","Article 151"],
+["अनुच्छेद 148","अनुच्छेद 149","अनुच्छेद 150","अनुच्छेद 151"],
+0,
+"Article 148 provides for the office of the Comptroller and Auditor General of India (CAG).",
+"अनुच्छेद 148 भारत के नियंत्रक एवं महालेखा परीक्षक (CAG) के पद का प्रावधान करता है।"
+],
+
+[
+"Which Indian lake is a brackish water lagoon located on the Odisha coast?",
+"ओडिशा तट पर स्थित खारे पानी की लैगून झील कौन-सी है?",
+["Wular Lake","Chilika Lake","Loktak Lake","Sambhar Lake"],
+["वुलर झील","चिलिका झील","लोकटक झील","सांभर झील"],
+1,
+"Chilika Lake is a brackish water lagoon in Odisha and is an important habitat for migratory birds.",
+"चिलिका झील ओडिशा में स्थित खारे पानी की लैगून झील है और प्रवासी पक्षियों का एक महत्त्वपूर्ण आवास है।"
+],
+
+[
+"Who established the Indian National Army in its initial form in 1942?",
+"1942 में आजाद हिंद फौज की प्रारंभिक स्थापना किसने की थी?",
+["Subhas Chandra Bose","Rash Behari Bose","Mohan Singh","Lala Hardayal"],
+["सुभाष चंद्र बोस","रास बिहारी बोस","मोहन सिंह","लाला हरदयाल"],
+2,
+"Captain Mohan Singh established the first formation of the Indian National Army in 1942 in Southeast Asia. Subhas Chandra Bose later reorganised and led it.",
+"कैप्टन मोहन सिंह ने 1942 में दक्षिण-पूर्व एशिया में आजाद हिंद फौज के प्रारंभिक स्वरूप की स्थापना की थी। बाद में सुभाष चंद्र बोस ने इसका पुनर्गठन कर नेतृत्व किया।"
+],
+
+[
+"Which river forms the famous Dhuandhar Falls?",
+"प्रसिद्ध धुआंधार जलप्रपात किस नदी पर स्थित है?",
+["Narmada","Tapi","Mahanadi","Son"],
+["नर्मदा","ताप्ती","महानदी","सोन"],
+0,
+"Dhuandhar Falls is located on the Narmada River near Bhedaghat in Madhya Pradesh.",
+"धुआंधार जलप्रपात मध्य प्रदेश में भेड़ाघाट के पास नर्मदा नदी पर स्थित है।"
+],
+
+[
+"Which part of the Constitution contains the Directive Principles of State Policy?",
+"संविधान के किस भाग में राज्य के नीति निदेशक तत्व दिए गए हैं?",
+["Part III","Part IV","Part IVA","Part V"],
+["भाग III","भाग IV","भाग IVA","भाग V"],
+1,
+"Part IV of the Indian Constitution, covering Articles 36 to 51, contains the Directive Principles of State Policy.",
+"भारतीय संविधान के भाग IV में अनुच्छेद 36 से 51 तक राज्य के नीति निदेशक तत्व दिए गए हैं।"
+]
+
+
+];
+
+let current = 0;
+let answers = {};
+let time = 15;
+let timerInterval;
+let started = false;
+let submitted = false;
+let language = "en";
+
+function setLanguage(lang){
+ language = lang;
+ document.getElementById("enBtn").classList.toggle("active",lang==="en");
+ document.getElementById("hiBtn").classList.toggle("active",lang==="hi");
+
+ if(started && !submitted) showQuestion();
+}
+
+function startTest(){
+ started = true;
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("testArea").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+
+ clearInterval(timerInterval);
+ time = 15;
+
+ const q = questions[current];
+
+ document.getElementById("qCount").innerText =
+ "Question "+(current+1)+" / "+questions.length;
+
+ document.getElementById("timer").innerText = "Time: 15s";
+
+ document.getElementById("question").innerText =
+ language==="en" ? q[0] : q[1];
+
+ const options = language==="en" ? q[2] : q[3];
+
+ let html = "";
+
+ options.forEach((option,index)=>{
+
+ let selected = answers[current]===index ? "selected" : "";
+
+ html += `
+ <div class="option ${selected}"
+ onclick="selectAnswer(${index})">
+ <b>${String.fromCharCode(65+index)}.</b>
+ ${option}
+ </div>`;
+
+ });
+
+ document.getElementById("options").innerHTML = html;
+
+ timerInterval = setInterval(()=>{
+
+ time--;
+
+ document.getElementById("timer").innerText =
+ "Time: "+time+"s";
+
+ if(time<=0){
+  clearInterval(timerInterval);
+  nextQuestion();
+ }
+
+ },1000);
+}
+
+function selectAnswer(index){
+ if(submitted) return;
+ answers[current] = index;
+ showQuestion();
+}
+
+function nextQuestion(){
+ if(current < questions.length-1){
+  current++;
+  showQuestion();
+ }else{
+  clearInterval(timerInterval);
+  document.getElementById("timer").innerText="Last Question";
+ }
+}
+
+function previousQuestion(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitTest(){
+
+ if(submitted) return;
+
+ submitted = true;
+ clearInterval(timerInterval);
+
+ let score = 0;
+ let reviewHTML = "";
+
+ questions.forEach((q,index)=>{
+
+ let correct = q[4];
+ let selected = answers[index];
+
+ if(selected===correct) score++;
+
+ let opts = language==="en" ? q[2] : q[3];
+
+ reviewHTML += `
+ <div class="review">
+ <b>Q${index+1}. ${language==="en"?q[0]:q[1]}</b>
+ <p style="margin-top:8px">
+ Your Answer: ${selected===undefined?"Not Attempted":opts[selected]}
+ </p>
+ <p style="color:green">
+ Correct Answer: ${opts[correct]}
+ </p>
+ <p style="margin-top:8px">
+ <b>Explanation:</b><br>
+ ${language==="en"?q[5]:q[6]}
+ </p>
+ </div>`;
+
+ });
+
+ document.getElementById("testArea").classList.add("hidden");
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("score").innerText =
+ score+" / "+questions.length;
+
+ document.getElementById("percentage").innerText =
+ "Percentage: "+((score/questions.length)*100).toFixed(2)+"%";
+
+ document.getElementById("review").innerHTML=reviewHTML;
+}
+
+</script>
+</body>
+</html>
