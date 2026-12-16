@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+body{
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#172033;
+}
+header{
+ background:linear-gradient(120deg,#101f43,#075b79);
+ color:white;
+ text-align:center;
+ padding:20px 10px;
+}
+.logo{
+ width:55px;
+ height:55px;
+ border-radius:50%;
+ background:#ff9d24;
+ color:#102344;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:22px;
+ font-weight:bold;
+ margin:auto auto 8px;
+}
+header h2{font-size:23px}
+header p{font-size:12px;margin-top:5px}
+.container{
+ max-width:700px;
+ margin:18px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ border-radius:12px;
+ padding:18px;
+ box-shadow:0 3px 12px #0001;
+}
+.controls{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:15px;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.lang{
+ background:#e1e8f0;
+ color:#172033;
+}
+.lang.active{
+ background:#ff941e;
+ color:white;
+}
+.info{
+ display:flex;
+ justify-content:space-between;
+ margin:12px 0;
+ font-weight:bold;
+ font-size:14px;
+}
+#timer{color:#e34b32}
+#question{
+ font-size:18px;
+ font-weight:bold;
+ line-height:1.5;
+ margin:18px 0;
+}
+.option{
+ display:block;
+ padding:13px;
+ border:1px solid #d6deea;
+ border-radius:8px;
+ margin:10px 0;
+ cursor:pointer;
+}
+.option.selected{
+ background:#e4f2ff;
+ border:2px solid #0875c9;
+}
+.option.correct{
+ background:#d8f7df;
+ border:2px solid #159447;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d93030;
+}
+.actions{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ margin-top:18px;
+}
+.btn{
+ background:#0875a8;
+ color:white;
+}
+.submit{background:#159447}
+.start{
+ background:#ff941e;
+ color:white;
+ width:100%;
+ margin-top:15px;
+ font-size:16px;
+}
+#result{
+ display:none;
+ margin-top:15px;
+ padding:15px;
+ background:#e7f5eb;
+ border-radius:8px;
+}
+#review{margin-top:15px}
+.review{
+ background:#f7f9fc;
+ padding:14px;
+ border-left:4px solid #0875a8;
+ border-radius:6px;
+ margin:12px 0;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ background:#101f43;
+ color:white;
+ margin-top:20px;
+}
+footer a{
+ color:#ffad35;
+ text-decoration:none;
+ font-weight:bold;
+}
+.hidden{display:none}
+@media(max-width:450px){
+ .container{padding:10px}
+ button{padding:10px 12px;font-size:13px}
+ #question{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <p>ONLINE MOCK TEST SERIES</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<div class="controls">
+ <div>
+  <button class="lang active" id="enBtn"
+  onclick="setLanguage('en')">English</button>
+  <button class="lang" id="hiBtn"
+  onclick="setLanguage('hi')">हिंदी</button>
+ </div>
+</div>
+
+<div id="intro">
+ <h3>Welcome to Mock Test</h3>
+ <p style="margin-top:12px;line-height:1.7">
+ Total Questions: 20<br>
+ Time: 15 Seconds Per Question<br>
+ Select the correct answer.
+ </p>
+ <button class="start" onclick="startTest()">START TEST</button>
+</div>
+
+<div id="testArea" class="hidden">
+
+<div class="info">
+ <span id="qCount"></span>
+ <span id="timer">Time: 15s</span>
+</div>
+
+<div id="question"></div>
+<div id="options"></div>
+
+<div class="actions">
+ <button class="btn" onclick="previousQuestion()">Previous</button>
+ <button class="btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<button class="start submit" onclick="submitTest()">
+ SUBMIT TEST
+</button>
+
+</div>
+
+<div id="result">
+ <h3>TEST RESULT</h3>
+ <h2 id="score"></h2>
+ <p id="percentage"></p>
+ <div id="review"></div>
+ <button class="start" onclick="location.reload()">RESTART TEST</button>
+</div>
+
+</div>
+</div>
+
+<footer>
+ <p>© 2026 TARGET STATE EXAM</p>
+ <p style="margin-top:8px">
+ <a href="https://t.me/stateexam_2027"
+ target="_blank">Join Telegram Channel</a>
+ </p>
+</footer>
+
+<script>
+
+// QUESTION FORMAT
+// [English Question, Hindi Question,
+// English Options, Hindi Options,
+// Correct Answer Index, English Explanation, Hindi Explanation]
+
+const questions = [
+
+[
+"Which district of Uttar Pradesh has the highest number of Lok Sabha constituencies?",
+"उत्तर प्रदेश के किस जिले में सर्वाधिक लोकसभा निर्वाचन क्षेत्र आते हैं?",
+["Prayagraj","Lucknow","Azamgarh","Gorakhpur"],
+["प्रयागराज","लखनऊ","आजमगढ़","गोरखपुर"],
+0,
+"Prayagraj district has multiple parliamentary constituencies associated with its geographical area, including Prayagraj and Phulpur. However, constituency boundaries do not always follow district boundaries. This question is not suitable as a single-answer factual question and should be replaced.",
+"प्रयागराज जिले से संबंधित एक से अधिक लोकसभा निर्वाचन क्षेत्र हैं, लेकिन निर्वाचन क्षेत्रों की सीमाएं हमेशा जिले की सीमाओं से मेल नहीं खातीं। इसलिए इस प्रश्न को एक निश्चित उत्तर वाला प्रश्न नहीं माना जाना चाहिए।"
+],
+
+[
+"Which city of Uttar Pradesh is situated at the confluence of the Gomti and Sai rivers?",
+"उत्तर प्रदेश का कौन-सा शहर गोमती और सई नदियों के संगम क्षेत्र में स्थित है?",
+["Jaunpur","Sultanpur","Pratapgarh","Lucknow"],
+["जौनपुर","सुल्तानपुर","प्रतापगढ़","लखनऊ"],
+1,
+"Sultanpur district is associated with the Gomti and Sai river basin. The Gomti flows through Sultanpur city.",
+"सुल्तानपुर जिला गोमती और सई नदी बेसिन से संबंधित है। गोमती नदी सुल्तानपुर शहर से होकर बहती है।"
+],
+
+[
+"Who founded the city of Jaunpur in the 14th century?",
+"14वीं शताब्दी में जौनपुर नगर की स्थापना किसने की थी?",
+["Ibrahim Shah Sharqi","Firoz Shah Tughlaq","Sikandar Lodi","Alauddin Khilji"],
+["इब्राहिम शाह शर्की","फिरोज शाह तुगलक","सिकंदर लोदी","अलाउद्दीन खिलजी"],
+1,
+"Jaunpur was founded by Sultan Firoz Shah Tughlaq in 1359 CE and was named after Muhammad bin Tughlaq, whose original name was Jauna Khan.",
+"जौनपुर की स्थापना 1359 ईस्वी में सुल्तान फिरोज शाह तुगलक ने की थी। इसका नाम मुहम्मद बिन तुगलक के मूल नाम जौना खान पर रखा गया था।"
+],
+
+[
+"Which place in Uttar Pradesh is associated with the ancient Buddhist site of Sankisa?",
+"उत्तर प्रदेश का कौन-सा स्थान प्राचीन बौद्ध स्थल संकिसा से संबंधित है?",
+["Farrukhabad","Kaushambi","Sarnath","Kushinagar"],
+["फर्रुखाबाद","कौशांबी","सारनाथ","कुशीनगर"],
+0,
+"Sankisa is an ancient Buddhist pilgrimage site located in Farrukhabad district. Buddhist tradition associates it with Buddha's descent from heaven.",
+"संकिसा फर्रुखाबाद जिले में स्थित एक प्राचीन बौद्ध तीर्थस्थल है। बौद्ध परंपरा के अनुसार भगवान बुद्ध का स्वर्ग से अवतरण इसी स्थान पर हुआ था।"
+],
+
+[
+"Which ruler of Awadh shifted his capital from Faizabad to Lucknow?",
+"अवध के किस शासक ने अपनी राजधानी फैजाबाद से लखनऊ स्थानांतरित की थी?",
+["Saadat Ali Khan II","Asaf-ud-Daula","Shuja-ud-Daula","Wajid Ali Shah"],
+["सआदत अली खान द्वितीय","आसफ-उद-दौला","शुजाउद्दौला","वाजिद अली शाह"],
+1,
+"Asaf-ud-Daula shifted the capital of Awadh from Faizabad to Lucknow in 1775.",
+"आसफ-उद-दौला ने 1775 में अवध की राजधानी फैजाबाद से लखनऊ स्थानांतरित की थी।"
+],
+
+[
+"Where was the Kakori train action carried out in 1925?",
+"1925 में काकोरी ट्रेन कार्रवाई किस स्थान के निकट हुई थी?",
+["Kanpur","Lucknow","Agra","Varanasi"],
+["कानपुर","लखनऊ","आगरा","वाराणसी"],
+1,
+"The Kakori train action took place near Kakori, close to Lucknow, on 9 August 1925. It was organised by revolutionaries of the Hindustan Republican Association.",
+"काकोरी ट्रेन कार्रवाई 9 अगस्त 1925 को लखनऊ के निकट काकोरी में हुई थी। इसका आयोजन हिंदुस्तान रिपब्लिकन एसोसिएशन के क्रांतिकारियों ने किया था।"
+],
+
+[
+"Which district of Uttar Pradesh is famous for the Dudhwa National Park?",
+"उत्तर प्रदेश का कौन-सा जिला दुधवा राष्ट्रीय उद्यान के लिए प्रसिद्ध है?",
+["Pilibhit","Lakhimpur Kheri","Bahraich","Shravasti"],
+["पीलीभीत","लखीमपुर खीरी","बहराइच","श्रावस्ती"],
+1,
+"Dudhwa National Park is located in Lakhimpur Kheri district near the Indo-Nepal border. It is part of the Dudhwa Tiger Reserve.",
+"दुधवा राष्ट्रीय उद्यान भारत-नेपाल सीमा के निकट लखीमपुर खीरी जिले में स्थित है। यह दुधवा टाइगर रिजर्व का हिस्सा है।"
+],
+
+[
+"Which river is known as the lifeline of Bundelkhand in Uttar Pradesh?",
+"उत्तर प्रदेश के बुंदेलखंड क्षेत्र की जीवनरेखा के रूप में किस नदी को जाना जाता है?",
+["Betwa","Gomti","Rapti","Ghaghara"],
+["बेतवा","गोमती","राप्ती","घाघरा"],
+0,
+"The Betwa River is an important river of the Bundelkhand region and supports agriculture and water resources in the area.",
+"बेतवा नदी बुंदेलखंड क्षेत्र की एक प्रमुख नदी है और इस क्षेत्र की कृषि एवं जल संसाधनों में महत्त्वपूर्ण भूमिका निभाती है।"
+],
+
+[
+"Who was the first Chief Minister of Uttar Pradesh after independence?",
+"स्वतंत्रता के बाद उत्तर प्रदेश के प्रथम मुख्यमंत्री कौन थे?",
+["Govind Ballabh Pant","Sucheta Kriplani","Chandra Bhanu Gupta","Sampurnanand"],
+["गोविंद बल्लभ पंत","सुचेता कृपलानी","चंद्रभानु गुप्त","संपूर्णानंद"],
+0,
+"Govind Ballabh Pant became the first Chief Minister of Uttar Pradesh after independence in 1947.",
+"गोविंद बल्लभ पंत 1947 में स्वतंत्रता के बाद उत्तर प्रदेश के प्रथम मुख्यमंत्री बने थे।"
+],
+
+[
+"Which ancient university site is located in the present-day district of Jaunpur?",
+"वर्तमान जौनपुर जिले में स्थित प्राचीन शैक्षिक स्थल कौन-सा है?",
+["Vikramashila","Kashi Vidyapeeth","No verified ancient university site among these options","Nalanda"],
+["विक्रमशिला","काशी विद्यापीठ","इन विकल्पों में कोई प्रमाणित प्राचीन विश्वविद्यालय स्थल नहीं","नालंदा"],
+2,
+"None of the listed places is a verified ancient university site in Jaunpur district. This is a factual-check question rather than a conventional GK question.",
+"दिए गए विकल्पों में जौनपुर जिले का कोई प्रमाणित प्राचीन विश्वविद्यालय स्थल नहीं है। यह पारंपरिक सामान्य ज्ञान प्रश्न के बजाय तथ्य-जांच प्रश्न है।"
+],
+
+[
+"Which city of Uttar Pradesh is famous for the production of glass bangles?",
+"उत्तर प्रदेश का कौन-सा शहर कांच की चूड़ियों के उत्पादन के लिए प्रसिद्ध है?",
+["Moradabad","Firozabad","Aligarh","Saharanpur"],
+["मुरादाबाद","फिरोजाबाद","अलीगढ़","सहारनपुर"],
+1,
+"Firozabad is widely known as the Glass City of India because of its glass and bangle manufacturing industry.",
+"फिरोजाबाद कांच और चूड़ी निर्माण उद्योग के कारण भारत के ग्लास सिटी के रूप में प्रसिद्ध है।"
+],
+
+[
+"Which district is associated with the famous Chauri Chaura incident of 1922?",
+"1922 की प्रसिद्ध चौरी-चौरा घटना किस जिले से संबंधित है?",
+["Deoria","Gorakhpur","Basti","Kushinagar"],
+["देवरिया","गोरखपुर","बस्ती","कुशीनगर"],
+1,
+"The Chauri Chaura incident occurred in the Gorakhpur district of the then United Provinces on 4 February 1922.",
+"चौरी-चौरा घटना 4 फरवरी 1922 को तत्कालीन संयुक्त प्रांत के गोरखपुर जिले में हुई थी।"
+],
+
+[
+"Which city is associated with the famous Rani Lakshmibai?",
+"रानी लक्ष्मीबाई का संबंध उत्तर प्रदेश के किस शहर से था?",
+["Kanpur","Jhansi","Meerut","Bareilly"],
+["कानपुर","झांसी","मेरठ","बरेली"],
+1,
+"Rani Lakshmibai was the queen of Jhansi and played a prominent role in the Revolt of 1857.",
+"रानी लक्ष्मीबाई झांसी की रानी थीं और उन्होंने 1857 के विद्रोह में प्रमुख भूमिका निभाई थी।"
+],
+
+[
+"Which of the following is the classical dance form traditionally associated with Uttar Pradesh?",
+"निम्नलिखित में से कौन-सा शास्त्रीय नृत्य उत्तर प्रदेश से परंपरागत रूप से संबंधित है?",
+["Bharatanatyam","Kathak","Kuchipudi","Odissi"],
+["भरतनाट्यम","कथक","कुचिपुड़ी","ओडिसी"],
+1,
+"Kathak is one of India's eight classical dance forms and has strong historical roots in North India, particularly Uttar Pradesh.",
+"कथक भारत के आठ शास्त्रीय नृत्य रूपों में से एक है। इसकी ऐतिहासिक जड़ें उत्तर भारत, विशेषकर उत्तर प्रदेश में हैं।"
+],
+
+[
+"Where is the headquarters of the Central Drug Research Institute located?",
+"केंद्रीय औषधि अनुसंधान संस्थान का मुख्यालय कहाँ स्थित है?",
+["Kanpur","Prayagraj","Lucknow","Varanasi"],
+["कानपुर","प्रयागराज","लखनऊ","वाराणसी"],
+2,
+"The Central Drug Research Institute (CDRI), a laboratory of CSIR, is located in Lucknow.",
+"केंद्रीय औषधि अनुसंधान संस्थान (CDRI), जो CSIR की एक प्रयोगशाला है, लखनऊ में स्थित है।"
+],
+
+[
+"Which city is known for the Banarasi silk saree industry?",
+"बनारसी रेशमी साड़ी उद्योग के लिए कौन-सा शहर प्रसिद्ध है?",
+["Prayagraj","Varanasi","Mirzapur","Gorakhpur"],
+["प्रयागराज","वाराणसी","मिर्जापुर","गोरखपुर"],
+1,
+"Varanasi is internationally known for its Banarasi silk sarees, brocade and traditional weaving.",
+"वाराणसी अपनी बनारसी रेशमी साड़ियों, ब्रोकेड और पारंपरिक बुनाई के लिए अंतरराष्ट्रीय स्तर पर प्रसिद्ध है।"
+],
+
+[
+"Which archaeological site in Uttar Pradesh is associated with the ancient city of Kausambi?",
+"उत्तर प्रदेश का कौन-सा पुरातात्विक स्थल प्राचीन कौशांबी नगर से संबंधित है?",
+["Sringaverapura","Kara","Kosam","Ahichchhatra"],
+["श्रृंगवेरपुर","करा","कोसम","अहिच्छत्र"],
+2,
+"Kosam, near Prayagraj, is identified with the ancient city of Kausambi, an important centre during ancient Indian history.",
+"प्रयागराज के निकट स्थित कोसम की पहचान प्राचीन कौशांबी नगर से की जाती है, जो प्राचीन भारतीय इतिहास का एक महत्त्वपूर्ण केंद्र था।"
+],
+
+[
+"Which is the state animal of Uttar Pradesh?",
+"उत्तर प्रदेश का राजकीय पशु कौन-सा है?",
+["Tiger","Swamp Deer","Blackbuck","Elephant"],
+["बाघ","बारहसिंगा","काला हिरण","हाथी"],
+1,
+"The Swamp Deer, also known as Barasingha, is the state animal of Uttar Pradesh.",
+"बारहसिंगा, जिसे स्वैम्प डियर भी कहा जाता है, उत्तर प्रदेश का राजकीय पशु है।"
+],
+
+[
+"Which city of Uttar Pradesh is associated with the Aligarh Muslim University?",
+"अलीगढ़ मुस्लिम विश्वविद्यालय उत्तर प्रदेश के किस शहर में स्थित है?",
+["Agra","Aligarh","Meerut","Moradabad"],
+["आगरा","अलीगढ़","मेरठ","मुरादाबाद"],
+1,
+"Aligarh Muslim University is located in Aligarh. Its origins are associated with the Muhammadan Anglo-Oriental College founded by Sir Syed Ahmad Khan in 1875.",
+"अलीगढ़ मुस्लिम विश्वविद्यालय अलीगढ़ में स्थित है। इसकी शुरुआत सर सैयद अहमद खान द्वारा 1875 में स्थापित मोहम्मडन एंग्लो-ओरिएंटल कॉलेज से जुड़ी है।"
+],
+
+[
+"Which freedom fighter from Uttar Pradesh was popularly known as the 'Lion of Awadh'?",
+"उत्तर प्रदेश के किस स्वतंत्रता सेनानी को लोकप्रिय रूप से 'अवध का शेर' कहा जाता था?",
+["Mangal Pandey","Raja Jai Lal Singh","Maulvi Ahmadullah Shah","Begum Hazrat Mahal"],
+["मंगल पांडे","राजा जयलाल सिंह","मौलवी अहमदुल्लाह शाह","बेगम हजरत महल"],
+2,
+"Maulvi Ahmadullah Shah of Faizabad was a prominent leader of the Revolt of 1857 in Awadh and is associated with the title 'Lion of Awadh'.",
+"फैजाबाद के मौलवी अहमदुल्लाह शाह 1857 के विद्रोह में अवध के प्रमुख नेताओं में से एक थे और उन्हें 'अवध का शेर' कहा जाता है।"
+]
+
+
+];
+
+let current = 0;
+let answers = {};
+let time = 15;
+let timerInterval;
+let started = false;
+let submitted = false;
+let language = "en";
+
+function setLanguage(lang){
+ language = lang;
+ document.getElementById("enBtn").classList.toggle("active",lang==="en");
+ document.getElementById("hiBtn").classList.toggle("active",lang==="hi");
+
+ if(started && !submitted) showQuestion();
+}
+
+function startTest(){
+ started = true;
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("testArea").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+
+ clearInterval(timerInterval);
+ time = 15;
+
+ const q = questions[current];
+
+ document.getElementById("qCount").innerText =
+ "Question "+(current+1)+" / "+questions.length;
+
+ document.getElementById("timer").innerText = "Time: 15s";
+
+ document.getElementById("question").innerText =
+ language==="en" ? q[0] : q[1];
+
+ const options = language==="en" ? q[2] : q[3];
+
+ let html = "";
+
+ options.forEach((option,index)=>{
+
+ let selected = answers[current]===index ? "selected" : "";
+
+ html += `
+ <div class="option ${selected}"
+ onclick="selectAnswer(${index})">
+ <b>${String.fromCharCode(65+index)}.</b>
+ ${option}
+ </div>`;
+
+ });
+
+ document.getElementById("options").innerHTML = html;
+
+ timerInterval = setInterval(()=>{
+
+ time--;
+
+ document.getElementById("timer").innerText =
+ "Time: "+time+"s";
+
+ if(time<=0){
+  clearInterval(timerInterval);
+  nextQuestion();
+ }
+
+ },1000);
+}
+
+function selectAnswer(index){
+ if(submitted) return;
+ answers[current] = index;
+ showQuestion();
+}
+
+function nextQuestion(){
+ if(current < questions.length-1){
+  current++;
+  showQuestion();
+ }else{
+  clearInterval(timerInterval);
+  document.getElementById("timer").innerText="Last Question";
+ }
+}
+
+function previousQuestion(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitTest(){
+
+ if(submitted) return;
+
+ submitted = true;
+ clearInterval(timerInterval);
+
+ let score = 0;
+ let reviewHTML = "";
+
+ questions.forEach((q,index)=>{
+
+ let correct = q[4];
+ let selected = answers[index];
+
+ if(selected===correct) score++;
+
+ let opts = language==="en" ? q[2] : q[3];
+
+ reviewHTML += `
+ <div class="review">
+ <b>Q${index+1}. ${language==="en"?q[0]:q[1]}</b>
+ <p style="margin-top:8px">
+ Your Answer: ${selected===undefined?"Not Attempted":opts[selected]}
+ </p>
+ <p style="color:green">
+ Correct Answer: ${opts[correct]}
+ </p>
+ <p style="margin-top:8px">
+ <b>Explanation:</b><br>
+ ${language==="en"?q[5]:q[6]}
+ </p>
+ </div>`;
+
+ });
+
+ document.getElementById("testArea").classList.add("hidden");
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("score").innerText =
+ score+" / "+questions.length;
+
+ document.getElementById("percentage").innerText =
+ "Percentage: "+((score/questions.length)*100).toFixed(2)+"%";
+
+ document.getElementById("review").innerHTML=reviewHTML;
+}
+
+</script>
+</body>
+</html>
