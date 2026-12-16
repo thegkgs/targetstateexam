@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM</title>
+
+<style>
+*{
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+}
+body{
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#172033;
+}
+header{
+ background:linear-gradient(120deg,#101f43,#075b79);
+ color:white;
+ text-align:center;
+ padding:20px 10px;
+}
+.logo{
+ width:55px;
+ height:55px;
+ border-radius:50%;
+ background:#ff9d24;
+ color:#102344;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:22px;
+ font-weight:bold;
+ margin:auto auto 8px;
+}
+header h2{font-size:23px}
+header p{font-size:12px;margin-top:5px}
+.container{
+ max-width:700px;
+ margin:18px auto;
+ padding:15px;
+}
+.card{
+ background:white;
+ border-radius:12px;
+ padding:18px;
+ box-shadow:0 3px 12px #0001;
+}
+.controls{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ margin-bottom:15px;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ font-weight:bold;
+ cursor:pointer;
+}
+.lang{
+ background:#e1e8f0;
+ color:#172033;
+}
+.lang.active{
+ background:#ff941e;
+ color:white;
+}
+.info{
+ display:flex;
+ justify-content:space-between;
+ margin:12px 0;
+ font-weight:bold;
+ font-size:14px;
+}
+#timer{color:#e34b32}
+#question{
+ font-size:18px;
+ font-weight:bold;
+ line-height:1.5;
+ margin:18px 0;
+}
+.option{
+ display:block;
+ padding:13px;
+ border:1px solid #d6deea;
+ border-radius:8px;
+ margin:10px 0;
+ cursor:pointer;
+}
+.option.selected{
+ background:#e4f2ff;
+ border:2px solid #0875c9;
+}
+.option.correct{
+ background:#d8f7df;
+ border:2px solid #159447;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d93030;
+}
+.actions{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ margin-top:18px;
+}
+.btn{
+ background:#0875a8;
+ color:white;
+}
+.submit{background:#159447}
+.start{
+ background:#ff941e;
+ color:white;
+ width:100%;
+ margin-top:15px;
+ font-size:16px;
+}
+#result{
+ display:none;
+ margin-top:15px;
+ padding:15px;
+ background:#e7f5eb;
+ border-radius:8px;
+}
+#review{margin-top:15px}
+.review{
+ background:#f7f9fc;
+ padding:14px;
+ border-left:4px solid #0875a8;
+ border-radius:6px;
+ margin:12px 0;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ background:#101f43;
+ color:white;
+ margin-top:20px;
+}
+footer a{
+ color:#ffad35;
+ text-decoration:none;
+ font-weight:bold;
+}
+.hidden{display:none}
+@media(max-width:450px){
+ .container{padding:10px}
+ button{padding:10px 12px;font-size:13px}
+ #question{font-size:16px}
+}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <p>ONLINE MCQs SERIES</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+
+<div class="controls">
+ <div>
+  <button class="lang active" id="enBtn"
+  onclick="setLanguage('en')">English</button>
+  <button class="lang" id="hiBtn"
+  onclick="setLanguage('hi')">हिंदी</button>
+ </div>
+</div>
+
+<div id="intro">
+ <h3>Welcome to MCQs Series</h3>
+ <p style="margin-top:12px;line-height:1.7">
+ Total Questions: 20<br>
+ Time: 15 Seconds Per Question<br>
+ Select the correct answer.
+ </p>
+ <button class="start" onclick="startTest()">START TEST</button>
+</div>
+
+<div id="testArea" class="hidden">
+
+<div class="info">
+ <span id="qCount"></span>
+ <span id="timer">Time: 15s</span>
+</div>
+
+<div id="question"></div>
+<div id="options"></div>
+
+<div class="actions">
+ <button class="btn" onclick="previousQuestion()">Previous</button>
+ <button class="btn" onclick="nextQuestion()">Next</button>
+</div>
+
+<button class="start submit" onclick="submitTest()">
+ SUBMIT TEST
+</button>
+
+</div>
+
+<div id="result">
+ <h3>TEST RESULT</h3>
+ <h2 id="score"></h2>
+ <p id="percentage"></p>
+ <div id="review"></div>
+ <button class="start" onclick="location.reload()">RESTART TEST</button>
+</div>
+
+</div>
+</div>
+
+<footer>
+ <p>© 2026 TARGET STATE EXAM</p>
+ <p style="margin-top:8px">
+ <a href="https://t.me/stateexam_2027"
+ target="_blank">Join Telegram Channel</a>
+ </p>
+</footer>
+
+<script>
+
+// QUESTION FORMAT
+// [English Question, Hindi Question,
+// English Options, Hindi Options,
+// Correct Answer Index, English Explanation, Hindi Explanation]
+
+const questions = [
+
+[
+"Which memory is used as cache memory in modern computer systems?",
+"आधुनिक कंप्यूटर सिस्टम में कैश मेमोरी के रूप में किस मेमोरी का उपयोग किया जाता है?",
+["DRAM","SRAM","ROM","EEPROM"],
+["DRAM","SRAM","ROM","EEPROM"],
+1,
+"SRAM (Static Random Access Memory) is commonly used for CPU cache because it is faster than DRAM and does not require refreshing.",
+"SRAM (स्टैटिक रैम) का उपयोग सामान्यतः CPU कैश मेमोरी में किया जाता है क्योंकि यह DRAM से तेज होती है और इसे बार-बार रिफ्रेश करने की आवश्यकता नहीं होती।"
+],
+
+[
+"Which SQL clause is used to filter grouped records?",
+"SQL में समूहित रिकॉर्ड को फिल्टर करने के लिए किस क्लॉज का उपयोग किया जाता है?",
+["WHERE","ORDER BY","HAVING","DISTINCT"],
+["WHERE","ORDER BY","HAVING","DISTINCT"],
+2,
+"HAVING is used to filter groups created by GROUP BY, whereas WHERE filters individual rows before grouping.",
+"HAVING का उपयोग GROUP BY द्वारा बनाए गए समूहों को फिल्टर करने के लिए होता है, जबकि WHERE समूह बनाने से पहले व्यक्तिगत रिकॉर्ड को फिल्टर करता है।"
+],
+
+[
+"What is the decimal equivalent of the binary number (101101)₂?",
+"बाइनरी संख्या (101101)₂ का दशमलव मान क्या होगा?",
+["43","44","45","46"],
+["43","44","45","46"],
+2,
+"(101101)₂ = 32 + 8 + 4 + 1 = 45. Therefore, its decimal equivalent is 45.",
+"(101101)₂ = 32 + 8 + 4 + 1 = 45। अतः इसका दशमलव मान 45 है।"
+],
+
+[
+"Which protocol is primarily responsible for translating domain names into IP addresses?",
+"डोमेन नाम को IP एड्रेस में बदलने के लिए मुख्य रूप से किस प्रोटोकॉल का उपयोग होता है?",
+["FTP","DNS","SMTP","SNMP"],
+["FTP","DNS","SMTP","SNMP"],
+1,
+"DNS (Domain Name System) translates human-readable domain names into IP addresses so that computers can locate servers.",
+"DNS (डोमेन नेम सिस्टम) मानव द्वारा पढ़े जाने वाले डोमेन नामों को IP एड्रेस में बदलता है, जिससे कंप्यूटर सर्वर को खोज सकते हैं।"
+],
+
+[
+"Which of the following is an immutable data type in Python?",
+"निम्नलिखित में से कौन-सा Python में अपरिवर्तनीय (Immutable) डेटा टाइप है?",
+["List","Dictionary","Set","Tuple"],
+["लिस्ट","डिक्शनरी","सेट","ट्यूपल"],
+3,
+"A tuple is immutable in Python, meaning its elements cannot be changed after creation. Lists, dictionaries and sets are mutable.",
+"Python में Tuple अपरिवर्तनीय होता है, अर्थात बनने के बाद इसके तत्वों को बदला नहीं जा सकता। List, Dictionary और Set परिवर्तनशील होते हैं।"
+],
+
+[
+"Which normal form eliminates partial dependency in a relational database?",
+"रिलेशनल डेटाबेस में आंशिक निर्भरता (Partial Dependency) को कौन-सा नॉर्मल फॉर्म समाप्त करता है?",
+["1NF","2NF","3NF","BCNF"],
+["1NF","2NF","3NF","BCNF"],
+1,
+"Second Normal Form (2NF) eliminates partial dependency of non-prime attributes on a candidate key.",
+"Second Normal Form (2NF) कैंडिडेट की के कुछ भाग पर नॉन-प्राइम एट्रिब्यूट की आंशिक निर्भरता को समाप्त करता है।"
+],
+
+[
+"What is the size of an IPv4 address?",
+"IPv4 एड्रेस का आकार कितना होता है?",
+["16 bits","32 bits","64 bits","128 bits"],
+["16 बिट","32 बिट","64 बिट","128 बिट"],
+1,
+"An IPv4 address consists of 32 bits, generally represented in four decimal octets.",
+"IPv4 एड्रेस 32 बिट का होता है, जिसे सामान्यतः चार दशमलव ऑक्टेट के रूप में प्रदर्शित किया जाता है।"
+],
+
+[
+"Which CPU scheduling algorithm is based on assigning a fixed time quantum to each process?",
+"कौन-सा CPU शेड्यूलिंग एल्गोरिदम प्रत्येक प्रोसेस को निश्चित समय क्वांटम प्रदान करता है?",
+["FCFS","SJF","Round Robin","Priority Scheduling"],
+["FCFS","SJF","राउंड रॉबिन","प्रायोरिटी शेड्यूलिंग"],
+2,
+"Round Robin scheduling assigns each process a fixed time quantum in cyclic order. It is commonly used in time-sharing systems.",
+"राउंड रॉबिन शेड्यूलिंग में प्रत्येक प्रोसेस को चक्रानुक्रम में निश्चित समय क्वांटम दिया जाता है। इसका उपयोग टाइम-शेयरिंग सिस्टम में होता है।"
+],
+
+[
+"Which key combination is used to open the Replace dialog in MS Word?",
+"MS Word में Replace डायलॉग बॉक्स खोलने के लिए किस शॉर्टकट का उपयोग किया जाता है?",
+["Ctrl + F","Ctrl + H","Ctrl + R","Ctrl + G"],
+["Ctrl + F","Ctrl + H","Ctrl + R","Ctrl + G"],
+1,
+"Ctrl + H opens the Find and Replace dialog box in Microsoft Word.",
+"Microsoft Word में Ctrl + H दबाने से Find and Replace डायलॉग बॉक्स खुलता है।"
+],
+
+[
+"Which Excel reference remains fixed when a formula is copied to another cell?",
+"Excel में फॉर्मूला को दूसरी सेल में कॉपी करने पर कौन-सा रेफरेंस स्थिर रहता है?",
+["Relative Reference","Mixed Reference only","Absolute Reference","Circular Reference"],
+["रिलेटिव रेफरेंस","केवल मिक्स्ड रेफरेंस","एब्सोल्यूट रेफरेंस","सर्कुलर रेफरेंस"],
+2,
+"An absolute reference such as $A$1 keeps both the row and column fixed when a formula is copied.",
+"$A$1 जैसा एब्सोल्यूट रेफरेंस फॉर्मूला कॉपी करने पर रो और कॉलम दोनों को स्थिर रखता है।"
+],
+
+[
+"Which data structure follows the FIFO principle?",
+"कौन-सी डेटा स्ट्रक्चर FIFO सिद्धांत का पालन करती है?",
+["Stack","Queue","Tree","Graph"],
+["स्टैक","क्यू","ट्री","ग्राफ"],
+1,
+"Queue follows First In First Out (FIFO), meaning the element inserted first is removed first.",
+"Queue First In First Out (FIFO) सिद्धांत का पालन करती है, अर्थात जो तत्व पहले डाला जाता है वही पहले निकाला जाता है।"
+],
+
+[
+"Which device operates at the Network Layer of the OSI model?",
+"OSI मॉडल की नेटवर्क लेयर पर कौन-सा डिवाइस कार्य करता है?",
+["Hub","Repeater","Router","Switch"],
+["हब","रिपीटर","राउटर","स्विच"],
+2,
+"A router operates at the Network Layer (Layer 3) and forwards packets between different networks using IP addresses.",
+"राउटर OSI मॉडल की नेटवर्क लेयर (लेयर 3) पर कार्य करता है और IP एड्रेस की सहायता से विभिन्न नेटवर्कों के बीच पैकेट भेजता है।"
+],
+
+[
+"Which of the following protocols is used for sending emails?",
+"ई-मेल भेजने के लिए निम्नलिखित में से किस प्रोटोकॉल का उपयोग किया जाता है?",
+["POP3","IMAP","SMTP","HTTP"],
+["POP3","IMAP","SMTP","HTTP"],
+2,
+"SMTP (Simple Mail Transfer Protocol) is used for sending and relaying email messages.",
+"SMTP (सिंपल मेल ट्रांसफर प्रोटोकॉल) का उपयोग ई-मेल संदेश भेजने और आगे प्रेषित करने के लिए किया जाता है।"
+],
+
+[
+"Which type of software translates an entire high-level program before execution?",
+"कौन-सा सॉफ्टवेयर उच्च स्तरीय प्रोग्राम को निष्पादन से पहले एक साथ अनुवादित करता है?",
+["Interpreter","Compiler","Assembler","Debugger"],
+["इंटरप्रेटर","कंपाइलर","असेंबलर","डीबगर"],
+1,
+"A compiler translates source code into machine code or another target form before execution, depending on the language and implementation.",
+"कंपाइलर प्रोग्राम के सोर्स कोड को निष्पादन से पहले मशीन कोड या किसी अन्य टारगेट फॉर्म में अनुवादित करता है।"
+],
+
+[
+"Which of the following is a primary function of BIOS?",
+"निम्नलिखित में से BIOS का प्रमुख कार्य क्या है?",
+["Managing internet browsing","Initializing hardware during startup","Creating spreadsheets","Encrypting files"],
+["इंटरनेट ब्राउज़िंग प्रबंधित करना","स्टार्टअप के समय हार्डवेयर को प्रारंभ करना","स्प्रेडशीट बनाना","फाइलों को एन्क्रिप्ट करना"],
+1,
+"BIOS performs hardware initialization and POST (Power-On Self-Test) during the computer startup process and helps initiate the boot process.",
+"BIOS कंप्यूटर स्टार्ट होने पर हार्डवेयर को प्रारंभ करता है तथा POST (Power-On Self-Test) करता है और बूट प्रक्रिया शुरू करने में सहायता करता है।"
+],
+
+[
+"Which command in Linux is commonly used to change file permissions?",
+"Linux में फाइल की अनुमतियों को बदलने के लिए सामान्यतः किस कमांड का उपयोग होता है?",
+["chown","chmod","mkdir","grep"],
+["chown","chmod","mkdir","grep"],
+1,
+"The chmod command changes file and directory permissions in Linux and Unix-like operating systems.",
+"Linux और Unix आधारित ऑपरेटिंग सिस्टम में chmod कमांड फाइल और डायरेक्टरी की अनुमतियों को बदलती है।"
+],
+
+[
+"Which type of attack uses fraudulent messages to steal sensitive information?",
+"संवेदनशील जानकारी चुराने के लिए नकली संदेशों का उपयोग करने वाला साइबर हमला कौन-सा है?",
+["Phishing","Defragmentation","Formatting","Caching"],
+["फिशिंग","डीफ्रैगमेंटेशन","फॉर्मेटिंग","कैशिंग"],
+0,
+"Phishing is a social engineering attack in which attackers use deceptive messages or websites to trick users into revealing sensitive information.",
+"फिशिंग एक सोशल इंजीनियरिंग हमला है, जिसमें हमलावर नकली संदेशों या वेबसाइटों के माध्यम से उपयोगकर्ताओं से संवेदनशील जानकारी प्राप्त करने का प्रयास करते हैं।"
+],
+
+[
+"What is the main purpose of a Primary Key in a relational database?",
+"रिलेशनल डेटाबेस में Primary Key का मुख्य उद्देश्य क्या है?",
+["To sort records","To uniquely identify each record","To encrypt data","To create backup"],
+["रिकॉर्ड को क्रमबद्ध करना","प्रत्येक रिकॉर्ड की विशिष्ट पहचान करना","डेटा को एन्क्रिप्ट करना","बैकअप बनाना"],
+1,
+"A Primary Key uniquely identifies each row in a table. It must contain unique values and cannot contain NULL values.",
+"Primary Key टेबल की प्रत्येक पंक्ति की विशिष्ट पहचान करती है। इसमें यूनिक वैल्यू होनी चाहिए और NULL वैल्यू नहीं हो सकती।"
+],
+
+[
+"Which Excel function counts cells that satisfy a specified condition?",
+"Excel का कौन-सा फंक्शन निर्धारित शर्त को पूरा करने वाली सेल की संख्या गिनता है?",
+["COUNT","COUNTA","COUNTIF","SUMIF"],
+["COUNT","COUNTA","COUNTIF","SUMIF"],
+2,
+"COUNTIF counts the number of cells within a specified range that meet a given condition.",
+"COUNTIF किसी निर्धारित रेंज में उन सेल की संख्या गिनता है जो दी गई शर्त को पूरा करती हैं।"
+],
+
+[
+"Which memory management technique divides memory into fixed-size blocks called frames?",
+"कौन-सी मेमोरी मैनेजमेंट तकनीक मेमोरी को निश्चित आकार के ब्लॉकों में विभाजित करती है जिन्हें Frames कहा जाता है?",
+["Segmentation","Paging","Compaction","Swapping"],
+["सेगमेंटेशन","पेजिंग","कॉम्पैक्शन","स्वैपिंग"],
+1,
+"Paging divides physical memory into fixed-size blocks called frames and logical memory into pages. It helps manage memory efficiently.",
+"पेजिंग में फिजिकल मेमोरी को निश्चित आकार के ब्लॉकों में विभाजित किया जाता है जिन्हें फ्रेम कहते हैं, जबकि लॉजिकल मेमोरी को पेज में विभाजित किया जाता है।"
+]
+
+
+];
+
+let current = 0;
+let answers = {};
+let time = 15;
+let timerInterval;
+let started = false;
+let submitted = false;
+let language = "en";
+
+function setLanguage(lang){
+ language = lang;
+ document.getElementById("enBtn").classList.toggle("active",lang==="en");
+ document.getElementById("hiBtn").classList.toggle("active",lang==="hi");
+
+ if(started && !submitted) showQuestion();
+}
+
+function startTest(){
+ started = true;
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("testArea").classList.remove("hidden");
+ showQuestion();
+}
+
+function showQuestion(){
+
+ clearInterval(timerInterval);
+ time = 15;
+
+ const q = questions[current];
+
+ document.getElementById("qCount").innerText =
+ "Question "+(current+1)+" / "+questions.length;
+
+ document.getElementById("timer").innerText = "Time: 15s";
+
+ document.getElementById("question").innerText =
+ language==="en" ? q[0] : q[1];
+
+ const options = language==="en" ? q[2] : q[3];
+
+ let html = "";
+
+ options.forEach((option,index)=>{
+
+ let selected = answers[current]===index ? "selected" : "";
+
+ html += `
+ <div class="option ${selected}"
+ onclick="selectAnswer(${index})">
+ <b>${String.fromCharCode(65+index)}.</b>
+ ${option}
+ </div>`;
+
+ });
+
+ document.getElementById("options").innerHTML = html;
+
+ timerInterval = setInterval(()=>{
+
+ time--;
+
+ document.getElementById("timer").innerText =
+ "Time: "+time+"s";
+
+ if(time<=0){
+  clearInterval(timerInterval);
+  nextQuestion();
+ }
+
+ },1000);
+}
+
+function selectAnswer(index){
+ if(submitted) return;
+ answers[current] = index;
+ showQuestion();
+}
+
+function nextQuestion(){
+ if(current < questions.length-1){
+  current++;
+  showQuestion();
+ }else{
+  clearInterval(timerInterval);
+  document.getElementById("timer").innerText="Last Question";
+ }
+}
+
+function previousQuestion(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitTest(){
+
+ if(submitted) return;
+
+ submitted = true;
+ clearInterval(timerInterval);
+
+ let score = 0;
+ let reviewHTML = "";
+
+ questions.forEach((q,index)=>{
+
+ let correct = q[4];
+ let selected = answers[index];
+
+ if(selected===correct) score++;
+
+ let opts = language==="en" ? q[2] : q[3];
+
+ reviewHTML += `
+ <div class="review">
+ <b>Q${index+1}. ${language==="en"?q[0]:q[1]}</b>
+ <p style="margin-top:8px">
+ Your Answer: ${selected===undefined?"Not Attempted":opts[selected]}
+ </p>
+ <p style="color:green">
+ Correct Answer: ${opts[correct]}
+ </p>
+ <p style="margin-top:8px">
+ <b>Explanation:</b><br>
+ ${language==="en"?q[5]:q[6]}
+ </p>
+ </div>`;
+
+ });
+
+ document.getElementById("testArea").classList.add("hidden");
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("score").innerText =
+ score+" / "+questions.length;
+
+ document.getElementById("percentage").innerText =
+ "Percentage: "+((score/questions.length)*100).toFixed(2)+"%";
+
+ document.getElementById("review").innerHTML=reviewHTML;
+}
+
+</script>
+</body>
+</html>
