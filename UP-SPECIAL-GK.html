@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | UP Special GK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#f1f4f9;
+ color:#172033;
+}
+.header{
+ background:linear-gradient(135deg,#102b59,#123e70);
+ color:white;
+ padding:22px 16px;
+}
+.brand{
+ display:flex;
+ align-items:center;
+ gap:10px;
+}
+.logo{
+ background:#f58220;
+ color:white;
+ border-radius:50%;
+ width:40px;height:40px;
+ display:grid;place-items:center;
+ font-weight:bold;
+}
+.tagline{font-size:10px;color:#d5dfef}
+h2{margin:20px 0 5px;font-size:23px}
+.subtitle{font-size:12px;color:#d5dfef}
+.stats{
+ display:grid;
+ grid-template-columns:repeat(4,1fr);
+ gap:6px;margin-top:20px;
+}
+.stat{
+ background:#ffffff19;
+ padding:10px 6px;
+ border-radius:7px;
+ font-size:12px;
+}
+.stat b{display:block;font-size:16px;margin-bottom:4px}
+.container{
+ max-width:750px;
+ margin:15px auto;
+ padding:0 12px 90px;
+}
+.topbar{
+ background:white;
+ padding:13px;
+ border-radius:10px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ margin-bottom:12px;
+}
+.timer{
+ color:#e87514;
+ font-size:20px;
+ font-weight:bold;
+}
+.lang button{
+ border:1px solid #ddd;
+ background:white;
+ padding:7px 12px;
+ border-radius:5px;
+}
+.lang .active{background:#123e70;color:white}
+.question{
+ background:white;
+ padding:15px;
+ border-radius:10px;
+ margin-bottom:12px;
+ box-shadow:0 2px 8px #00000008;
+}
+.qhead{
+ display:flex;
+ justify-content:space-between;
+ color:#e87514;
+ font-weight:bold;
+ font-size:12px;
+}
+.tag{
+ color:#34775d;
+ background:#e9f5ee;
+ padding:4px 7px;
+ border-radius:12px;
+ font-size:10px;
+}
+.qtext{
+ font-size:14px;
+ font-weight:600;
+ line-height:1.6;
+ margin:13px 0;
+}
+.option{
+ display:flex;
+ align-items:center;
+ gap:10px;
+ border:1px solid #ddd;
+ padding:11px;
+ border-radius:8px;
+ margin:7px 0;
+ cursor:pointer;
+ font-size:13px;
+ line-height:1.5;
+}
+.option:hover{border-color:#f58220}
+.option.selected{
+ background:#fff4e9;
+ border:1.5px solid #f58220;
+}
+.letter{font-weight:bold;min-width:15px}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ gap:8px;
+ margin-top:15px;
+}
+button{
+ cursor:pointer;
+ font-weight:bold;
+}
+.nav button,.startbtn,.submitbtn{
+ border:0;
+ padding:12px 18px;
+ border-radius:7px;
+ background:#123e70;
+ color:white;
+}
+button:disabled{opacity:.4;cursor:not-allowed}
+.submitbtn{background:#e87514}
+.bottom{
+ position:fixed;
+ bottom:0;left:0;right:0;
+ background:white;
+ box-shadow:0 -2px 10px #0002;
+ padding:10px 15px;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ z-index:5;
+}
+.small{font-size:11px;color:#687386}
+.result{
+ background:white;
+ padding:18px;
+ border-radius:12px;
+ margin-top:15px;
+}
+.score{
+ font-size:35px;
+ color:#e87514;
+ font-weight:bold;
+ text-align:center;
+}
+.review{
+ background:#f8fafc;
+ border:1px solid #ddd;
+ border-radius:8px;
+ padding:13px;
+ margin:12px 0;
+ font-size:13px;
+ line-height:1.7;
+}
+.correct{color:#15803d;font-weight:bold}
+.wrong{color:#dc2626;font-weight:bold}
+.hidden{display:none}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#687386;
+ font-size:12px;
+}
+footer a{color:#e87514;text-decoration:none}
+@media(max-width:450px){
+ .stats{grid-template-columns:repeat(4,1fr)}
+ .stat{font-size:10px;padding:8px 4px}
+ .stat b{font-size:14px}
+}
+</style>
+</head>
+
+<body>
+
+<header class="header">
+ <div class="brand">
+  <div class="logo">TSE</div>
+  <div>
+   <b>TARGET STATE EXAM</b>
+   <div class="tagline">RISE | REVISE | SUCCEED</div>
+  </div>
+ </div>
+
+ <h2>UP SPECIAL GK<br>SMART MOCK TEST</h2>
+ <div class="subtitle">
+  UP POLICE | UPSI | UPPCO | UP HOME GUARD | UPSSSC
+  <br>सामान्य ज्ञान एवं उत्तर प्रदेश विशेष
+ </div>
+
+ <div class="stats">
+  <div class="stat"><b>25</b>Questions</div>
+  <div class="stat"><b>10 Min</b>Time</div>
+  <div class="stat"><b>+1</b>Correct</div>
+  <div class="stat"><b>-0.25</b>Wrong</div>
+ </div>
+</header>
+
+<main class="container">
+
+ <div class="topbar">
+  <div>
+   <b id="progress">0 / 25 Answered</b>
+   <div class="small">UP SPECIAL GK TEST</div>
+  </div>
+  <div class="lang">
+   <button id="enBtn" class="active" onclick="setLang('en')">EN</button>
+   <button id="hiBtn" onclick="setLang('hi')">हिंदी</button>
+  </div>
+  <div class="timer" id="timer">10:00</div>
+ </div>
+
+ <div id="intro" class="question">
+  <h3>UP SPECIAL GK CHALLENGE</h3>
+  <p>Test your knowledge with 25 important questions.</p>
+  <p>उत्तर प्रदेश विशेष सामान्य ज्ञान के 25 महत्वपूर्ण प्रश्न हल करें।</p>
+  <p><b>Instructions:</b></p>
+  <ul class="small">
+   <li>Total Questions: 25</li>
+   <li>Time: 10 Minutes</li>
+   <li>Correct: +1 Mark</li>
+   <li>Wrong: -0.25 Mark</li>
+   <li>Final submission के बाद explanations मिलेंगे।</li>
+  </ul>
+  <button class="startbtn" onclick="startTest()">START TEST</button>
+ </div>
+
+ <div id="testArea" class="hidden">
+  <div id="questionBox"></div>
+  <div class="nav">
+   <button id="prev" onclick="changeQ(-1)">← Previous</button>
+   <button id="next" onclick="changeQ(1)">Next →</button>
+  </div>
+ </div>
+
+ <div id="result" class="hidden"></div>
+
+</main>
+
+<div class="bottom">
+ <div>
+  <b id="bottomTimer">10:00</b>
+  <div class="small" id="answered">0 / 25 answered</div>
+ </div>
+ <button class="submitbtn" id="submitBtn"
+ onclick="submitTest()" disabled>SUBMIT TEST</button>
+</div>
+
+<footer>
+ <b>TARGET STATE EXAM</b>
+ <p>GK | GS | CURRENT AFFAIRS | COMPUTER</p>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+  Join Telegram Channel
+ </a>
+ <p>© 2026 TARGET STATE EXAM</p>
+</footer>
+
+<script>
+
+const questions = [
+
+{
+q:"Uttar Pradesh was given its present name on which date?",
+h:"उत्तर प्रदेश को वर्तमान नाम किस दिन दिया गया था?",
+o:["24 January 1950","26 January 1950","15 August 1947","1 November 1956"],
+oh:["24 जनवरी 1950","26 जनवरी 1950","15 अगस्त 1947","1 नवंबर 1956"],
+a:0,
+e:"On 24 January 1950, United Provinces was renamed Uttar Pradesh."
+},
+
+{
+q:"Who was the first Chief Minister of Uttar Pradesh?",
+h:"उत्तर प्रदेश के प्रथम मुख्यमंत्री कौन थे?",
+o:["Dr Sampurnanand","Govind Ballabh Pant","Charan Singh","Sucheta Kriplani"],
+oh:["डॉ. संपूर्णानंद","गोविंद बल्लभ पंत","चौधरी चरण सिंह","सुचेता कृपलानी"],
+a:1,
+e:"Govind Ballabh Pant was the first Chief Minister of Uttar Pradesh."
+},
+
+{
+q:"Who was the first Governor of Uttar Pradesh?",
+h:"उत्तर प्रदेश की प्रथम राज्यपाल कौन थीं?",
+o:["Vijayalakshmi Pandit","Sucheta Kriplani","Sarojini Naidu","Annie Besant"],
+oh:["विजयलक्ष्मी पंडित","सुचेता कृपलानी","सरोजिनी नायडू","एनी बेसेंट"],
+a:2,
+e:"Sarojini Naidu was the first Governor of Uttar Pradesh."
+},
+
+{
+q:"How many districts are there in Uttar Pradesh?",
+h:"उत्तर प्रदेश में कुल कितने जिले हैं?",
+o:["72","75","76","80"],
+oh:["72","75","76","80"],
+a:1,
+e:"Uttar Pradesh has 75 districts."
+},
+
+{
+q:"How many administrative divisions are there in Uttar Pradesh?",
+h:"उत्तर प्रदेश में कुल कितने मंडल हैं?",
+o:["15","16","18","20"],
+oh:["15","16","18","20"],
+a:2,
+e:"Uttar Pradesh is administratively divided into 18 divisions."
+},
+
+{
+q:"Where is the principal seat of Allahabad High Court located?",
+h:"इलाहाबाद उच्च न्यायालय का मुख्य पीठ कहाँ स्थित है?",
+o:["Lucknow","Prayagraj","Kanpur","Varanasi"],
+oh:["लखनऊ","प्रयागराज","कानपुर","वाराणसी"],
+a:1,
+e:"The principal seat of the Allahabad High Court is at Prayagraj. Its bench is at Lucknow."
+},
+
+{
+q:"Which is the state animal of Uttar Pradesh?",
+h:"उत्तर प्रदेश का राजकीय पशु कौन-सा है?",
+o:["Tiger","Elephant","Swamp Deer (Barasingha)","Blackbuck"],
+oh:["बाघ","हाथी","बारहसिंगा","काला हिरण"],
+a:2,
+e:"The Swamp Deer, commonly known as Barasingha, is the state animal."
+},
+
+{
+q:"Which is the state bird of Uttar Pradesh?",
+h:"उत्तर प्रदेश का राजकीय पक्षी कौन-सा है?",
+o:["Peacock","Sarus Crane","Parrot","Great Hornbill"],
+oh:["मोर","सारस क्रेन","तोता","धनेश"],
+a:1,
+e:"Sarus Crane is the state bird of Uttar Pradesh."
+},
+
+{
+q:"Dudhwa National Park is situated in which district?",
+h:"दुधवा राष्ट्रीय उद्यान किस जिले में स्थित है?",
+o:["Bahraich","Pilibhit","Lakhimpur Kheri","Shahjahanpur"],
+oh:["बहराइच","पीलीभीत","लखीमपुर खीरी","शाहजहाँपुर"],
+a:2,
+e:"Dudhwa National Park is located in Lakhimpur Kheri district."
+},
+
+{
+q:"Which was declared the fourth Tiger Reserve of Uttar Pradesh in 2022?",
+h:"2022 में उत्तर प्रदेश का चौथा टाइगर रिजर्व किसे घोषित किया गया?",
+o:["Pilibhit","Ranipur","Dudhwa","Amangarh"],
+oh:["पीलीभीत","रानीपुर","दुधवा","अमानगढ़"],
+a:1,
+e:"Ranipur Tiger Reserve in Chitrakoot was notified in 2022."
+},
+
+{
+q:"The Kakori Train Action took place in which year?",
+h:"काकोरी ट्रेन एक्शन किस वर्ष हुआ था?",
+o:["1922","1925","1927","1930"],
+oh:["1922","1925","1927","1930"],
+a:1,
+e:"The Kakori Train Action took place in 1925 near Lucknow."
+},
+
+{
+q:"Chauri Chaura incident is associated with which district?",
+h:"चौरी-चौरा घटना किस जिले से संबंधित है?",
+o:["Gorakhpur","Deoria","Ballia","Basti"],
+oh:["गोरखपुर","देवरिया","बलिया","बस्ती"],
+a:0,
+e:"The Chauri Chaura incident occurred in Gorakhpur district in 1922."
+},
+
+{
+q:"Where did Gautama Buddha deliver his first sermon?",
+h:"गौतम बुद्ध ने अपना प्रथम उपदेश कहाँ दिया था?",
+o:["Kushinagar","Sarnath","Sravasti","Kaushambi"],
+oh:["कुशीनगर","सारनाथ","श्रावस्ती","कौशांबी"],
+a:1,
+e:"Buddha delivered his first sermon at Sarnath, near Varanasi."
+},
+
+{
+q:"Where did Gautama Buddha attain Mahaparinirvana?",
+h:"गौतम बुद्ध ने महापरिनिर्वाण कहाँ प्राप्त किया था?",
+o:["Sarnath","Bodh Gaya","Kushinagar","Rajgir"],
+oh:["सारनाथ","बोधगया","कुशीनगर","राजगीर"],
+a:2,
+e:"Gautama Buddha attained Mahaparinirvana at Kushinagar."
+},
+
+{
+q:"Rihand Dam is situated in which district of Uttar Pradesh?",
+h:"रिहंद बाँध उत्तर प्रदेश के किस जिले में स्थित है?",
+o:["Mirzapur","Sonbhadra","Prayagraj","Chandauli"],
+oh:["मिर्जापुर","सोनभद्र","प्रयागराज","चंदौली"],
+a:1,
+e:"Rihand Dam is located in Sonbhadra district."
+},
+
+{
+q:"Narora Atomic Power Station is located in which district?",
+h:"नरौरा परमाणु ऊर्जा केंद्र किस जिले में स्थित है?",
+o:["Bulandshahr","Aligarh","Agra","Mathura"],
+oh:["बुलंदशहर","अलीगढ़","आगरा","मथुरा"],
+a:0,
+e:"Narora Atomic Power Station is located in Bulandshahr district."
+},
+
+{
+q:"Which city is famous for the brassware industry in Uttar Pradesh?",
+h:"उत्तर प्रदेश का कौन-सा शहर पीतल उद्योग के लिए प्रसिद्ध है?",
+o:["Firozabad","Moradabad","Bhadohi","Kannauj"],
+oh:["फिरोजाबाद","मुरादाबाद","भदोही","कन्नौज"],
+a:1,
+e:"Moradabad is widely known as the Brass City of India."
+},
+
+{
+q:"Which city of Uttar Pradesh is famous for glass bangles?",
+h:"उत्तर प्रदेश का कौन-सा शहर काँच की चूड़ियों के लिए प्रसिद्ध है?",
+o:["Agra","Aligarh","Firozabad","Meerut"],
+oh:["आगरा","अलीगढ़","फिरोजाबाद","मेरठ"],
+a:2,
+e:"Firozabad is famous for its glass and bangle industry."
+},
+
+{
+q:"Which city is known for the perfume industry in Uttar Pradesh?",
+h:"उत्तर प्रदेश का कौन-सा शहर इत्र उद्योग के लिए प्रसिद्ध है?",
+o:["Kannauj","Bareilly","Etawah","Jhansi"],
+oh:["कन्नौज","बरेली","इटावा","झाँसी"],
+a:0,
+e:"Kannauj is traditionally famous for its perfume and attar industry."
+},
+
+{
+q:"The confluence of Ganga and Yamuna rivers is located at:",
+h:"गंगा और यमुना नदियों का संगम कहाँ स्थित है?",
+o:["Varanasi","Prayagraj","Kanpur","Mirzapur"],
+oh:["वाराणसी","प्रयागराज","कानपुर","मिर्जापुर"],
+a:1,
+e:"The Triveni Sangam is located at Prayagraj."
+},
+
+{
+q:"Which river flows through the city of Agra?",
+h:"आगरा शहर से होकर कौन-सी नदी बहती है?",
+o:["Ganga","Gomti","Yamuna","Ghaghara"],
+oh:["गंगा","गोमती","यमुना","घाघरा"],
+a:2,
+e:"The Yamuna River flows through Agra."
+},
+
+{
+q:"Which city is known as the City of Nawabs?",
+h:"नवाबों का शहर किसे कहा जाता है?",
+o:["Lucknow","Kanpur","Prayagraj","Meerut"],
+oh:["लखनऊ","कानपुर","प्रयागराज","मेरठ"],
+a:0,
+e:"Lucknow is popularly known as the City of Nawabs."
+},
+
+{
+q:"The 1857 Revolt began in Meerut on which date?",
+h:"1857 का विद्रोह मेरठ में किस तारीख को शुरू हुआ था?",
+o:["10 May 1857","15 August 1857","29 March 1857","1 June 1857"],
+oh:["10 मई 1857","15 अगस्त 1857","29 मार्च 1857","1 जून 1857"],
+a:0,
+e:"The major uprising began at Meerut on 10 May 1857."
+},
+
+{
+q:"Which city is associated with the famous Chikankari embroidery?",
+h:"प्रसिद्ध चिकनकारी कढ़ाई किस शहर से संबंधित है?",
+o:["Varanasi","Lucknow","Agra","Gorakhpur"],
+oh:["वाराणसी","लखनऊ","आगरा","गोरखपुर"],
+a:1,
+e:"Lucknow is famous for its traditional Chikankari embroidery."
+},
+
+{
+q:"Which of the following is a UNESCO World Heritage Site in Uttar Pradesh?",
+h:"निम्नलिखित में से कौन उत्तर प्रदेश का यूनेस्को विश्व धरोहर स्थल है?",
+o:["Taj Mahal","Bara Imambara","Rumi Darwaza","Residency Lucknow"],
+oh:["ताजमहल","बड़ा इमामबाड़ा","रूमी दरवाजा","रेजीडेंसी लखनऊ"],
+a:0,
+e:"The Taj Mahal at Agra is a UNESCO World Heritage Site."
+}
+
+];
+
+let current=0;
+let answers=Array(questions.length).fill(null);
+let time=600;
+let interval=null;
+let started=false;
+let finished=false;
+let lang="en";
+
+function setLang(l){
+ lang=l;
+ document.getElementById("enBtn").classList.toggle("active",l==="en");
+ document.getElementById("hiBtn").classList.toggle("active",l==="hi");
+ if(started && !finished) render();
+}
+
+function startTest(){
+ if(started)return;
+ started=true;
+ document.getElementById("intro").classList.add("hidden");
+ document.getElementById("testArea").classList.remove("hidden");
+ document.getElementById("submitBtn").disabled=false;
+ render();
+
+ interval=setInterval(()=>{
+  time--;
+  updateTimer();
+  if(time<=0){
+   clearInterval(interval);
+   submitTest(true);
+  }
+ },1000);
+}
+
+function updateTimer(){
+ let m=Math.floor(time/60);
+ let s=time%60;
+ let t=String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+ document.getElementById("timer").innerText=t;
+ document.getElementById("bottomTimer").innerText=t;
+}
+
+function render(){
+ const q=questions[current];
+ let title=lang==="en"?q.q:q.h;
+ let opts=lang==="en"?q.o:q.oh;
+
+ let html=`
+ <div class="question">
+ <div class="qhead">
+ <span>Q${current+1} / 25</span>
+ <span class="tag">UP SPECIAL GK</span>
+ </div>
+ <div class="qtext">${title}</div>`;
+
+ opts.forEach((o,i)=>{
+  html+=`
+  <div class="option ${answers[current]===i?'selected':''}"
+  onclick="selectAnswer(${i})">
+  <span class="letter">${String.fromCharCode(65+i)}</span>
+  <span>${o}</span>
+  </div>`;
+ });
+
+ html+=</div>;
+ document.getElementById("questionBox").innerHTML=html;
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===24;
+ updateProgress();
+}
+
+function selectAnswer(i){
+ if(finished)return;
+ answers[current]=i;
+ render();
+}
+
+function changeQ(n){
+ current+=n;
+ if(current<0)current=0;
+ if(current>=25)current=24;
+ render();
+}
+
+function updateProgress(){
+ let count=answers.filter(a=>a!==null).length;
+ document.getElementById("progress").innerText=count+" / 25 Answered";
+ document.getElementById("answered").innerText=count+" / 25 answered";
+}
+
+function submitTest(auto=false){
+ if(finished)return;
+ if(!auto){
+  if(!confirm("Are you sure you want to submit the test?"))return;
+ }
+ finished=true;
+ clearInterval(interval);
+
+ let correct=0,wrong=0,skip=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===null)skip++;
+  else if(answers[i]===q.a)correct++;
+  else wrong++;
+ });
+
+ let score=correct-wrong*0.25;
+
+ document.getElementById("testArea").classList.add("hidden");
+ document.getElementById("submitBtn").disabled=true;
+
+ let html=`
+ <div class="result">
+ <h2 style="text-align:center">TEST RESULT</h2>
+ <div class="score">${score.toFixed(2)} / 25</div>
+ <p style="text-align:center">TARGET STATE EXAM</p>
+ <hr>
+ <p class="correct">Correct Answers: ${correct}</p>
+ <p class="wrong">Wrong Answers: ${wrong}</p>
+ <p>Unattempted: ${skip}</p>
+ <p>Accuracy: ${((correct/(25-skip||1))*100).toFixed(1)}%</p>
+ <h3>ANSWER KEY & EXPLANATIONS</h3>
+ `;
+
+ questions.forEach((q,i)=>{
+  let user=answers[i];
+  let right=user===q.a;
+  html+=`
+  <div class="review">
+  <b>Q${i+1}. ${lang==="en"?q.q:q.h}</b><br>
+  Your Answer:
+  <span class="${right?'correct':'wrong'}">
+  ${user===null?"Not Attempted":
+  (lang==="en"?q.o[user]:q.oh[user])}
+  </span><br>
+  Correct Answer:
+  <span class="correct">
+  ${lang==="en"?q.o[q.a]:q.oh[q.a]}
+  </span><br>
+  <b>Explanation:</b> ${q.e}
+  </div>`;
+ });
+
+ html+=`
+ <button class="startbtn" onclick="location.reload()">
+ RETAKE TEST
+ </button>
+ </div>`;
+
+ document.getElementById("result").innerHTML=html;
+ document.getElementById("result").classList.remove("hidden");
+ document.getElementById("timer").innerText="SUBMITTED";
+ document.getElementById("bottomTimer").innerText="FINISHED";
+}
+
+</script>
+</body>
+</html>
