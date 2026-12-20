@@ -1,0 +1,661 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | India GK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f8;
+ color:#172033;
+}
+.header{
+ background:linear-gradient(135deg,#101d3a,#087f8c);
+ color:white;
+ text-align:center;
+ padding:22px 12px;
+ border-radius:0 0 22px 22px;
+}
+.logo{
+ width:58px;height:58px;
+ border-radius:50%;
+ background:#ff9d28;
+ color:#10203b;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ font-size:21px;
+ margin:auto auto 8px;
+ border:3px solid white;
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0000000c;
+}
+.stats{
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ gap:5px;
+ font-size:12px;
+}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ background:#087f8c;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px;
+}
+button:disabled{opacity:.5}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{
+ font-size:16px;
+ font-weight:bold;
+ line-height:1.6;
+ margin:12px 0;
+}
+.statement{
+ background:#f3f6fa;
+ border-left:4px solid #087f8c;
+ padding:12px;
+ border-radius:7px;
+ line-height:1.7;
+ font-size:14px;
+ margin:10px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:12px;
+ margin:8px 0;
+ background:#f1f4f8;
+ color:#172033;
+ border:1px solid #dce3ec;
+ border-radius:8px;
+ font-weight:normal;
+}
+.option.selected{
+ background:#d7f3ef;
+ border:2px solid #087f8c;
+}
+.option.correct{
+ background:#d5f5df;
+ border:2px solid #22934a;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d33;
+}
+.topline{
+ display:flex;
+ justify-content:space-between;
+ font-weight:bold;
+ color:#087f8c;
+}
+#quiz,#result{display:none}
+.explanation{
+ background:#f5f7fa;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
+ line-height:1.6;
+ font-size:14px;
+}
+.footer{
+ text-align:center;
+ color:#64748b;
+ font-size:12px;
+ padding:20px;
+}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3>INDIA GK </h3>
+ <p>UPSI | UPSSSC | UPPCO | STATE EXAMS</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+ <h3>🇮🇳 INDIA GK </h3>
+ <p>भारत सामान्य ज्ञान – कथन आधारित प्रश्न</p>
+ <div class="stats">
+  <div><b>20</b>Questions</div>
+  <div><b>10 Min</b>Time</div>
+  <div><b>+1</b>Correct</div>
+  <div><b>0</b>Negative</div>
+ </div>
+ <hr>
+ <p>• सभी प्रश्न Statement Based हैं।</p>
+ <p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+ <p>• अंतिम Submit के बाद उत्तर एवं व्याख्या मिलेगी।</p>
+ <center>
+ <button onclick="startQuiz()" class="orange">START SERIES</button>
+ </center>
+</div>
+
+<div id="quiz" class="card">
+ <div class="topline">
+  <span id="qno">Question 1/20</span>
+  <span id="timer">10:00</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="options"></div>
+ <div style="text-align:center;margin-top:15px">
+  <button class="light" onclick="prev()">Previous</button>
+  <button onclick="next()">Next</button>
+  <button class="orange" onclick="submitQuiz()">Submit</button>
+ </div>
+</div>
+
+<div id="result" class="card">
+ <h2>TEST RESULT</h2>
+ <h1 id="score"></h1>
+ <p id="summary"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATION</h3>
+ <div id="review"></div>
+ <center>
+ <button onclick="location.reload()" class="orange">RESTART SERIES</button>
+ </center>
+</div>
+
+</div>
+
+<div class="footer">
+ <b>TARGET STATE EXAM</b><br>
+ GK | GS | Current Affairs | Computer<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ Join Telegram Channel
+ </a><br><br>
+ © 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+
+{
+q:"भारतीय संविधान के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+h:"Consider the following statements about the Indian Constitution:",
+s:[
+"1. भारतीय संविधान को 26 नवम्बर 1949 को अंगीकृत किया गया था।",
+"2. संविधान 26 जनवरी 1950 को पूर्ण रूप से लागू हुआ।",
+"3. मूल संविधान में 395 अनुच्छेद और 8 अनुसूचियाँ थीं।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"1, 2 और 3 सभी"
+],
+a:3,
+e:"तीनों कथन सही हैं। संविधान 26 नवम्बर 1949 को अंगीकृत हुआ और 26 जनवरी 1950 को लागू हुआ। मूल संविधान में 395 अनुच्छेद और 8 अनुसूचियाँ थीं।"
+},
+
+{
+q:"भारतीय संसद के संबंध में निम्न कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Parliament:",
+s:[
+"1. राज्यसभा एक स्थायी सदन है।",
+"2. राज्यसभा के एक-तिहाई सदस्य प्रत्येक दो वर्ष में सेवानिवृत्त होते हैं।",
+"3. धन विधेयक केवल राज्यसभा में प्रस्तुत किया जा सकता है।"
+],
+o:[
+"केवल 1",
+"केवल 1 और 2",
+"केवल 2 और 3",
+"सभी सही"
+],
+a:1,
+e:"कथन 1 और 2 सही हैं। धन विधेयक केवल लोकसभा में प्रस्तुत किया जाता है।"
+},
+
+{
+q:"भारत के राष्ट्रपति के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about the President of India:",
+s:[
+"1. राष्ट्रपति का निर्वाचन निर्वाचक मंडल द्वारा होता है।",
+"2. राष्ट्रपति का कार्यकाल पाँच वर्ष होता है।",
+"3. राष्ट्रपति अपने पद पर पुनर्निर्वाचित नहीं हो सकता।"
+],
+o:[
+"केवल 1",
+"केवल 1 और 2",
+"केवल 2 और 3",
+"सभी सही"
+],
+a:1,
+e:"कथन 1 और 2 सही हैं। भारतीय संविधान राष्ट्रपति के पुनर्निर्वाचन पर प्रतिबंध नहीं लगाता।"
+},
+
+{
+q:"मौलिक अधिकारों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Fundamental Rights:",
+s:[
+"1. मौलिक अधिकार संविधान के भाग III में हैं।",
+"2. संपत्ति का अधिकार वर्तमान में मौलिक अधिकार है।",
+"3. अनुच्छेद 32 संवैधानिक उपचारों का अधिकार प्रदान करता है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 1 और 3",
+"केवल 2 और 3",
+"सभी सही"
+],
+a:1,
+e:"कथन 1 और 3 सही हैं। संपत्ति का अधिकार अनुच्छेद 300A के अंतर्गत संवैधानिक अधिकार है।"
+},
+
+{
+q:"भारतीय रिजर्व बैंक के संबंध में विचार कीजिए:",
+h:"Consider the following statements about RBI:",
+s:[
+"1. RBI की स्थापना 1935 में हुई थी।",
+"2. RBI का राष्ट्रीयकरण 1949 में हुआ था।",
+"3. RBI का मुख्यालय नई दिल्ली में है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:0,
+e:"RBI की स्थापना 1 अप्रैल 1935 को हुई तथा 1949 में इसका राष्ट्रीयकरण हुआ। इसका मुख्यालय मुंबई में है।"
+},
+
+{
+q:"भारत की नदियों के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Indian rivers:",
+s:[
+"1. नर्मदा नदी अरब सागर में गिरती है।",
+"2. गोदावरी को दक्षिण गंगा कहा जाता है।",
+"3. ताप्ती नदी बंगाल की खाड़ी में गिरती है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:0,
+e:"नर्मदा और ताप्ती दोनों अरब सागर में गिरती हैं। गोदावरी को दक्षिण गंगा कहा जाता है।"
+},
+
+{
+q:"भारत के राष्ट्रीय प्रतीकों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about National Symbols:",
+s:[
+"1. भारत का राष्ट्रीय पशु बाघ है।",
+"2. भारत का राष्ट्रीय जलीय जीव गंगा डॉल्फिन है।",
+"3. भारत का राष्ट्रीय खेल आधिकारिक रूप से हॉकी घोषित है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:0,
+e:"कथन 1 और 2 सही हैं। भारत सरकार ने किसी खेल को आधिकारिक राष्ट्रीय खेल घोषित नहीं किया है।"
+},
+
+{
+q:"भारतीय चुनाव आयोग के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Election Commission:",
+s:[
+"1. चुनाव आयोग का उल्लेख अनुच्छेद 324 में है।",
+"2. मुख्य चुनाव आयुक्त की नियुक्ति राष्ट्रपति करते हैं।",
+"3. चुनाव आयोग एक संवैधानिक निकाय है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"1, 2 और 3"
+],
+a:3,
+e:"तीनों कथन सही हैं। चुनाव आयोग एक संवैधानिक निकाय है जिसका प्रावधान अनुच्छेद 324 में है।"
+},
+
+{
+q:"भारत की जलवायु के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Indian Climate:",
+s:[
+"1. भारत में दक्षिण-पश्चिम मानसून मुख्य वर्षा लाता है।",
+"2. तमिलनाडु में शीतकालीन मानसून से वर्षा होती है।",
+"3. पश्चिमी विक्षोभ उत्तर-पश्चिम भारत में शीतकालीन वर्षा लाते हैं।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:3,
+e:"तीनों कथन सही हैं। दक्षिण-पश्चिम मानसून भारत की मुख्य वर्षा प्रणाली है।"
+},
+
+{
+q:"भारतीय पंचायती राज के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Panchayati Raj:",
+s:[
+"1. 73वाँ संविधान संशोधन 1992 में पारित हुआ।",
+"2. संविधान का भाग IX पंचायतों से संबंधित है।",
+"3. पंचायतों का कार्यकाल पाँच वर्ष होता है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:3,
+e:"तीनों कथन सही हैं। 73वें संशोधन द्वारा पंचायतों को संवैधानिक दर्जा दिया गया।"
+},
+
+{
+q:"भारत के स्वतंत्रता आंदोलन के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the Freedom Movement:",
+s:[
+"1. असहयोग आंदोलन 1920 में प्रारंभ हुआ।",
+"2. सविनय अवज्ञा आंदोलन 1930 में प्रारंभ हुआ।",
+"3. भारत छोड़ो आंदोलन 1942 में प्रारंभ हुआ।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:3,
+e:"तीनों कथन सही हैं। असहयोग आंदोलन 1920, सविनय अवज्ञा 1930 और भारत छोड़ो आंदोलन 1942 में शुरू हुए।"
+},
+
+{
+q:"भारत के कृषि संबंधी कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Indian Agriculture:",
+s:[
+"1. हरित क्रांति का प्रारंभ मुख्यतः गेहूँ उत्पादन में वृद्धि से जुड़ा है।",
+"2. एम. एस. स्वामीनाथन को भारत में हरित क्रांति का जनक कहा जाता है।",
+"3. श्वेत क्रांति का संबंध दूध उत्पादन से है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:3,
+e:"तीनों कथन सही हैं। श्वेत क्रांति दूध उत्पादन तथा हरित क्रांति खाद्यान्न उत्पादन से संबंधित है।"
+},
+
+{
+q:"भारत के भौगोलिक तथ्यों के संबंध में विचार कीजिए:",
+h:"Consider the following geographical statements:",
+s:[
+"1. कंचनजंगा भारत की सबसे ऊँची पर्वत चोटी है।",
+"2. अरावली विश्व की प्राचीन वलित पर्वत श्रृंखलाओं में से एक है।",
+"3. पश्चिमी घाट पूर्वी घाट से अधिक सतत हैं।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:1,
+e:"तीनों कथन सही हैं। कंचनजंगा भारत की सबसे ऊँची चोटी है और पश्चिमी घाट अधिक सतत पर्वत श्रृंखला है।"
+},
+
+{
+q:"भारत के संवैधानिक संशोधनों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Constitutional Amendments:",
+s:[
+"1. 42वें संशोधन को लघु संविधान कहा जाता है।",
+"2. 44वें संशोधन द्वारा संपत्ति के अधिकार को मौलिक अधिकारों से हटाया गया।",
+"3. 52वें संशोधन का संबंध दल-बदल विरोधी कानून से है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:3,
+e:"तीनों कथन सही हैं। 42वाँ संशोधन 1976, 44वाँ संशोधन 1978 और 52वाँ संशोधन 1985 में हुआ।"
+},
+
+{
+q:"भारत की झीलों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Indian Lakes:",
+s:[
+"1. चिल्का झील ओडिशा में स्थित है।",
+"2. वुलर झील जम्मू-कश्मीर में स्थित है।",
+"3. सांभर झील राजस्थान में स्थित है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:3,
+e:"तीनों कथन सही हैं। चिल्का, वुलर और सांभर भारत की प्रमुख झीलें हैं।"
+},
+
+{
+q:"भारत के परमाणु कार्यक्रम के संबंध में विचार कीजिए:",
+h:"Consider the following statements about India's Nuclear Programme:",
+s:[
+"1. डॉ. होमी जहांगीर भाभा को भारतीय परमाणु कार्यक्रम का जनक कहा जाता है।",
+"2. भारत का पहला परमाणु परीक्षण 1974 में हुआ था।",
+"3. पोखरण-I का कूटनाम ऑपरेशन शक्ति था।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:0,
+e:"कथन 1 और 2 सही हैं। 1974 के पहले परमाणु परीक्षण का कूटनाम स्माइलिंग बुद्धा था। ऑपरेशन शक्ति 1998 के परीक्षणों से संबंधित है।"
+},
+
+{
+q:"भारत के राष्ट्रीय उद्यानों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about National Parks:",
+s:[
+"1. जिम कॉर्बेट राष्ट्रीय उद्यान उत्तराखंड में स्थित है।",
+"2. काजीरंगा राष्ट्रीय उद्यान असम में स्थित है।",
+"3. गिर राष्ट्रीय उद्यान गुजरात में स्थित है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:3,
+e:"तीनों कथन सही हैं। ये क्रमशः बाघ, एक सींग वाले गैंडे और एशियाई शेर के संरक्षण के लिए प्रसिद्ध हैं।"
+},
+
+{
+q:"भारतीय न्यायपालिका के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Indian Judiciary:",
+s:[
+"1. सर्वोच्च न्यायालय का प्रावधान अनुच्छेद 124 में है।",
+"2. उच्च न्यायालय का प्रावधान अनुच्छेद 214 में है।",
+"3. न्यायिक पुनरावलोकन की शक्ति केवल संसद को प्राप्त है।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:0,
+e:"कथन 1 और 2 सही हैं। न्यायिक पुनरावलोकन न्यायपालिका की महत्वपूर्ण शक्ति है।"
+},
+
+{
+q:"भारत की जनगणना के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Census:",
+s:[
+"1. भारत में पहली समकालिक जनगणना 1881 में हुई थी।",
+"2. जनगणना का विषय संघ सूची में है।",
+"3. जनगणना अधिनियम 1948 में पारित हुआ था।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:3,
+e:"तीनों कथन सही हैं। भारत में 1881 पहली समकालिक जनगणना थी। जनगणना संघ सूची का विषय है।"
+},
+
+{
+q:"भारत की विदेश नीति के संबंध में विचार कीजिए:",
+h:"Consider the following statements about India's Foreign Policy:",
+s:[
+"1. पंचशील समझौता 1954 में भारत और चीन के बीच हुआ।",
+"2. गुटनिरपेक्ष आंदोलन का पहला शिखर सम्मेलन 1961 में हुआ।",
+"3. भारत गुटनिरपेक्ष आंदोलन के संस्थापक देशों में शामिल था।"
+],
+o:[
+"केवल 1 और 2",
+"केवल 2 और 3",
+"केवल 1 और 3",
+"सभी सही"
+],
+a:3,
+e:"तीनों कथन सही हैं। 1961 का पहला NAM शिखर सम्मेलन बेलग्रेड में आयोजित हुआ था।"
+}
+
+];
+
+let current=0;
+let answers={};
+let time=600;
+let interval=null;
+let finished=false;
+
+function startQuiz(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ showQuestion();
+ interval=setInterval(()=>{
+  time--;
+  let m=Math.floor(time/60);
+  let s=time%60;
+  document.getElementById("timer").innerText=
+  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  if(time<=0) submitQuiz();
+ },1000);
+}
+
+function showQuestion(){
+ let q=questions[current];
+ document.getElementById("qno").innerText=
+ "Question "+(current+1)+"/"+questions.length;
+
+ let html=<div class="question">${q.q}<br><small>${q.h}</small></div>;
+ q.s.forEach(x=>{
+  html+=<div class="statement">${x}</div>;
+ });
+ document.getElementById("question").innerHTML=html;
+
+ let opts="";
+ q.o.forEach((x,i)=>{
+  opts+=`<button class="option ${answers[current]===i?'selected':''}"
+  onclick="selectOption(${i})">
+  ${String.fromCharCode(65+i)}. ${x}
+  </button>`;
+ });
+ document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+ if(finished)return;
+ answers[current]=i;
+ showQuestion();
+}
+
+function next(){
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }
+}
+
+function prev(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitQuiz(){
+ if(finished)return;
+ if(!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+ finished=true;
+ clearInterval(interval);
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)score++;
+ });
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").innerText=
+ score+" / "+questions.length;
+ document.getElementById("summary").innerText=
+ "Correct: "+score+" | Wrong: "+
+ (Object.keys(answers).length-score)+
+ " | Unattempted: "+(questions.length-Object.keys(answers).length);
+
+ let html="";
+ questions.forEach((q,i)=>{
+  html+=`<div class="explanation">
+  <b>Q${i+1}. ${q.q}</b><br>
+  Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+  Correct Answer: <b>${q.o[q.a]}</b><br>
+  <b>Explanation:</b> ${q.e}
+  </div>`;
+ });
+ document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
