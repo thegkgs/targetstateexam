@@ -180,7 +180,7 @@ function render(){
   html+=`<div class="option ${answers[current]===i?'selected':''}" onclick="selectAnswer(${i})">
   <span class="letter">${String.fromCharCode(65+i)}.</span><span>${o}</span></div>`;
  });
- html+=</div>;
+ html+=`</div>`;
  document.getElementById("questionBox").innerHTML=html;
  document.getElementById("prev").disabled=current===0;
  document.getElementById("next").disabled=current===questions.length-1;
