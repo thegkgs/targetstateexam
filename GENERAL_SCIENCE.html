@@ -372,7 +372,7 @@ function showQuestion(){
 let q=questions[current];
 document.getElementById("qno").innerText="Question "+(current+1)+"/"+questions.length;
 let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
-q.s.forEach(x=>html+=`<div class="statement">${x}</div>)`;
+q.s.forEach(x=>html+=`<div class="statement">${x}</div>`);
 document.getElementById("question").innerHTML=html;
 let opts="";
 q.o.forEach((x,i)=>{
