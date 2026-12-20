@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | General Science</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef2f8;color:#172033}
+.header{
+background:linear-gradient(135deg,#101d3a,#087f8c);
+color:white;text-align:center;padding:22px 12px;
+border-radius:0 0 22px 22px
+}
+.logo{
+width:58px;height:58px;border-radius:50%;
+background:#ff9d28;color:#10203b;
+display:grid;place-items:center;font-weight:bold;
+font-size:21px;margin:auto auto 8px;border:3px solid white
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{max-width:750px;margin:18px auto;padding:12px}
+.card{background:white;padding:17px;border-radius:14px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
+.stats{display:flex;justify-content:space-around;text-align:center;gap:5px;font-size:12px}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{border:0;padding:12px 17px;border-radius:8px;background:#087f8c;color:white;font-weight:bold;cursor:pointer;margin:4px}
+button:disabled{opacity:.5}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{font-size:16px;font-weight:bold;line-height:1.6;margin:12px 0}
+.statement{background:#f3f6fa;border-left:4px solid #087f8c;padding:12px;border-radius:7px;line-height:1.7;font-size:14px;margin:10px 0}
+.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:#f1f4f8;color:#172033;border:1px solid #dce3ec;border-radius:8px;font-weight:normal}
+.option.selected{background:#d7f3ef;border:2px solid #087f8c}
+.topline{display:flex;justify-content:space-between;font-weight:bold;color:#087f8c}
+#quiz,#result{display:none}
+.explanation{background:#f5f7fa;padding:12px;border-radius:8px;margin:10px 0;line-height:1.6;font-size:14px}
+.footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="logo">TSE</div>
+<h2>TARGET STATE EXAM</h2>
+<p>RISE | REVISE | SUCCEED</p>
+<h3>GENERAL SCIENCE MCQ SERIES</h3>
+<p>PHYSICS | CHEMISTRY | BIOLOGY</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+<h3>🔬 GENERAL SCIENCE CHALLENGE</h3>
+<p>सामान्य विज्ञान – कथन आधारित प्रश्न</p>
+<div class="stats">
+<div><b>20</b>Questions</div>
+<div><b>10 Min</b>Time</div>
+<div><b>+1</b>Correct</div>
+<div><b>0</b>Negative</div>
+</div>
+<hr>
+<p>• सभी प्रश्न Statement Based हैं।</p>
+<p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+<p>• उत्तर एवं व्याख्या Submit के बाद मिलेंगे।</p>
+<center><button onclick="startQuiz()" class="orange">START SERIES</button></center>
+</div>
+
+<div id="quiz" class="card">
+<div class="topline">
+<span id="qno">Question 1/20</span>
+<span id="timer">10:00</span>
+</div>
+<hr>
+<div id="question"></div>
+<div id="options"></div>
+<div style="text-align:center;margin-top:15px">
+<button class="light" onclick="prev()">Previous</button>
+<button onclick="next()">Next</button>
+<button class="orange" onclick="submitQuiz()">Submit</button>
+</div>
+</div>
+
+<div id="result" class="card">
+<h2>TEST RESULT</h2>
+<h1 id="score"></h1>
+<p id="summary"></p>
+<hr>
+<h3>ANSWER KEY & EXPLANATION</h3>
+<div id="review"></div>
+<center><button onclick="location.reload()" class="orange">RESTART SERIES</button></center>
+</div>
+
+</div>
+
+<div class="footer">
+<b>TARGET STATE EXAM</b><br>
+GK | GS | Current Affairs | Computer<br>
+<a href="https://t.me/stateexam_2027" target="_blank">Join Telegram Channel</a><br><br>
+© 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+
+{
+q:"प्रकाश के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Light:",
+s:[
+"1. प्रकाश निर्वात में भी संचरण कर सकता है।",
+"2. प्रकाश की चाल निर्वात में लगभग 3 × 10⁸ m/s होती है।",
+"3. प्रकाश तरंगों को संचरण के लिए माध्यम आवश्यक है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। प्रकाश एक विद्युत चुंबकीय तरंग है, जिसे संचरण के लिए माध्यम की आवश्यकता नहीं होती।"
+},
+
+{
+q:"ध्वनि के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Sound:",
+s:[
+"1. ध्वनि निर्वात में संचरित नहीं हो सकती।",
+"2. ध्वनि तरंगें वायु में अनुदैर्ध्य होती हैं।",
+"3. ध्वनि की चाल ठोस में सामान्यतः गैसों से कम होती है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। ध्वनि की चाल सामान्यतः ठोस में गैसों की तुलना में अधिक होती है।"
+},
+
+{
+q:"मानव रक्त के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Human Blood:",
+s:[
+"1. लाल रक्त कोशिकाओं में हीमोग्लोबिन पाया जाता है।",
+"2. श्वेत रक्त कोशिकाएँ रोगों से रक्षा करती हैं।",
+"3. प्लेटलेट्स रक्त का थक्का जमाने में सहायक हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। RBC ऑक्सीजन परिवहन, WBC प्रतिरक्षा तथा प्लेटलेट्स रक्त का थक्का जमाने में सहायता करते हैं।"
+},
+
+{
+q:"परमाणु संरचना के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Atomic Structure:",
+s:[
+"1. इलेक्ट्रॉन पर ऋणात्मक आवेश होता है।",
+"2. प्रोटॉन पर धनात्मक आवेश होता है।",
+"3. न्यूट्रॉन पर धनात्मक आवेश होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। न्यूट्रॉन विद्युत रूप से उदासीन होता है।"
+},
+
+{
+q:"अम्ल एवं क्षार के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Acids and Bases:",
+s:[
+"1. अम्ल नीले लिटमस को लाल करते हैं।",
+"2. क्षार लाल लिटमस को नीला करते हैं।",
+"3. उदासीन विलयन का pH 7 होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। 25°C पर शुद्ध जल का pH लगभग 7 होता है।"
+},
+
+{
+q:"मानव पाचन तंत्र के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Human Digestive System:",
+s:[
+"1. प्रोटीन का पाचन मुख्यतः आमाशय में प्रारंभ होता है।",
+"2. पित्त रस का निर्माण यकृत में होता है।",
+"3. पित्त रस में पाचक एंजाइम उपस्थित होते हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। पित्त रस में पाचक एंजाइम नहीं होते, लेकिन यह वसा के इमल्सीकरण में सहायता करता है।"
+},
+
+{
+q:"विद्युत के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Electricity:",
+s:[
+"1. विद्युत धारा का SI मात्रक एम्पियर है।",
+"2. प्रतिरोध का SI मात्रक ओम है।",
+"3. विभवांतर का SI मात्रक कूलॉम है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। विभवांतर का SI मात्रक वोल्ट है।"
+},
+
+{
+q:"कोशिका के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Cell:",
+s:[
+"1. माइटोकॉन्ड्रिया को कोशिका का ऊर्जा गृह कहा जाता है।",
+"2. राइबोसोम प्रोटीन संश्लेषण का स्थान है।",
+"3. लाइसोसोम को आत्मघाती थैली कहा जाता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। माइटोकॉन्ड्रिया ATP उत्पादन, राइबोसोम प्रोटीन संश्लेषण और लाइसोसोम अंतःकोशिकीय पाचन में सहायक हैं।"
+},
+
+{
+q:"धातुओं के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Metals:",
+s:[
+"1. सोडियम को मिट्टी के तेल में रखा जाता है।",
+"2. पारा सामान्य ताप पर द्रव अवस्था में रहता है।",
+"3. तांबा विद्युत का कुचालक है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। तांबा विद्युत का अच्छा सुचालक है।"
+},
+
+{
+q:"विटामिन के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Vitamins:",
+s:[
+"1. विटामिन A की कमी से रतौंधी हो सकती है।",
+"2. विटामिन C की कमी से स्कर्वी होता है।",
+"3. विटामिन D की कमी से रिकेट्स हो सकता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। विटामिन A दृष्टि, C कोलेजन निर्माण और D कैल्शियम अवशोषण में महत्वपूर्ण है।"
+},
+
+{
+q:"ऊष्मा के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Heat:",
+s:[
+"1. ऊष्मा ऊर्जा का एक रूप है।",
+"2. ऊष्मा का SI मात्रक जूल है।",
+"3. ऊष्मा का संचरण निर्वात में चालन द्वारा होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। निर्वात में ऊष्मा का संचरण विकिरण द्वारा होता है, चालन द्वारा नहीं।"
+},
+
+{
+q:"प्रकाश संश्लेषण के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Photosynthesis:",
+s:[
+"1. प्रकाश संश्लेषण में क्लोरोफिल की महत्वपूर्ण भूमिका है।",
+"2. पौधे प्रकाश संश्लेषण में कार्बन डाइऑक्साइड का उपयोग करते हैं।",
+"3. प्रकाश संश्लेषण में ऑक्सीजन का उत्सर्जन होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। प्रकाश संश्लेषण में पौधे प्रकाश ऊर्जा की सहायता से कार्बनिक भोजन बनाते हैं। निकलने वाली ऑक्सीजन मुख्यतः जल के विखंडन से आती है।"
+},
+
+{
+q:"मानव श्वसन तंत्र के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Human Respiratory System:",
+s:[
+"1. फेफड़ों में गैसों का आदान-प्रदान एल्वियोली में होता है।",
+"2. डायाफ्राम श्वसन में सहायता करता है।",
+"3. ऑक्सीजन का अधिकांश परिवहन प्लाज्मा में घुलकर होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। अधिकांश ऑक्सीजन हीमोग्लोबिन से जुड़कर परिवहन होती है।"
+},
+
+{
+q:"रासायनिक अभिक्रियाओं के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Chemical Reactions:",
+s:[
+"1. ऑक्सीकरण में इलेक्ट्रॉनों का त्याग होता है।",
+"2. अपचयन में इलेक्ट्रॉनों का ग्रहण होता है।",
+"3. उत्प्रेरक अभिक्रिया की सक्रियण ऊर्जा बढ़ाता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। उत्प्रेरक सामान्यतः सक्रियण ऊर्जा कम करके अभिक्रिया की गति बढ़ाता है।"
+},
+
+{
+q:"मानव अंतःस्रावी तंत्र के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Endocrine System:",
+s:[
+"1. इंसुलिन का स्राव अग्न्याशय से होता है।",
+"2. थायरॉक्सिन हार्मोन में आयोडीन होता है।",
+"3. एड्रेनालिन का स्राव अधिवृक्क ग्रंथि से होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। इंसुलिन रक्त ग्लूकोज नियंत्रण में, थायरॉक्सिन चयापचय में और एड्रेनालिन आपात प्रतिक्रिया में भूमिका निभाता है।"
+},
+
+{
+q:"चुंबकत्व के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Magnetism:",
+s:[
+"1. समान चुंबकीय ध्रुव एक-दूसरे को प्रतिकर्षित करते हैं।",
+"2. विपरीत चुंबकीय ध्रुव एक-दूसरे को आकर्षित करते हैं।",
+"3. स्वतंत्र चुंबक का केवल एक ध्रुव हो सकता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। सामान्य चुंबक में उत्तर और दक्षिण दोनों ध्रुव होते हैं।"
+},
+
+{
+q:"आनुवंशिकी के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Genetics:",
+s:[
+"1. DNA में आनुवंशिक सूचना संग्रहित रहती है।",
+"2. जीन DNA का एक खंड होता है।",
+"3. मनुष्य में सामान्यतः 23 जोड़ी गुणसूत्र होते हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। सामान्य मानव कोशिका में 46 गुणसूत्र अर्थात 23 जोड़ी होते हैं।"
+},
+
+{
+q:"पर्यावरण विज्ञान के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Environment:",
+s:[
+"1. ओजोन परत मुख्यतः समताप मंडल में पाई जाती है।",
+"2. ओजोन परत पराबैंगनी किरणों से रक्षा करती है।",
+"3. कार्बन डाइऑक्साइड एक प्रमुख ग्रीनहाउस गैस है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। ओजोन परत UV विकिरण को अवशोषित करती है और CO2 ग्रीनहाउस प्रभाव में योगदान देती है।"
+},
+
+{
+q:"मानव उत्सर्जन तंत्र के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Human Excretory System:",
+s:[
+"1. वृक्क रक्त का निस्यंदन करते हैं।",
+"2. नेफ्रॉन वृक्क की संरचनात्मक एवं क्रियात्मक इकाई है।",
+"3. यूरिया का निर्माण मुख्यतः यकृत में होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। यूरिया का निर्माण यकृत में होता है और वृक्क इसे मूत्र के माध्यम से बाहर निकालते हैं।"
+}
+
+];
+
+let current=0,answers={},time=600,interval=null,finished=false;
+
+function startQuiz(){
+document.getElementById("intro").style.display="none";
+document.getElementById("quiz").style.display="block";
+showQuestion();
+interval=setInterval(()=>{
+time--;
+let m=Math.floor(time/60),s=time%60;
+document.getElementById("timer").innerText=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(time<=0)submitQuiz(true);
+},1000);
+}
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById("qno").innerText="Question "+(current+1)+"/"+questions.length;
+let html=<div class="question">${q.q}<br><small>${q.h}</small></div>;
+q.s.forEach(x=>html+=<div class="statement">${x}</div>);
+document.getElementById("question").innerHTML=html;
+let opts="";
+q.o.forEach((x,i)=>{
+opts+=<button class="option ${answers[current]===i?'selected':''}" onclick="selectOption(${i})">${String.fromCharCode(65+i)}. ${x}</button>;
+});
+document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+if(finished)return;
+answers[current]=i;
+showQuestion();
+}
+function next(){
+if(current<questions.length-1){current++;showQuestion();}
+}
+function prev(){
+if(current>0){current--;showQuestion();}
+}
+
+function submitQuiz(auto=false){
+if(finished)return;
+if(!auto && !confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+finished=true;
+clearInterval(interval);
+let score=0,attempted=0;
+questions.forEach((q,i)=>{
+if(answers[i]!==undefined)attempted++;
+if(answers[i]===q.a)score++;
+});
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("score").innerText=score+" / "+questions.length;
+document.getElementById("summary").innerText=
+"Correct: "+score+" | Wrong: "+(attempted-score)+" | Unattempted: "+(questions.length-attempted);
+
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="explanation">
+<b>Q${i+1}. ${q.q}</b><br>
+Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+Correct Answer: <b>${q.o[q.a]}</b><br>
+<b>Explanation:</b> ${q.e}
+</div>`;
+});
+document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
