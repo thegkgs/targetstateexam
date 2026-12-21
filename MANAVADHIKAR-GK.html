@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | India GK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f8;
+ color:#172033;
+}
+.header{
+ background:linear-gradient(135deg,#101d3a,#087f8c);
+ color:white;
+ text-align:center;
+ padding:22px 12px;
+ border-radius:0 0 22px 22px;
+}
+.logo{
+ width:58px;height:58px;
+ border-radius:50%;
+ background:#ff9d28;
+ color:#10203b;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ font-size:21px;
+ margin:auto auto 8px;
+ border:3px solid white;
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0000000c;
+}
+.stats{
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ gap:5px;
+ font-size:12px;
+}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ background:#087f8c;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px;
+}
+button:disabled{opacity:.5}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{
+ font-size:16px;
+ font-weight:bold;
+ line-height:1.6;
+ margin:12px 0;
+}
+.statement{
+ background:#f3f6fa;
+ border-left:4px solid #087f8c;
+ padding:12px;
+ border-radius:7px;
+ line-height:1.7;
+ font-size:14px;
+ margin:10px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:12px;
+ margin:8px 0;
+ background:#f1f4f8;
+ color:#172033;
+ border:1px solid #dce3ec;
+ border-radius:8px;
+ font-weight:normal;
+}
+.option.selected{
+ background:#d7f3ef;
+ border:2px solid #087f8c;
+}
+.option.correct{
+ background:#d5f5df;
+ border:2px solid #22934a;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d33;
+}
+.topline{
+ display:flex;
+ justify-content:space-between;
+ font-weight:bold;
+ color:#087f8c;
+}
+#quiz,#result{display:none}
+.explanation{
+ background:#f5f7fa;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
+ line-height:1.6;
+ font-size:14px;
+}
+.footer{
+ text-align:center;
+ color:#64748b;
+ font-size:12px;
+ padding:20px;
+}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3> MANAVADHIKAR </h3>
+ <p>UPSI | UPSSSC | UPPCO | STATE EXAMS</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+ <h3> MANAVADHIKAR </h3>
+ <p>भारत सामान्य ज्ञान – कथन आधारित प्रश्न</p>
+ <div class="stats">
+  <div><b>20</b>Questions</div>
+  <div><b>10 Min</b>Time</div>
+  <div><b>+1</b>Correct</div>
+  <div><b>0</b>Negative</div>
+ </div>
+ <hr>
+ <p>• सभी प्रश्न Statement Based हैं।</p>
+ <p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+ <p>• अंतिम Submit के बाद उत्तर एवं व्याख्या मिलेगी।</p>
+ <center>
+ <button onclick="startQuiz()" class="orange">START SERIES</button>
+ </center>
+</div>
+
+<div id="quiz" class="card">
+ <div class="topline">
+  <span id="qno">Question 1/20</span>
+  <span id="timer">10:00</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="options"></div>
+ <div style="text-align:center;margin-top:15px">
+  <button class="light" onclick="prev()">Previous</button>
+  <button onclick="next()">Next</button>
+  <button class="orange" onclick="submitQuiz()">Submit</button>
+ </div>
+</div>
+
+<div id="result" class="card">
+ <h2>TEST RESULT</h2>
+ <h1 id="score"></h1>
+ <p id="summary"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATION</h3>
+ <div id="review"></div>
+ <center>
+ <button onclick="location.reload()" class="orange">RESTART SERIES</button>
+ </center>
+</div>
+
+</div>
+
+<div class="footer">
+ <b>TARGET STATE EXAM</b><br>
+ GK | GS | Current Affairs | Computer<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ Join Telegram Channel
+ </a><br><br>
+ © 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+
+{
+q:"मानवाधिकारों की सार्वभौमिक घोषणा (UDHR) के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the Universal Declaration of Human Rights:",
+s:[
+"1. इसे 10 दिसंबर 1948 को अपनाया गया था।",
+"2. इसे संयुक्त राष्ट्र महासभा ने अपनाया था।",
+"3. यह एक अंतरराष्ट्रीय संधि (Treaty) है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। UDHR को 10 दिसंबर 1948 को संयुक्त राष्ट्र महासभा ने अपनाया था। यह स्वयं एक घोषणा है, बाध्यकारी संधि नहीं।"
+},
+
+{
+q:"UDHR के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+h:"Consider the following statements about UDHR:",
+s:[
+"1. इसमें कुल 30 अनुच्छेद हैं।",
+"2. अनुच्छेद 1 समानता और स्वतंत्रता के सिद्धांत को प्रस्तुत करता है।",
+"3. अनुच्छेद 21 मतदान और शासन में भागीदारी के अधिकार से संबंधित है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। UDHR में 30 अनुच्छेद हैं। अनुच्छेद 1 समानता, स्वतंत्रता और गरिमा तथा अनुच्छेद 21 शासन में भागीदारी और चुनाव से संबंधित है।"
+},
+
+{
+q:"मानवाधिकारों की प्रकृति के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the nature of Human Rights:",
+s:[
+"1. मानवाधिकार सार्वभौमिक होते हैं।",
+"2. मानवाधिकार अविभाज्य एवं परस्पर निर्भर होते हैं।",
+"3. मानवाधिकार केवल नागरिकों को प्राप्त होते हैं, विदेशियों को नहीं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। मानवाधिकार सभी मनुष्यों को प्राप्त होते हैं। कई अधिकार नागरिकों और व्यक्तियों के लिए अलग-अलग संवैधानिक सीमाओं के अधीन हो सकते हैं।"
+},
+
+{
+q:"भारतीय राष्ट्रीय मानवाधिकार आयोग (NHRC) के संबंध में विचार कीजिए:",
+h:"Consider the following statements about NHRC:",
+s:[
+"1. इसकी स्थापना मानव अधिकार संरक्षण अधिनियम, 1993 के अंतर्गत हुई।",
+"2. यह 12 अक्टूबर 1993 को अस्तित्व में आया।",
+"3. यह भारतीय संविधान द्वारा सीधे स्थापित संवैधानिक निकाय है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। NHRC एक वैधानिक निकाय है, संवैधानिक निकाय नहीं। इसकी स्थापना Protection of Human Rights Act, 1993 के अंतर्गत हुई।"
+},
+
+{
+q:"NHRC की संरचना के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the composition of NHRC:",
+s:[
+"1. इसका अध्यक्ष भारत का पूर्व मुख्य न्यायाधीश या सर्वोच्च न्यायालय का न्यायाधीश रहा व्यक्ति हो सकता है।",
+"2. इसमें मानवाधिकार से संबंधित ज्ञान या व्यावहारिक अनुभव रखने वाले सदस्य शामिल होते हैं।",
+"3. इसके सभी सदस्य लोकसभा द्वारा सीधे निर्वाचित किए जाते हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। NHRC की नियुक्ति निर्धारित वैधानिक प्रक्रिया के अनुसार राष्ट्रपति द्वारा की जाती है। सदस्य लोकसभा द्वारा सीधे निर्वाचित नहीं होते।"
+},
+
+{
+q:"भारतीय संविधान के मौलिक अधिकारों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Fundamental Rights:",
+s:[
+"1. मौलिक अधिकार संविधान के भाग III में दिए गए हैं।",
+"2. अनुच्छेद 32 संवैधानिक उपचारों के अधिकार से संबंधित है।",
+"3. मौलिक अधिकारों का उल्लंघन होने पर नागरिक सीधे सर्वोच्च न्यायालय जा सकते हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। भाग III में अनुच्छेद 12 से 35 तक मौलिक अधिकार दिए गए हैं। अनुच्छेद 32 इनके प्रवर्तन के लिए सर्वोच्च न्यायालय जाने का अधिकार देता है।"
+},
+
+{
+q:"मानवाधिकार और भारतीय संविधान के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Human Rights and the Indian Constitution:",
+s:[
+"1. अनुच्छेद 14 कानून के समक्ष समानता प्रदान करता है।",
+"2. अनुच्छेद 21 जीवन और व्यक्तिगत स्वतंत्रता के संरक्षण से संबंधित है।",
+"3. अनुच्छेद 19 के सभी अधिकार विदेशी नागरिकों को भी समान रूप से प्राप्त हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। अनुच्छेद 19 के अधिकार केवल भारतीय नागरिकों को प्राप्त हैं, जबकि अनुच्छेद 14 और 21 सभी व्यक्तियों को उपलब्ध हैं।"
+},
+
+{
+q:"मानवाधिकार संरक्षण अधिनियम, 1993 के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the Protection of Human Rights Act, 1993:",
+"s":[
+"1. यह NHRC और राज्य मानवाधिकार आयोगों की स्थापना का आधार प्रदान करता है।",
+"2. यह मानवाधिकार न्यायालयों के गठन का भी प्रावधान करता है।",
+"3. यह अधिनियम केवल आर्थिक अधिकारों की रक्षा करता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। इस अधिनियम का उद्देश्य जीवन, स्वतंत्रता, समानता और व्यक्ति की गरिमा से संबंधित मानवाधिकारों का संरक्षण है।"
+},
+
+{
+q:"अंतरराष्ट्रीय मानवाधिकार कानून के संबंध में विचार कीजिए:",
+h:"Consider the following statements about International Human Rights Law:",
+s:[
+"1. ICCPR का संबंध नागरिक और राजनीतिक अधिकारों से है।",
+"2. ICESCR का संबंध आर्थिक, सामाजिक और सांस्कृतिक अधिकारों से है।",
+"3. दोनों समझौते 1966 में संयुक्त राष्ट्र महासभा द्वारा अपनाए गए थे।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। ICCPR और ICESCR दोनों को 1966 में अपनाया गया। ये UDHR के साथ International Bill of Human Rights का हिस्सा हैं।"
+},
+
+{
+q:"बाल अधिकारों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Child Rights:",
+s:[
+"1. संयुक्त राष्ट्र बाल अधिकार अभिसमय (UNCRC) 1989 में अपनाया गया था।",
+"2. भारत ने 1992 में इसका अनुमोदन किया था।",
+"3. UNCRC के अनुसार 18 वर्ष से कम आयु का प्रत्येक व्यक्ति सामान्यतः बच्चा माना जाता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। UNCRC को 20 नवंबर 1989 को अपनाया गया और भारत ने 11 दिसंबर 1992 को इसका अनुमोदन किया।"
+},
+
+{
+q:"महिला अधिकारों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Women's Rights:",
+s:[
+"1. CEDAW को 1979 में अपनाया गया था।",
+"2. CEDAW को महिलाओं के विरुद्ध सभी प्रकार के भेदभाव के उन्मूलन से संबंधित माना जाता है।",
+"3. भारत ने CEDAW का अनुमोदन 1993 में किया था।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। CEDAW को 1979 में अपनाया गया और भारत ने 1993 में इसका अनुमोदन किया।"
+},
+
+{
+q:"राष्ट्रीय मानवाधिकार आयोग की शक्तियों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the powers of NHRC:",
+s:[
+"1. यह मानवाधिकार उल्लंघन की शिकायतों की जांच कर सकता है।",
+"2. यह जेलों और अन्य संस्थानों का निरीक्षण कर सकता है।",
+"3. यह अपने प्रत्येक आदेश के माध्यम से सीधे आपराधिक दोषसिद्धि कर सकता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। NHRC जांच, निरीक्षण और सिफारिशें कर सकता है, लेकिन यह आपराधिक न्यायालय की तरह दोषसिद्धि नहीं करता।"
+},
+
+{
+q:"मानवाधिकारों की पीढ़ियों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Generations of Human Rights:",
+s:[
+"1. प्रथम पीढ़ी के अधिकारों में नागरिक और राजनीतिक अधिकार शामिल हैं।",
+"2. द्वितीय पीढ़ी के अधिकारों में आर्थिक, सामाजिक और सांस्कृतिक अधिकार शामिल हैं।",
+"3. तृतीय पीढ़ी के अधिकारों में विकास और शांति जैसे सामूहिक अधिकार शामिल किए जाते हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। मानवाधिकारों की पीढ़ियों का वर्गीकरण नागरिक-राजनीतिक, आर्थिक-सामाजिक-सांस्कृतिक और सामूहिक या एकजुटता संबंधी अधिकारों के आधार पर किया जाता है।"
+},
+
+{
+q:"मानवाधिकार दिवस के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Human Rights Day:",
+s:[
+"1. मानवाधिकार दिवस 10 दिसंबर को मनाया जाता है।",
+"2. यह UDHR को अपनाए जाने की स्मृति में मनाया जाता है।",
+"3. संयुक्त राष्ट्र ने इसे पहली बार 1948 में अंतरराष्ट्रीय दिवस घोषित किया था।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। 10 दिसंबर को UDHR अपनाया गया था। संयुक्त राष्ट्र महासभा ने 1950 में सभी देशों को इस दिवस को मनाने के लिए आमंत्रित किया।"
+},
+
+{
+q:"राष्ट्रीय अनुसूचित जाति आयोग के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the National Commission for Scheduled Castes:",
+s:[
+"1. इसका प्रावधान अनुच्छेद 338 में है।",
+"2. यह अनुसूचित जातियों के संवैधानिक संरक्षण से संबंधित मामलों की जांच करता है।",
+"3. यह एक संवैधानिक निकाय है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। अनुच्छेद 338 राष्ट्रीय अनुसूचित जाति आयोग से संबंधित है। यह अनुसूचित जातियों के हितों और संरक्षण की निगरानी करता है।"
+},
+
+{
+q:"राष्ट्रीय बाल अधिकार संरक्षण आयोग (NCPCR) के संबंध में विचार कीजिए:",
+h:"Consider the following statements about NCPCR:",
+s:[
+"1. इसकी स्थापना बाल अधिकार संरक्षण आयोग अधिनियम, 2005 के तहत हुई।",
+"2. यह 2007 में अस्तित्व में आया।",
+"3. यह संयुक्त राष्ट्र का एक अंग है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। NCPCR भारत का वैधानिक निकाय है, संयुक्त राष्ट्र का अंग नहीं।"
+},
+
+{
+q:"मानवाधिकार और आपातकाल के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Human Rights during Emergency:",
+s:[
+"1. राष्ट्रीय आपातकाल में अनुच्छेद 20 और 21 के प्रवर्तन के लिए न्यायालय जाने का अधिकार निलंबित नहीं किया जा सकता।",
+"2. अनुच्छेद 359 राष्ट्रपति को कुछ मौलिक अधिकारों के प्रवर्तन हेतु न्यायालय जाने के अधिकार को निलंबित करने की शक्ति देता है।",
+"3. राष्ट्रीय आपातकाल में सभी मौलिक अधिकार स्वतः समाप्त हो जाते हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। 44वें संविधान संशोधन के बाद अनुच्छेद 20 और 21 के प्रवर्तन हेतु न्यायालय जाने का अधिकार निलंबित नहीं किया जा सकता। सभी मौलिक अधिकार स्वतः समाप्त नहीं होते।"
+},
+
+{
+q:"बंधुआ मजदूरी और मानवाधिकार के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Bonded Labour and Human Rights:",
+s:[
+"1. अनुच्छेद 23 मानव तस्करी और बेगार पर प्रतिबंध लगाता है।",
+"2. बंधुआ मजदूरी प्रथा (उन्मूलन) अधिनियम 1976 में पारित हुआ।",
+"3. अनुच्छेद 23 केवल सरकारी संस्थानों पर लागू होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। अनुच्छेद 23 के अंतर्गत मानव तस्करी, बेगार और अन्य समान प्रकार के जबरन श्रम पर प्रतिबंध है। यह निजी व्यक्तियों के विरुद्ध भी लागू होता है।"
+},
+
+{
+q:"धार्मिक स्वतंत्रता के अधिकार के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the Right to Freedom of Religion:",
+s:[
+"1. अनुच्छेद 25 अंतःकरण की स्वतंत्रता तथा धर्म को मानने, आचरण करने और प्रचार करने का अधिकार देता है।",
+"2. यह अधिकार सार्वजनिक व्यवस्था, नैतिकता और स्वास्थ्य के अधीन है।",
+"3. धार्मिक स्वतंत्रता का अधिकार पूर्णतः असीमित है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। अनुच्छेद 25 धार्मिक स्वतंत्रता देता है, लेकिन यह सार्वजनिक व्यवस्था, नैतिकता, स्वास्थ्य और संविधान के अन्य प्रावधानों के अधीन है।"
+},
+
+{
+q:"अंतरराष्ट्रीय आपराधिक न्यायालय (ICC) के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the International Criminal Court:",
+s:[
+"1. इसकी स्थापना रोम संविधि (Rome Statute) के आधार पर हुई।",
+"2. रोम संविधि 1998 में अपनाई गई थी।",
+"3. ICC संयुक्त राष्ट्र का प्रमुख न्यायिक अंग है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। ICC की स्थापना रोम संविधि के आधार पर हुई और इसने 2002 में कार्य प्रारंभ किया। यह संयुक्त राष्ट्र का प्रमुख न्यायिक अंग नहीं है; वह ICJ है।"
+}
+
+];
+
+let current=0;
+let answers={};
+let time=600;
+let interval=null;
+let finished=false;
+
+function startQuiz(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ showQuestion();
+ interval=setInterval(()=>{
+  time--;
+  let m=Math.floor(time/60);
+  let s=time%60;
+  document.getElementById("timer").innerText=
+  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  if(time<=0) submitQuiz();
+ },1000);
+}
+
+function showQuestion(){
+ let q=questions[current];
+ document.getElementById("qno").innerText=
+ "Question "+(current+1)+"/"+questions.length;
+
+ let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
+ q.s.forEach(x=>{
+  html+=`<div class="statement">${x}</div>`;
+ });
+ document.getElementById("question").innerHTML=html;
+
+ let opts="";
+ q.o.forEach((x,i)=>{
+  opts+=`<button class="option ${answers[current]===i?'selected':''}"
+  onclick="selectOption(${i})">
+  ${String.fromCharCode(65+i)}. ${x}
+  </button>`;
+ });
+ document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+ if(finished)return;
+ answers[current]=i;
+ showQuestion();
+}
+
+function next(){
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }
+}
+
+function prev(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitQuiz(){
+ if(finished)return;
+ if(!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+ finished=true;
+ clearInterval(interval);
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)score++;
+ });
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").innerText=
+ score+" / "+questions.length;
+ document.getElementById("summary").innerText=
+ "Correct: "+score+" | Wrong: "+
+ (Object.keys(answers).length-score)+
+ " | Unattempted: "+(questions.length-Object.keys(answers).length);
+
+ let html="";
+ questions.forEach((q,i)=>{
+  html+=`<div class="explanation">
+  <b>Q${i+1}. ${q.q}</b><br>
+  Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+  Correct Answer: <b>${q.o[q.a]}</b><br>
+  <b>Explanation:</b> ${q.e}
+  </div>`;
+ });
+ document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
