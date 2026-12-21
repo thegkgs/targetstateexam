@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | Computer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef2f8;color:#172033}
+.header{
+background:linear-gradient(135deg,#101d3a,#087f8c);
+color:white;text-align:center;padding:22px 12px;
+border-radius:0 0 22px 22px
+}
+.logo{
+width:58px;height:58px;border-radius:50%;
+background:#ff9d28;color:#10203b;display:grid;
+place-items:center;font-weight:bold;font-size:21px;
+margin:auto auto 8px;border:3px solid white
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{max-width:750px;margin:18px auto;padding:12px}
+.card{background:white;padding:17px;border-radius:14px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
+.stats{display:flex;justify-content:space-around;text-align:center;gap:5px;font-size:12px}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{border:0;padding:12px 17px;border-radius:8px;background:#087f8c;color:white;font-weight:bold;cursor:pointer;margin:4px}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{font-size:16px;font-weight:bold;line-height:1.6;margin:12px 0}
+.statement{background:#f3f6fa;border-left:4px solid #087f8c;padding:12px;border-radius:7px;line-height:1.7;font-size:14px;margin:10px 0}
+.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:#f1f4f8;color:#172033;border:1px solid #dce3ec;border-radius:8px;font-weight:normal}
+.option.selected{background:#d7f3ef;border:2px solid #087f8c}
+.topline{display:flex;justify-content:space-between;font-weight:bold;color:#087f8c}
+#quiz,#result{display:none}
+.explanation{background:#f5f7fa;padding:12px;border-radius:8px;margin:10px 0;line-height:1.6;font-size:14px}
+.footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="logo">TSE</div>
+<h2>TARGET STATE EXAM</h2>
+<p>RISE | REVISE | SUCCEED</p>
+<h3>COMPUTER MCQ SERIES</h3>
+<p>COMPUTER FUNDAMENTALS | DBMS | NETWORKING</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+<h3>💻 COMPUTER KNOWLEDGE CHALLENGE</h3>
+<p>कंप्यूटर सामान्य ज्ञान – कथन आधारित प्रश्न</p>
+<div class="stats">
+<div><b>20</b>Questions</div>
+<div><b>10 Min</b>Time</div>
+<div><b>+1</b>Correct</div>
+<div><b>0</b>Negative</div>
+</div>
+<hr>
+<p>• सभी प्रश्न Statement Based हैं।</p>
+<p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+<p>• उत्तर एवं व्याख्या Submit के बाद मिलेंगे।</p>
+<center><button onclick="startQuiz()" class="orange">START SERIES</button></center>
+</div>
+
+<div id="quiz" class="card">
+<div class="topline">
+<span id="qno">Question 1/20</span>
+<span id="timer">10:00</span>
+</div>
+<hr>
+<div id="question"></div>
+<div id="options"></div>
+<div style="text-align:center;margin-top:15px">
+<button class="light" onclick="prev()">Previous</button>
+<button onclick="next()">Next</button>
+<button class="orange" onclick="submitQuiz()">Submit</button>
+</div>
+</div>
+
+<div id="result" class="card">
+<h2>TEST RESULT</h2>
+<h1 id="score"></h1>
+<p id="summary"></p>
+<hr>
+<h3>ANSWER KEY & EXPLANATION</h3>
+<div id="review"></div>
+<center><button onclick="location.reload()" class="orange">RESTART SERIES</button></center>
+</div>
+</div>
+
+<div class="footer">
+<b>TARGET STATE EXAM</b><br>
+GK | GS | Current Affairs | Computer<br>
+<a href="https://t.me/stateexam_2027" target="_blank">Join Telegram Channel</a><br><br>
+© 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+
+{
+q:"कंप्यूटर की मेमोरी के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+h:"Consider the following statements about Computer Memory:",
+s:[
+"1. RAM एक Volatile Memory है।",
+"2. ROM एक Non-Volatile Memory है।",
+"3. Cache Memory सामान्यतः RAM से धीमी होती है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Cache Memory सामान्यतः RAM से तेज होती है और CPU को बार-बार उपयोग होने वाला डेटा उपलब्ध कराती है।"
+},
+
+{
+q:"CPU के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about CPU:",
+s:[
+"1. ALU अंकगणितीय एवं तार्किक क्रियाएँ करता है।",
+"2. CU निर्देशों के निष्पादन को नियंत्रित करता है।",
+"3. CPU में Control Unit और ALU की कोई भूमिका नहीं होती।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। ALU गणना एवं तुलना करता है जबकि CU निर्देशों के संचालन को नियंत्रित करता है।"
+},
+
+{
+q:"Operating System के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Operating System:",
+s:[
+"1. Operating System एक System Software है।",
+"2. OS Memory Management का कार्य करता है।",
+"3. Linux एक Open Source Operating System है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। OS हार्डवेयर एवं सॉफ्टवेयर संसाधनों का प्रबंधन करता है।"
+},
+
+{
+q:"DBMS के संबंध में निम्न कथनों पर विचार कीजिए:",
+h:"Consider the following statements about DBMS:",
+s:[
+"1. Primary Key प्रत्येक रिकॉर्ड की विशिष्ट पहचान करती है।",
+"2. Foreign Key दो टेबलों के बीच संबंध स्थापित करने में सहायक है।",
+"3. Primary Key में Duplicate Values हो सकती हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Primary Key में Duplicate और NULL मान स्वीकार नहीं होते।"
+},
+
+{
+q:"Computer Network के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Computer Networks:",
+s:[
+"1. LAN सीमित भौगोलिक क्षेत्र में उपयोग होता है।",
+"2. WAN बड़े भौगोलिक क्षेत्र को कवर करता है।",
+"3. MAN का विस्तार सामान्यतः LAN से छोटा होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। MAN सामान्यतः LAN से बड़े और WAN से छोटे क्षेत्र को कवर करता है।"
+},
+
+{
+q:"Internet Protocol के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Internet Protocols:",
+s:[
+"1. HTTP एक Application Layer Protocol है।",
+"2. HTTPS में TLS द्वारा सुरक्षित संचार किया जाता है।",
+"3. FTP का उपयोग File Transfer के लिए होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। HTTP वेब संचार, HTTPS सुरक्षित वेब संचार और FTP फाइल ट्रांसफर के लिए प्रयुक्त होता है।"
+},
+
+{
+q:"Number System के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Number System:",
+s:[
+"1. Binary Number System का आधार 2 है।",
+"2. Octal Number System का आधार 8 है।",
+"3. Hexadecimal Number System का आधार 16 है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Binary में 0 और 1, Octal में 0 से 7 तथा Hexadecimal में 0–9 और A–F प्रयुक्त होते हैं।"
+},
+
+{
+q:"Software के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Software:",
+s:[
+"1. Compiler पूरे प्रोग्राम को मशीन कोड में अनुवाद करता है।",
+"2. Interpreter सामान्यतः निर्देशों को क्रमशः अनुवाद एवं निष्पादित करता है।",
+"3. Assembler Assembly Language को Machine Code में बदलता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Compiler, Interpreter और Assembler अलग-अलग अनुवादक सॉफ्टवेयर हैं।"
+},
+
+{
+q:"Cyber Security के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Cyber Security:",
+s:[
+"1. Phishing एक प्रकार का Social Engineering Attack है।",
+"2. Firewall नेटवर्क ट्रैफिक को नियंत्रित करता है।",
+"3. Antivirus केवल Hardware की सुरक्षा करता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Antivirus का उपयोग Malware सहित हानिकारक सॉफ्टवेयर की पहचान और सुरक्षा के लिए किया जाता है।"
+},
+
+{
+q:"MS Excel के संबंध में विचार कीजिए:",
+h:"Consider the following statements about MS Excel:",
+s:[
+"1. Excel में Formula की शुरुआत सामान्यतः = से होती है।",
+"2. SUM Function का उपयोग जोड़ने के लिए किया जाता है।",
+"3. Absolute Cell Reference में $ चिन्ह का प्रयोग होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। उदाहरण के लिए $A$1 एक Absolute Cell Reference है।"
+},
+
+{
+q:"Programming Language के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Programming Languages:",
+s:[
+"1. Python एक High-Level Programming Language है।",
+"2. C एक Procedural Programming Language है।",
+"3. HTML एक General-Purpose Programming Language है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। HTML एक Markup Language है, General-Purpose Programming Language नहीं।"
+},
+
+{
+q:"Computer Generations के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Computer Generations:",
+s:[
+"1. प्रथम पीढ़ी में Vacuum Tubes का उपयोग हुआ।",
+"2. द्वितीय पीढ़ी में Transistors का उपयोग हुआ।",
+"3. तृतीय पीढ़ी में Integrated Circuits का उपयोग हुआ।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। प्रथम पीढ़ी Vacuum Tubes, द्वितीय Transistors और तृतीय Integrated Circuits पर आधारित थी।"
+},
+
+{
+q:"डेटाबेस SQL के संबंध में विचार कीजिए:",
+h:"Consider the following statements about SQL:",
+s:[
+"1. SELECT कमांड डेटा प्राप्त करने के लिए उपयोग होती है।",
+"2. DELETE कमांड रिकॉर्ड हटाती है।",
+"3. DROP कमांड केवल किसी एक रिकॉर्ड को हटाती है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। DROP का उपयोग Database Object जैसे Table को हटाने के लिए किया जाता है।"
+},
+
+{
+q:"Computer Memory Units के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Memory Units:",
+s:[
+"1. 1 Byte = 8 Bits होता है।",
+"2. 1 Nibble = 4 Bits होता है।",
+"3. 1 Kilobyte हमेशा 1000 Bytes के बराबर होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। परंपरागत कंप्यूटर परीक्षा संदर्भ में 1 KB = 1024 Bytes माना जाता है; SI संदर्भ में 1 kB = 1000 Bytes होता है।"
+},
+
+{
+q:"Computer Architecture के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Computer Architecture:",
+s:[
+"1. Von Neumann Architecture में Instructions और Data एक ही Memory में रखे जा सकते हैं।",
+"2. Harvard Architecture में Instructions और Data के लिए अलग-अलग Memory होती है।",
+"3. दोनों Architecture में Memory की व्यवस्था बिल्कुल समान होती है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Von Neumann और Harvard Architecture में मुख्य अंतर Memory Organization का है।"
+},
+
+{
+q:"Networking Devices के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Networking Devices:",
+s:[
+"1. Router अलग-अलग Networks को जोड़ता है।",
+"2. Switch सामान्यतः MAC Address के आधार पर Frame Forward करता है।",
+"3. Hub डेटा को केवल इच्छित Port पर भेजता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Hub सामान्यतः प्राप्त डेटा को सभी अन्य Ports पर प्रसारित करता है।"
+},
+
+{
+q:"Operating System Process के संबंध में विचार कीजिए:",
+h:"Consider the following statements about OS Processes:",
+s:[
+"1. Process एक निष्पादनाधीन प्रोग्राम है।",
+"2. Multitasking में एक से अधिक कार्यों का प्रबंधन किया जाता है।",
+"3. Deadlock में सभी Processes हमेशा सामान्य रूप से निष्पादित होती रहती हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Deadlock ऐसी स्थिति है जिसमें Processes संसाधनों की प्रतीक्षा में अवरुद्ध हो सकती हैं।"
+},
+
+{
+q:"Digital Logic के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Digital Logic:",
+s:[
+"1. AND Gate का Output 1 तभी होता है जब सभी Inputs 1 हों।",
+"2. OR Gate का Output 1 होता है यदि कम से कम एक Input 1 हो।",
+"3. NOT Gate में दो Inputs होते हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। NOT Gate एक Input वाला Logic Gate है और उसका Output Input का उल्टा होता है।"
+},
+
+{
+q:"Computer Ports के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Computer Ports:",
+s:[
+"1. USB का पूरा नाम Universal Serial Bus है।",
+"2. HDMI डिजिटल Audio और Video दोनों भेज सकता है।",
+"3. VGA मुख्यतः डिजिटल वीडियो सिग्नल भेजता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। VGA एक Analog Video Interface है।"
+},
+
+{
+q:"Database Normalization के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Database Normalization:",
+s:[
+"1. Normalization का उद्देश्य Data Redundancy कम करना है।",
+"2. 1NF में प्रत्येक Field में Atomic Value होनी चाहिए।",
+"3. 2NF में Partial Dependency का उन्मूलन आवश्यक है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। 2NF के लिए 1NF की शर्तें पूरी होनी चाहिए और प्रत्येक Non-prime Attribute पूर्ण Candidate Key पर निर्भर होना चाहिए।"
+}
+
+];
+
+let current=0,answers={},time=600,interval=null,finished=false;
+
+function startQuiz(){
+document.getElementById("intro").style.display="none";
+document.getElementById("quiz").style.display="block";
+showQuestion();
+interval=setInterval(()=>{
+time--;
+let m=Math.floor(time/60),s=time%60;
+document.getElementById("timer").innerText=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(time<=0)submitQuiz(true);
+},1000);
+}
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById("qno").innerText="Question "+(current+1)+"/"+questions.length;
+let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
+q.s.forEach(x=>html+=`<div class="statement">${x}</div>`);
+document.getElementById("question").innerHTML=html;
+let opts="";
+q.o.forEach((x,i)=>{
+opts+=`<button class="option ${answers[current]===i?'selected':''}" onclick="selectOption(${i})">${String.fromCharCode(65+i)}. ${x}</button>`;
+});
+document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+if(finished)return;
+answers[current]=i;
+showQuestion();
+}
+function next(){
+if(current<questions.length-1){current++;showQuestion();}
+}
+function prev(){
+if(current>0){current--;showQuestion();}
+}
+
+function submitQuiz(auto=false){
+if(finished)return;
+if(!auto&&!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+finished=true;
+clearInterval(interval);
+let score=0,attempted=0;
+questions.forEach((q,i)=>{
+if(answers[i]!==undefined)attempted++;
+if(answers[i]===q.a)score++;
+});
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("score").innerText=score+" / "+questions.length;
+document.getElementById("summary").innerText=
+"Correct: "+score+" | Wrong: "+(attempted-score)+" | Unattempted: "+(questions.length-attempted);
+
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="explanation">
+<b>Q${i+1}. ${q.q}</b><br>
+Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+Correct Answer: <b>${q.o[q.a]}</b><br>
+<b>Explanation:</b> ${q.e}
+</div>`;
+});
+document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
