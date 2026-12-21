@@ -1,0 +1,560 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | India GK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f8;
+ color:#172033;
+}
+.header{
+ background:linear-gradient(135deg,#101d3a,#087f8c);
+ color:white;
+ text-align:center;
+ padding:22px 12px;
+ border-radius:0 0 22px 22px;
+}
+.logo{
+ width:58px;height:58px;
+ border-radius:50%;
+ background:#ff9d28;
+ color:#10203b;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ font-size:21px;
+ margin:auto auto 8px;
+ border:3px solid white;
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0000000c;
+}
+.stats{
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ gap:5px;
+ font-size:12px;
+}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ background:#087f8c;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px;
+}
+button:disabled{opacity:.5}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{
+ font-size:16px;
+ font-weight:bold;
+ line-height:1.6;
+ margin:12px 0;
+}
+.statement{
+ background:#f3f6fa;
+ border-left:4px solid #087f8c;
+ padding:12px;
+ border-radius:7px;
+ line-height:1.7;
+ font-size:14px;
+ margin:10px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:12px;
+ margin:8px 0;
+ background:#f1f4f8;
+ color:#172033;
+ border:1px solid #dce3ec;
+ border-radius:8px;
+ font-weight:normal;
+}
+.option.selected{
+ background:#d7f3ef;
+ border:2px solid #087f8c;
+}
+.option.correct{
+ background:#d5f5df;
+ border:2px solid #22934a;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d33;
+}
+.topline{
+ display:flex;
+ justify-content:space-between;
+ font-weight:bold;
+ color:#087f8c;
+}
+#quiz,#result{display:none}
+.explanation{
+ background:#f5f7fa;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
+ line-height:1.6;
+ font-size:14px;
+}
+.footer{
+ text-align:center;
+ color:#64748b;
+ font-size:12px;
+ padding:20px;
+}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3> GST </h3>
+ <p>UPSI | UPSSSC | UPPCO | STATE EXAMS</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+ <h3> GST </h3>
+ <p>भारत सामान्य ज्ञान – कथन आधारित प्रश्न</p>
+ <div class="stats">
+  <div><b>20</b>Questions</div>
+  <div><b>10 Min</b>Time</div>
+  <div><b>+1</b>Correct</div>
+  <div><b>0</b>Negative</div>
+ </div>
+ <hr>
+ <p>• सभी प्रश्न Statement Based हैं।</p>
+ <p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+ <p>• अंतिम Submit के बाद उत्तर एवं व्याख्या मिलेगी।</p>
+ <center>
+ <button onclick="startQuiz()" class="orange">START SERIES</button>
+ </center>
+</div>
+
+<div id="quiz" class="card">
+ <div class="topline">
+  <span id="qno">Question 1/20</span>
+  <span id="timer">10:00</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="options"></div>
+ <div style="text-align:center;margin-top:15px">
+  <button class="light" onclick="prev()">Previous</button>
+  <button onclick="next()">Next</button>
+  <button class="orange" onclick="submitQuiz()">Submit</button>
+ </div>
+</div>
+
+<div id="result" class="card">
+ <h2>TEST RESULT</h2>
+ <h1 id="score"></h1>
+ <p id="summary"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATION</h3>
+ <div id="review"></div>
+ <center>
+ <button onclick="location.reload()" class="orange">RESTART SERIES</button>
+ </center>
+</div>
+
+</div>
+
+<div class="footer">
+ <b>TARGET STATE EXAM</b><br>
+ GK | GS | Current Affairs | Computer<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ Join Telegram Channel
+ </a><br><br>
+ © 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+
+{
+q:"GST के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+h:"Consider the following statements about GST:",
+s:[
+"1. GST एक अप्रत्यक्ष कर है।",
+"2. GST को भारत में 1 जुलाई 2017 से लागू किया गया।",
+"3. GST एक प्रत्यक्ष कर प्रणाली है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। GST एक अप्रत्यक्ष कर है और भारत में 1 जुलाई 2017 को लागू हुआ।"
+},
+
+{
+q:"GST परिषद (GST Council) के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the GST Council:",
+s:[
+"1. इसका प्रावधान संविधान के अनुच्छेद 279A में है।",
+"2. इसकी अध्यक्षता केंद्रीय वित्त मंत्री करते हैं।",
+"3. इसमें RBI का गवर्नर स्थायी सदस्य होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। GST परिषद अनुच्छेद 279A के अंतर्गत गठित संवैधानिक निकाय है। RBI गवर्नर इसका स्थायी सदस्य नहीं है।"
+},
+
+{
+q:"GST के प्रकारों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about types of GST:",
+s:[
+"1. CGST केंद्र सरकार द्वारा लगाया जाता है।",
+"2. SGST राज्य सरकार द्वारा लगाया जाता है।",
+"3. IGST केवल राज्य के भीतर होने वाली आपूर्ति पर लगाया जाता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। IGST सामान्यतः अंतरराज्यीय आपूर्ति तथा आयात पर लागू होता है।"
+},
+
+{
+q:"GST के संवैधानिक आधार के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the constitutional basis of GST:",
+s:[
+"1. 101वाँ संविधान संशोधन अधिनियम, 2016 GST से संबंधित है।",
+"2. अनुच्छेद 246A संसद और राज्य विधानमंडलों को GST संबंधी कानून बनाने की शक्ति देता है।",
+"3. अनुच्छेद 269A अंतरराज्यीय व्यापार में GST से संबंधित है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। 101वें संविधान संशोधन ने GST व्यवस्था के लिए संवैधानिक आधार प्रदान किया।"
+},
+
+{
+q:"GST के अंतर्गत निम्नलिखित में से किस पर सामान्यतः GST लागू नहीं होता?",
+h:"Which of the following is generally outside the levy of GST?",
+s:[
+"1. मानव उपभोग के लिए शराब",
+"2. पेट्रोलियम क्रूड",
+"3. प्राकृतिक गैस"
+],
+o:["केवल 1","केवल 1 और 2","केवल 2 और 3","सभी 1, 2 और 3"],
+a:3,
+e:"इन वस्तुओं को संविधान के अनुच्छेद 366(12A) की GST परिभाषा से बाहर रखा गया है। पेट्रोलियम उत्पादों पर GST लागू करने की तारीख GST परिषद की सिफारिश पर अधिसूचित की जानी है।"
+},
+
+{
+q:"इनपुट टैक्स क्रेडिट (ITC) के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Input Tax Credit:",
+s:[
+"1. ITC का अर्थ खरीद पर चुकाए गए पात्र GST का क्रेडिट लेना है।",
+"2. ITC का उपयोग निर्धारित शर्तों के अधीन आउटपुट टैक्स देयता के भुगतान में किया जा सकता है।",
+"3. व्यक्तिगत उपयोग के लिए खरीदी गई वस्तुओं पर हमेशा ITC उपलब्ध होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। CGST अधिनियम की धारा 16 और 17 के अंतर्गत ITC के लिए पात्रता तथा प्रतिबंध निर्धारित हैं। व्यक्तिगत उपयोग पर ITC सामान्यतः उपलब्ध नहीं होता।"
+},
+
+{
+q:"GST के अंतर्गत Composition Scheme के संबंध में विचार कीजिए:",
+h:"Consider the following statements about the Composition Scheme:",
+s:[
+"1. यह छोटे पात्र करदाताओं के लिए एक सरल कर व्यवस्था है।",
+"2. Composition taxpayer सामान्यतः ग्राहक से GST अलग से वसूल नहीं कर सकता।",
+"3. Composition taxpayer सामान्यतः Input Tax Credit का लाभ ले सकता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Composition Scheme में पात्र करदाता निर्धारित दर से कर चुकाता है, लेकिन सामान्यतः ITC का लाभ नहीं ले सकता।"
+},
+
+{
+q:"GST के अंतर्गत Reverse Charge Mechanism (RCM) के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Reverse Charge Mechanism:",
+s:[
+"1. RCM में कर भुगतान की जिम्मेदारी प्राप्तकर्ता पर हो सकती है।",
+"2. RCM का प्रावधान CGST अधिनियम की धारा 9(3) और 9(4) में है।",
+"3. RCM प्रत्येक लेन-देन पर अनिवार्य रूप से लागू होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। RCM केवल अधिसूचित वस्तुओं, सेवाओं और निर्धारित परिस्थितियों में लागू होता है।"
+},
+
+{
+q:"GST में आपूर्ति (Supply) के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Supply under GST:",
+s:[
+"1. GST का प्रमुख कराधार वस्तुओं और सेवाओं की आपूर्ति है।",
+"2. Schedule I में कुछ ऐसी गतिविधियाँ भी शामिल हैं जिन्हें बिना प्रतिफल के आपूर्ति माना जा सकता है।",
+"3. प्रत्येक आपूर्ति के लिए प्रतिफल प्राप्त होना अनिवार्य है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। CGST अधिनियम की धारा 7 तथा Schedule I के अनुसार कुछ गतिविधियाँ बिना प्रतिफल के भी आपूर्ति मानी जाती हैं।"
+},
+
+{
+q:"GST के अंतर्गत Place of Supply के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Place of Supply:",
+s:[
+"1. Place of Supply यह निर्धारित करने में मदद करता है कि आपूर्ति अंतरराज्यीय है या राज्य के भीतर।",
+"2. Place of Supply के निर्धारण में IGST अधिनियम महत्वपूर्ण है।",
+"3. Place of Supply और Location of Supplier हमेशा एक ही होते हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Place of Supply और Location of Supplier अलग-अलग स्थान हो सकते हैं। इनके आधार पर IGST या CGST-SGST का निर्धारण होता है।"
+},
+
+{
+q:"GST के अंतर्गत Zero Rated Supply के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Zero Rated Supply:",
+s:[
+"1. निर्यात को Zero Rated Supply माना जाता है।",
+"2. SEZ को आपूर्ति भी Zero Rated Supply में शामिल है।",
+"3. Zero Rated Supply और Exempt Supply का अर्थ समान है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। IGST अधिनियम की धारा 16 में Zero Rated Supply का प्रावधान है। Zero Rated और Exempt Supply अलग-अलग अवधारणाएँ हैं।"
+},
+
+{
+q:"GST के अंतर्गत E-Way Bill के संबंध में विचार कीजिए:",
+h:"Consider the following statements about E-Way Bill:",
+s:[
+"1. यह वस्तुओं की आवाजाही से संबंधित इलेक्ट्रॉनिक दस्तावेज है।",
+"2. सामान्यतः निर्धारित सीमा से अधिक मूल्य की वस्तुओं की आवाजाही में इसकी आवश्यकता होती है।",
+"3. E-Way Bill केवल सेवाओं की आपूर्ति के लिए बनाया जाता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। सामान्य नियम के अनुसार ₹50,000 से अधिक consignment value पर E-Way Bill आवश्यक होता है, हालांकि कुछ अपवाद और विशेष प्रावधान भी हैं।"
+},
+
+{
+q:"GST के अंतर्गत Tax Invoice के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Tax Invoice:",
+s:[
+"1. Tax Invoice में GSTIN जैसी निर्धारित जानकारियाँ शामिल हो सकती हैं।",
+"2. Tax Invoice का प्रावधान CGST अधिनियम की धारा 31 में है।",
+"3. प्रत्येक अपंजीकृत व्यक्ति को Tax Invoice जारी करना अनिवार्य है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। धारा 31 Tax Invoice जारी करने से संबंधित है। अपंजीकृत व्यक्ति सामान्यतः GST Tax Invoice जारी नहीं करता।"
+},
+
+{
+q:"GST के अंतर्गत Registration के संबंध में विचार कीजिए:",
+h:"Consider the following statements about GST Registration:",
+s:[
+"1. GST Registration का प्रावधान CGST अधिनियम की धारा 22 में है।",
+"2. धारा 24 में कुछ श्रेणियों के लिए अनिवार्य पंजीकरण का प्रावधान है।",
+"3. प्रत्येक छोटे व्यापारी के लिए बिना किसी अपवाद के GST Registration अनिवार्य है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। पंजीकरण की सीमा और अनिवार्यता कारोबार, राज्य तथा निर्धारित श्रेणियों पर निर्भर करती है।"
+},
+
+{
+q:"GST के अंतर्गत Exempt Supply के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Exempt Supply:",
+s:[
+"1. Exempt Supply में Nil Rated Supply शामिल हो सकती है।",
+"2. इसमें ऐसी आपूर्ति भी शामिल हो सकती है जो अधिसूचना द्वारा पूर्णतः छूट प्राप्त हो।",
+"3. Exempt Supply पर हमेशा 18% GST लगता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। CGST अधिनियम की धारा 2(47) Exempt Supply को परिभाषित करती है।"
+},
+
+{
+q:"GST के अंतर्गत TDS के संबंध में विचार कीजिए:",
+h:"Consider the following statements about TDS under GST:",
+s:[
+"1. GST में TDS का प्रावधान CGST अधिनियम की धारा 51 में है।",
+"2. निर्धारित सरकारी विभागों एवं संस्थाओं पर TDS की जिम्मेदारी हो सकती है।",
+"3. GST TDS की दर सामान्यतः कुल भुगतान का 10% है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। निर्धारित शर्तों के अंतर्गत GST TDS की दर कुल भुगतान का 2% होती है, न कि 10%।"
+},
+
+{
+q:"GST के अंतर्गत Anti-Profiteering के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Anti-Profiteering:",
+s:[
+"1. इसका उद्देश्य कर दर में कमी या ITC के लाभ को उपभोक्ताओं तक पहुँचाना है।",
+"2. इसका संबंध CGST अधिनियम की धारा 171 से है।",
+"3. इसका उद्देश्य प्रत्येक व्यापारी का लाभ समाप्त करना है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Anti-Profiteering का उद्देश्य GST दर में कमी या ITC के लाभ को उपभोक्ताओं तक पहुँचाना है, न कि व्यापारिक लाभ समाप्त करना।"
+},
+
+{
+q:"GST Compensation Cess के संबंध में विचार कीजिए:",
+h:"Consider the following statements about GST Compensation Cess:",
+s:[
+"1. इसका प्रावधान GST Compensation to States Act, 2017 में किया गया था।",
+"2. इसका उद्देश्य GST लागू होने से राज्यों को होने वाली राजस्व हानि की भरपाई करना था।",
+"3. यह सभी वस्तुओं और सेवाओं पर समान दर से लगाया जाता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Compensation Cess अधिसूचित वस्तुओं पर निर्धारित दरों से लगाया जाता है, सभी वस्तुओं और सेवाओं पर समान रूप से नहीं।"
+},
+
+{
+q:"GST के अंतर्गत Input Service Distributor (ISD) के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Input Service Distributor:",
+s:[
+"1. ISD का उपयोग पात्र इनपुट सेवाओं से संबंधित ITC को अलग-अलग इकाइयों में वितरित करने के लिए किया जाता है।",
+"2. ISD का प्रावधान CGST अधिनियम की धारा 20 में है।",
+"3. ISD केवल वस्तुओं के ITC वितरण के लिए बनाया गया है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। ISD का संबंध इनपुट सेवाओं से प्राप्त ITC के निर्धारित तरीके से वितरण से है।"
+},
+
+{
+q:"GST के अंतर्गत Annual Return के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Annual Return:",
+s:[
+"1. GSTR-9 वार्षिक रिटर्न का एक प्रमुख फॉर्म है।",
+"2. GSTR-9C निर्धारित सीमा से ऊपर पात्र करदाताओं के लिए Reconciliation Statement है।",
+"3. प्रत्येक करदाता को बिना किसी अपवाद के GSTR-9 दाखिल करना अनिवार्य है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। कुछ श्रेणियों और निर्धारित कारोबार सीमा के अनुसार वार्षिक रिटर्न तथा reconciliation संबंधी छूट उपलब्ध हो सकती है।"
+}
+];
+
+let current=0;
+let answers={};
+let time=600;
+let interval=null;
+let finished=false;
+
+function startQuiz(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ showQuestion();
+ interval=setInterval(()=>{
+  time--;
+  let m=Math.floor(time/60);
+  let s=time%60;
+  document.getElementById("timer").innerText=
+  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  if(time<=0) submitQuiz();
+ },1000);
+}
+
+function showQuestion(){
+ let q=questions[current];
+ document.getElementById("qno").innerText=
+ "Question "+(current+1)+"/"+questions.length;
+
+ let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
+ q.s.forEach(x=>{
+  html+=`<div class="statement">${x}</div>`;
+ });
+ document.getElementById("question").innerHTML=html;
+
+ let opts="";
+ q.o.forEach((x,i)=>{
+  opts+=`<button class="option ${answers[current]===i?'selected':''}"
+  onclick="selectOption(${i})">
+  ${String.fromCharCode(65+i)}. ${x}
+  </button>`;
+ });
+ document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+ if(finished)return;
+ answers[current]=i;
+ showQuestion();
+}
+
+function next(){
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }
+}
+
+function prev(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitQuiz(){
+ if(finished)return;
+ if(!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+ finished=true;
+ clearInterval(interval);
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)score++;
+ });
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").innerText=
+ score+" / "+questions.length;
+ document.getElementById("summary").innerText=
+ "Correct: "+score+" | Wrong: "+
+ (Object.keys(answers).length-score)+
+ " | Unattempted: "+(questions.length-Object.keys(answers).length);
+
+ let html="";
+ questions.forEach((q,i)=>{
+  html+=`<div class="explanation">
+  <b>Q${i+1}. ${q.q}</b><br>
+  Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+  Correct Answer: <b>${q.o[q.a]}</b><br>
+  <b>Explanation:</b> ${q.e}
+  </div>`;
+ });
+ document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
