@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | Computer</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef2f8;color:#172033}
+.header{
+background:linear-gradient(135deg,#101d3a,#087f8c);
+color:white;text-align:center;padding:22px 12px;
+border-radius:0 0 22px 22px
+}
+.logo{
+width:58px;height:58px;border-radius:50%;
+background:#ff9d28;color:#10203b;display:grid;
+place-items:center;font-weight:bold;font-size:21px;
+margin:auto auto 8px;border:3px solid white
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{max-width:750px;margin:18px auto;padding:12px}
+.card{background:white;padding:17px;border-radius:14px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
+.stats{display:flex;justify-content:space-around;text-align:center;gap:5px;font-size:12px}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{border:0;padding:12px 17px;border-radius:8px;background:#087f8c;color:white;font-weight:bold;cursor:pointer;margin:4px}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{font-size:16px;font-weight:bold;line-height:1.6;margin:12px 0}
+.statement{background:#f3f6fa;border-left:4px solid #087f8c;padding:12px;border-radius:7px;line-height:1.7;font-size:14px;margin:10px 0}
+.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:#f1f4f8;color:#172033;border:1px solid #dce3ec;border-radius:8px;font-weight:normal}
+.option.selected{background:#d7f3ef;border:2px solid #087f8c}
+.topline{display:flex;justify-content:space-between;font-weight:bold;color:#087f8c}
+#quiz,#result{display:none}
+.explanation{background:#f5f7fa;padding:12px;border-radius:8px;margin:10px 0;line-height:1.6;font-size:14px}
+.footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="logo">TSE</div>
+<h2>TARGET STATE EXAM</h2>
+<p>RISE | REVISE | SUCCEED</p>
+<h3>COMPUTER MCQ SERIES</h3>
+<p>COMPUTER FUNDAMENTALS | DBMS | NETWORKING</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+<h3> COMPUTER KNOWLEDGE 02</h3>
+<p>कंप्यूटर सामान्य ज्ञान – कथन आधारित प्रश्न</p>
+<div class="stats">
+<div><b>20</b>Questions</div>
+<div><b>10 Min</b>Time</div>
+<div><b>+1</b>Correct</div>
+<div><b>0</b>Negative</div>
+</div>
+<hr>
+<p>• सभी प्रश्न Statement Based हैं।</p>
+<p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+<p>• उत्तर एवं व्याख्या Submit के बाद मिलेंगे।</p>
+<center><button onclick="startQuiz()" class="orange">START SERIES</button></center>
+</div>
+
+<div id="quiz" class="card">
+<div class="topline">
+<span id="qno">Question 1/20</span>
+<span id="timer">10:00</span>
+</div>
+<hr>
+<div id="question"></div>
+<div id="options"></div>
+<div style="text-align:center;margin-top:15px">
+<button class="light" onclick="prev()">Previous</button>
+<button onclick="next()">Next</button>
+<button class="orange" onclick="submitQuiz()">Submit</button>
+</div>
+</div>
+
+<div id="result" class="card">
+<h2>TEST RESULT</h2>
+<h1 id="score"></h1>
+<p id="summary"></p>
+<hr>
+<h3>ANSWER KEY & EXPLANATION</h3>
+<div id="review"></div>
+<center><button onclick="location.reload()" class="orange">RESTART SERIES</button></center>
+</div>
+</div>
+
+<div class="footer">
+<b>TARGET STATE EXAM</b><br>
+GK | GS | Current Affairs | Computer<br>
+<a href="https://t.me/stateexam_2027" target="_blank">Join Telegram Channel</a><br><br>
+© 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+
+{
+q:"MS Word में Formatting के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+h:"Consider the following statements about MS Word Formatting:",
+s:[
+"1. Ctrl + B का उपयोग Bold Formatting के लिए होता है।",
+"2. Ctrl + I का उपयोग Italic Formatting के लिए होता है।",
+"3. Ctrl + U का उपयोग Underline के लिए होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Ctrl+B Bold, Ctrl+I Italic और Ctrl+U Underline का Shortcut है।"
+},
+
+{
+q:"MS Word के Page Layout के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Page Layout:",
+s:[
+"1. Margin का उपयोग पेज के चारों ओर खाली स्थान निर्धारित करने के लिए होता है।",
+"2. Orientation के मुख्य प्रकार Portrait और Landscape हैं।",
+"3. Page Break का उपयोग नया पेज प्रारंभ करने के लिए किया जाता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Page Layout में Margin, Orientation, Size और Breaks जैसी सुविधाएँ होती हैं।"
+},
+
+{
+q:"MS Word में Mail Merge के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Mail Merge:",
+s:[
+"1. Mail Merge का उपयोग एक ही पत्र को अनेक प्राप्तकर्ताओं के लिए तैयार करने में होता है।",
+"2. Main Document में सामान्यतः स्थिर सामग्री होती है।",
+"3. Data Source में प्राप्तकर्ताओं की जानकारी रखी जा सकती है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Mail Merge में Main Document और Data Source का उपयोग करके Personalized Documents बनाए जाते हैं।"
+},
+
+{
+q:"MS Word में Review Tab के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Review Tab:",
+s:[
+"1. Track Changes दस्तावेज में किए गए परिवर्तनों को रिकॉर्ड करता है।",
+"2. Thesaurus समानार्थी शब्द खोजने में सहायता करता है।",
+"3. Word Count दस्तावेज में शब्दों की संख्या बताता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Review Tab में Track Changes, Thesaurus, Word Count और अन्य सुविधाएँ उपलब्ध हैं।"
+},
+
+{
+q:"MS Word में Header और Footer के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Header and Footer:",
+s:[
+"1. Header पेज के ऊपरी भाग में दिखाई देता है।",
+"2. Footer पेज के निचले भाग में दिखाई देता है।",
+"3. Page Number को Header या Footer में जोड़ा जा सकता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Header और Footer में Page Number, Date तथा अन्य जानकारी जोड़ी जा सकती है।"
+},
+
+{
+q:"MS Excel में Cell Reference के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Cell Reference:",
+s:[
+"1. A1 एक Relative Cell Reference है।",
+"2. $A$1 एक Absolute Cell Reference है।",
+"3. A$1 एक Mixed Cell Reference है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। A1 Relative, $A$1 Absolute तथा A$1 Mixed Reference है।"
+},
+
+{
+q:"MS Excel Functions के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Excel Functions:",
+s:[
+"1. SUM Function संख्याओं का योग करता है।",
+"2. AVERAGE Function औसत निकालता है।",
+"3. COUNT Function सभी Non-Empty Cells को गिनता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। COUNT संख्यात्मक मान वाली Cells को गिनता है। सभी Non-Empty Cells गिनने के लिए COUNTA उपयोग होता है।"
+},
+
+{
+q:"MS Excel में Charts के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Excel Charts:",
+s:[
+"1. Pie Chart का उपयोग किसी संपूर्ण के भागों को दिखाने के लिए होता है।",
+"2. Line Chart समय के साथ होने वाले बदलाव को दिखाने में उपयोगी है।",
+"3. Bar Chart का उपयोग श्रेणियों की तुलना के लिए किया जा सकता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। अलग-अलग डेटा की तुलना और विश्लेषण के लिए विभिन्न प्रकार के Charts उपयोग होते हैं।"
+},
+
+{
+q:"MS Excel में Data Tools के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Excel Data Tools:",
+s:[
+"1. Data Validation से Cell में दर्ज किए जाने वाले डेटा को नियंत्रित किया जा सकता है।",
+"2. Conditional Formatting शर्तों के आधार पर Formatting लागू करता है।",
+"3. Remove Duplicates का उपयोग Duplicate Records हटाने के लिए होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। ये Excel की महत्वपूर्ण Data Management सुविधाएँ हैं।"
+},
+
+{
+q:"MS Excel में Lookup Functions के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Lookup Functions:",
+s:[
+"1. VLOOKUP Table के पहले Column में खोज करता है।",
+"2. HLOOKUP Table की पहली Row में खोज करता है।",
+"3. VLOOKUP का अंतिम Argument TRUE या FALSE हो सकता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। VLOOKUP में TRUE Approximate Match और FALSE Exact Match के लिए उपयोग होता है।"
+},
+
+{
+q:"MS PowerPoint में Slide के संबंध में विचार कीजिए:",
+h:"Consider the following statements about PowerPoint Slides:",
+s:[
+"1. Slide Master से सभी संबंधित Slides की Formatting नियंत्रित की जा सकती है।",
+"2. Slide Layout Placeholder की व्यवस्था निर्धारित करता है।",
+"3. एक Presentation में केवल एक Slide हो सकती है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। एक Presentation में अनेक Slides हो सकती हैं।"
+},
+
+{
+q:"PowerPoint Animation और Transition के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Animation and Transition:",
+s:[
+"1. Animation का उपयोग Slide के Objects पर प्रभाव डालने के लिए होता है।",
+"2. Transition एक Slide से दूसरी Slide पर जाने का प्रभाव है।",
+"3. Animation और Transition दोनों का उपयोग केवल Text पर होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Animation Text, Images और Shapes जैसे Objects पर तथा Transition पूरी Slide पर लागू होता है।"
+},
+
+{
+q:"PowerPoint View के संबंध में विचार कीजिए:",
+h:"Consider the following statements about PowerPoint Views:",
+s:[
+"1. Slide Sorter View में Slides को एक साथ व्यवस्थित किया जा सकता है।",
+"2. Notes Page View में Speaker Notes देखे जा सकते हैं।",
+"3. Slide Show View का उपयोग Presentation प्रदर्शित करने के लिए होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। ये PowerPoint के अलग-अलग उपयोगी Views हैं।"
+},
+
+{
+q:"PowerPoint में Multimedia के संबंध में विचार कीजिए:",
+h:"Consider the following statements about PowerPoint Multimedia:",
+s:[
+"1. PowerPoint में Audio Insert किया जा सकता है।",
+"2. Video को Slide में जोड़ा जा सकता है।",
+"3. Hyperlink द्वारा किसी अन्य Slide या Webpage पर जा सकते हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। PowerPoint में Audio, Video और Hyperlink जोड़ने की सुविधा होती है।"
+},
+
+{
+q:"MS Access में Database के संबंध में विचार कीजिए:",
+h:"Consider the following statements about MS Access Database:",
+s:[
+"1. Table में Data को Rows और Columns में संग्रहित किया जाता है।",
+"2. Record एक पूरी Row को दर्शाता है।",
+"3. Field एक Column को दर्शाता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Access Table में Record Row और Field Column को दर्शाता है।"
+},
+
+{
+q:"MS Access Keys के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Access Keys:",
+s:[
+"1. Primary Key प्रत्येक Record की Unique पहचान करती है।",
+"2. Foreign Key संबंधित Table के बीच संबंध बनाने में उपयोगी है।",
+"3. एक Table में एक से अधिक Primary Key हो सकती हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। एक Table में केवल एक Primary Key Constraint होता है, हालांकि वह एक से अधिक Fields की Composite Key हो सकती है।"
+},
+
+{
+q:"MS Access में Objects के संबंध में विचार कीजिए:",
+h:"Consider the following statements about MS Access Objects:",
+s:[
+"1. Query का उपयोग डेटा खोजने और फ़िल्टर करने के लिए होता है।",
+"2. Form का उपयोग डेटा Entry और Viewing के लिए होता है।",
+"3. Report का उपयोग डेटा को व्यवस्थित रूप में प्रस्तुत करने के लिए होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Query, Form और Report MS Access के प्रमुख Database Objects हैं।"
+},
+
+{
+q:"MS Access Data Types के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Access Data Types:",
+s:[
+"1. Short Text का उपयोग सीमित लंबाई वाले Text के लिए किया जाता है।",
+"2. Date/Time में तारीख और समय संग्रहित किए जा सकते हैं।",
+"3. AutoNumber स्वतः Unique Numeric Value जनरेट कर सकता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Access में अलग-अलग प्रकार के डेटा के लिए अलग Data Types उपलब्ध हैं।"
+},
+
+{
+q:"MS Office के संबंध में विचार कीजिए:",
+h:"Consider the following statements about MS Office:",
+s:[
+"1. MS Word मुख्यतः Word Processing Software है।",
+"2. MS Excel मुख्यतः Spreadsheet Software है।",
+"3. MS PowerPoint Presentation Software है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। Word Documents, Excel Spreadsheets और PowerPoint Presentations बनाने के लिए उपयोग होते हैं।"
+},
+
+{
+q:"MS Word और Excel के Shortcut Keys के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Shortcut Keys:",
+s:[
+"1. Ctrl + S का उपयोग Save करने के लिए होता है।",
+"2. Ctrl + P का उपयोग Print करने के लिए होता है।",
+"3. Ctrl + Z का उपयोग Redo करने के लिए होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Ctrl+Z Undo और Ctrl+Y सामान्यतः Redo के लिए उपयोग होता है।"
+}
+
+];
+
+let current=0,answers={},time=600,interval=null,finished=false;
+
+function startQuiz(){
+document.getElementById("intro").style.display="none";
+document.getElementById("quiz").style.display="block";
+showQuestion();
+interval=setInterval(()=>{
+time--;
+let m=Math.floor(time/60),s=time%60;
+document.getElementById("timer").innerText=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(time<=0)submitQuiz(true);
+},1000);
+}
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById("qno").innerText="Question "+(current+1)+"/"+questions.length;
+let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
+q.s.forEach(x=>html+=`<div class="statement">${x}</div>`);
+document.getElementById("question").innerHTML=html;
+let opts="";
+q.o.forEach((x,i)=>{
+opts+=`<button class="option ${answers[current]===i?'selected':''}" onclick="selectOption(${i})">${String.fromCharCode(65+i)}. ${x}</button>`;
+});
+document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+if(finished)return;
+answers[current]=i;
+showQuestion();
+}
+function next(){
+if(current<questions.length-1){current++;showQuestion();}
+}
+function prev(){
+if(current>0){current--;showQuestion();}
+}
+
+function submitQuiz(auto=false){
+if(finished)return;
+if(!auto&&!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+finished=true;
+clearInterval(interval);
+let score=0,attempted=0;
+questions.forEach((q,i)=>{
+if(answers[i]!==undefined)attempted++;
+if(answers[i]===q.a)score++;
+});
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("score").innerText=score+" / "+questions.length;
+document.getElementById("summary").innerText=
+"Correct: "+score+" | Wrong: "+(attempted-score)+" | Unattempted: "+(questions.length-attempted);
+
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="explanation">
+<b>Q${i+1}. ${q.q}</b><br>
+Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+Correct Answer: <b>${q.o[q.a]}</b><br>
+<b>Explanation:</b> ${q.e}
+</div>`;
+});
+document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
