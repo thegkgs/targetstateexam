@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | General Science</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;background:#eef2f8;color:#172033}
+.header{
+background:linear-gradient(135deg,#101d3a,#087f8c);
+color:white;text-align:center;padding:22px 12px;
+border-radius:0 0 22px 22px
+}
+.logo{
+width:58px;height:58px;border-radius:50%;
+background:#ff9d28;color:#10203b;
+display:grid;place-items:center;font-weight:bold;
+font-size:21px;margin:auto auto 8px;border:3px solid white
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{max-width:750px;margin:18px auto;padding:12px}
+.card{background:white;padding:17px;border-radius:14px;margin-bottom:15px;box-shadow:0 3px 12px #0000000c}
+.stats{display:flex;justify-content:space-around;text-align:center;gap:5px;font-size:12px}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{border:0;padding:12px 17px;border-radius:8px;background:#087f8c;color:white;font-weight:bold;cursor:pointer;margin:4px}
+button:disabled{opacity:.5}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{font-size:16px;font-weight:bold;line-height:1.6;margin:12px 0}
+.statement{background:#f3f6fa;border-left:4px solid #087f8c;padding:12px;border-radius:7px;line-height:1.7;font-size:14px;margin:10px 0}
+.option{display:block;width:100%;text-align:left;padding:12px;margin:8px 0;background:#f1f4f8;color:#172033;border:1px solid #dce3ec;border-radius:8px;font-weight:normal}
+.option.selected{background:#d7f3ef;border:2px solid #087f8c}
+.topline{display:flex;justify-content:space-between;font-weight:bold;color:#087f8c}
+#quiz,#result{display:none}
+.explanation{background:#f5f7fa;padding:12px;border-radius:8px;margin:10px 0;line-height:1.6;font-size:14px}
+.footer{text-align:center;color:#64748b;font-size:12px;padding:20px}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+<body>
+
+<div class="header">
+<div class="logo">TSE</div>
+<h2>TARGET STATE EXAM</h2>
+<p>RISE | REVISE | SUCCEED</p>
+<h3>GENERAL SCIENCE MCQ SERIES</h3>
+<p>PHYSICS | CHEMISTRY | BIOLOGY</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+<h3> GENERAL SCIENCE </h3>
+<p>सामान्य विज्ञान – कथन आधारित प्रश्न</p>
+<div class="stats">
+<div><b>20</b>Questions</div>
+<div><b>10 Min</b>Time</div>
+<div><b>+1</b>Correct</div>
+<div><b>0</b>Negative</div>
+</div>
+<hr>
+<p>• सभी प्रश्न Statement Based हैं।</p>
+<p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+<p>• उत्तर एवं व्याख्या Submit के बाद मिलेंगे।</p>
+<center><button onclick="startQuiz()" class="orange">START SERIES</button></center>
+</div>
+
+<div id="quiz" class="card">
+<div class="topline">
+<span id="qno">Question 1/20</span>
+<span id="timer">10:00</span>
+</div>
+<hr>
+<div id="question"></div>
+<div id="options"></div>
+<div style="text-align:center;margin-top:15px">
+<button class="light" onclick="prev()">Previous</button>
+<button onclick="next()">Next</button>
+<button class="orange" onclick="submitQuiz()">Submit</button>
+</div>
+</div>
+
+<div id="result" class="card">
+<h2>TEST RESULT</h2>
+<h1 id="score"></h1>
+<p id="summary"></p>
+<hr>
+<h3>ANSWER KEY & EXPLANATION</h3>
+<div id="review"></div>
+<center><button onclick="location.reload()" class="orange">RESTART SERIES</button></center>
+</div>
+
+</div>
+
+<div class="footer">
+<b>TARGET STATE EXAM</b><br>
+GK | GS | Current Affairs | Computer<br>
+<a href="https://t.me/stateexam_2027" target="_blank">Join Telegram Channel</a><br><br>
+© 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+
+{
+q:"प्रकाश के पूर्ण आंतरिक परावर्तन के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about total internal reflection of light:",
+s:[
+"1. पूर्ण आंतरिक परावर्तन के लिए प्रकाश का सघन माध्यम से विरल माध्यम में जाना आवश्यक है।",
+"2. ऑप्टिकल फाइबर इसी सिद्धांत पर कार्य करता है।",
+"3. सघन माध्यम का अपवर्तनांक बढ़ाने पर क्रांतिक कोण बढ़ता है (विरल माध्यम वही रहे)।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:0,
+e:"कथन 3 गलत है: sin C = n₂/n₁, इसलिए n₁ बढ़ने पर क्रांतिक कोण घटता है।"
+},
+{
+q:"दृष्टि दोषों के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about defects of vision:",
+s:[
+"1. निकट दृष्टि दोष को अवतल लेंस से ठीक किया जाता है।",
+"2. दूर दृष्टि दोष में पास की वस्तु का प्रतिबिम्ब रेटिना के आगे बनता है।",
+"3. जरा दूरदृष्टिता का एक कारण पक्ष्माभी पेशियों का कमजोर होना है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:2,
+e:"दूर दृष्टि दोष में प्रतिबिम्ब रेटिना के पीछे बनता है।"
+},
+{
+q:"ध्वनि के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about sound:",
+s:[
+"1. नियत ताप पर दाब बढ़ाने से गैस में ध्वनि की चाल बढ़ जाती है।",
+"2. ध्वनि निर्वात में संचरित नहीं हो सकती।",
+"3. सामान्यतः ठोसों में ध्वनि की चाल गैसों से अधिक होती है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:1,
+e:"नियत ताप पर आदर्श गैस में ध्वनि की चाल दाब पर निर्भर नहीं करती।"
+},
+{
+q:"गुरुत्वाकर्षण के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about gravitation:",
+s:[
+"1. पलायन वेग प्रक्षेपित वस्तु के द्रव्यमान पर निर्भर नहीं करता।",
+"2. पृथ्वी की सतह पर g का मान ध्रुवों पर अधिकतम होता है।",
+"3. पृथ्वी के केन्द्र पर वस्तु का भार शून्य होता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:3,
+e:"पलायन वेग √(2GM/R) है। ध्रुवों पर g अधिकतम तथा केन्द्र पर शून्य होता है।"
+},
+{
+q:"विद्युत के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about electricity:",
+s:[
+"1. तार को खींचकर लम्बाई दोगुनी करने पर उसका प्रतिरोध चार गुना हो जाता है।",
+"2. फ्यूज तार का गलनांक बहुत अधिक होता है।",
+"3. समान्तर क्रम में तुल्य प्रतिरोध सबसे छोटे प्रतिरोध से भी कम होता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:2,
+e:"फ्यूज तार का गलनांक कम होता है ताकि अधिक धारा पर वह पिघल जाए।"
+},
+{
+q:"नाभिकीय ऊर्जा के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about nuclear energy:",
+s:[
+"1. भारी जल और ग्रेफाइट मंदक के रूप में प्रयुक्त होते हैं।",
+"2. कैडमियम और बोरॉन की छड़ें न्यूट्रॉन अवशोषित करती हैं।",
+"3. सूर्य की ऊर्जा का मुख्य स्रोत नाभिकीय संलयन है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:3,
+e:"मंदक न्यूट्रॉनों को धीमा करते हैं, नियंत्रक छड़ें उन्हें अवशोषित करती हैं और सूर्य में हाइड्रोजन का संलयन होता है।"
+},
+{
+q:"अम्ल एवं pH के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about acids and pH:",
+s:[
+"1. अम्लराज में सांद्र HCl और सांद्र HNO₃ का अनुपात 3:1 होता है।",
+"2. 100°C पर शुद्ध जल का pH 7 से कम होता है।",
+"3. 100°C पर शुद्ध जल अम्लीय हो जाता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:0,
+e:"ताप बढ़ने पर H⁺ और OH⁻ दोनों समान रूप से बढ़ते हैं, इसलिए जल उदासीन ही रहता है।"
+},
+{
+q:"कार्बन के अपररूपों के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about allotropes of carbon:",
+s:[
+"1. हीरे में प्रत्येक कार्बन sp³ संकरित होता है।",
+"2. ग्रेफाइट मुक्त इलेक्ट्रॉनों के कारण विद्युत का चालन करता है।",
+"3. C₆₀ फुलरीन में 12 पंचभुज और 20 षट्भुज होते हैं।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं। C₆₀ की संरचना फुटबॉल जैसी होती है।"
+},
+{
+q:"धातुओं के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about metals:",
+s:[
+"1. पारा कमरे के ताप पर द्रव होता है।",
+"2. गैलियम हथेली की गर्मी से पिघल सकता है।",
+"3. लिथियम सबसे हल्की धातु है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:3,
+e:"गैलियम का गलनांक लगभग 30°C है और लिथियम का घनत्व धातुओं में सबसे कम है।"
+},
+{
+q:"मिश्रधातुओं के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about alloys:",
+s:[
+"1. पीतल ताँबे और जस्ते की मिश्रधातु है।",
+"2. काँसा ताँबे और निकल की मिश्रधातु है।",
+"3. स्टेनलेस स्टील में क्रोमियम होता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:2,
+e:"काँसा मुख्यतः ताँबे और टिन की मिश्रधातु है।"
+},
+{
+q:"गैसों एवं यौगिकों के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about gases and compounds:",
+s:[
+"1. मार्श गैस का मुख्य घटक एथेन है।",
+"2. शुष्क बर्फ ठोस कार्बन डाइऑक्साइड है।",
+"3. नाइट्रस ऑक्साइड को हँसाने वाली गैस कहते हैं।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:1,
+e:"मार्श गैस का मुख्य घटक मीथेन है।"
+},
+{
+q:"जल की कठोरता के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about hardness of water:",
+s:[
+"1. स्थायी कठोरता केवल उबालने से दूर हो जाती है।",
+"2. अस्थायी कठोरता Ca और Mg के बाइकार्बोनेट के कारण होती है।",
+"3. स्थायी कठोरता Ca और Mg के क्लोराइड व सल्फेट के कारण होती है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:1,
+e:"स्थायी कठोरता उबालने से दूर नहीं होती; इसके लिए धावन सोडा या आयन-विनिमय विधि उपयोगी है।"
+},
+{
+q:"मानव रक्त के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about human blood:",
+s:[
+"1. AB रक्त समूह के प्लाज्मा में Anti-A और Anti-B एंटीबॉडी नहीं होतीं।",
+"2. O रक्त समूह की RBC पर A और B एंटीजन नहीं होते।",
+"3. मानव की परिपक्व RBC में केन्द्रक होता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:0,
+e:"मानव की परिपक्व RBC केन्द्रक रहित होती है।"
+},
+{
+q:"हार्मोन के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about hormones:",
+s:[
+"1. इन्सुलिन अग्न्याशय की बीटा कोशिकाओं से स्रावित होता है।",
+"2. ग्लूकागॉन रक्त शर्करा के स्तर को घटाता है।",
+"3. एड्रेनालिन को 'लड़ो या भागो' हार्मोन कहा जाता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:2,
+e:"ग्लूकागॉन रक्त शर्करा के स्तर को बढ़ाता है।"
+},
+{
+q:"विटामिन के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about vitamins:",
+s:[
+"1. विटामिन B और C जल में घुलनशील हैं।",
+"2. विटामिन K रक्त का थक्का बनाने में सहायक है।",
+"3. विटामिन D की कमी से स्कर्वी रोग होता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:0,
+e:"स्कर्वी विटामिन C की कमी से होता है।"
+},
+{
+q:"रोगों के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about diseases:",
+s:[
+"1. डेंगू एक जीवाणु जनित रोग है।",
+"2. क्षय रोग (TB) जीवाणु से होता है।",
+"3. मलेरिया प्लाज्मोडियम नामक प्रोटोजोआ से होता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:1,
+e:"डेंगू विषाणु जनित रोग है जो एडीज मच्छर से फैलता है।"
+},
+{
+q:"कोशिकांगों के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about cell organelles:",
+s:[
+"1. माइटोकॉन्ड्रिया में अपना DNA होता है।",
+"2. राइबोसोम झिल्ली रहित कोशिकांग है।",
+"3. लाइसोसोम को 'आत्मघाती थैली' कहा जाता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:3,
+e:"तीनों कथन सही हैं।"
+},
+{
+q:"पादप कार्यिकी के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about plant physiology:",
+s:[
+"1. प्रकाश संश्लेषण में निकलने वाली ऑक्सीजन CO₂ से आती है।",
+"2. जाइलम जल का परिवहन करता है।",
+"3. फ्लोएम भोजन का परिवहन करता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:1,
+e:"प्रकाश संश्लेषण में निकलने वाली ऑक्सीजन जल के प्रकाश-अपघटन से आती है।"
+},
+{
+q:"मानव पाचन के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about human digestion:",
+s:[
+"1. पित्त रस यकृत में बनता है और पित्ताशय में संग्रहित होता है।",
+"2. पित्त रस में प्रोटीन पचाने वाले एंजाइम होते हैं।",
+"3. पेप्सिन अम्लीय माध्यम में सक्रिय होता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:2,
+e:"पित्त रस में पाचक एंजाइम नहीं होते; यह वसा का पायसीकरण करता है।"
+},
+{
+q:"आनुवंशिकी के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about genetics:",
+s:[
+"1. सामान्य मानव कायिक कोशिका में 46 गुणसूत्र होते हैं।",
+"2. संतान का लिंग सामान्यतः पिता से मिले लिंग गुणसूत्र से निर्धारित होता है।",
+"3. DNA में थाइमीन के स्थान पर यूरेसिल पाया जाता है।"
+],
+o:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "सभी सही"],
+a:0,
+e:"यूरेसिल RNA में पाया जाता है, DNA में थाइमीन होता है।"
+},
+  
+];
+
+let current=0,answers={},time=600,interval=null,finished=false;
+
+function startQuiz(){
+document.getElementById("intro").style.display="none";
+document.getElementById("quiz").style.display="block";
+showQuestion();
+interval=setInterval(()=>{
+time--;
+let m=Math.floor(time/60),s=time%60;
+document.getElementById("timer").innerText=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(time<=0)submitQuiz(true);
+},1000);
+}
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById("qno").innerText="Question "+(current+1)+"/"+questions.length;
+let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
+q.s.forEach(x=>html+=`<div class="statement">${x}</div>`);
+document.getElementById("question").innerHTML=html;
+let opts="";
+q.o.forEach((x,i)=>{
+opts+=`<button class="option ${answers[current]===i?'selected':''}" onclick="selectOption(${i})">${String.fromCharCode(65+i)}. ${x}</button>`;
+});
+document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+if(finished)return;
+answers[current]=i;
+showQuestion();
+}
+function next(){
+if(current<questions.length-1){current++;showQuestion();}
+}
+function prev(){
+if(current>0){current--;showQuestion();}
+}
+
+function submitQuiz(auto=false){
+if(finished)return;
+if(!auto && !confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+finished=true;
+clearInterval(interval);
+let score=0,attempted=0;
+questions.forEach((q,i)=>{
+if(answers[i]!==undefined)attempted++;
+if(answers[i]===q.a)score++;
+});
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("score").innerText=score+" / "+questions.length;
+document.getElementById("summary").innerText=
+"Correct: "+score+" | Wrong: "+(attempted-score)+" | Unattempted: "+(questions.length-attempted);
+
+let html="";
+questions.forEach((q,i)=>{
+html+=`<div class="explanation">
+<b>Q${i+1}. ${q.q}</b><br>
+Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+Correct Answer: <b>${q.o[q.a]}</b><br>
+<b>Explanation:</b> ${q.e}
+</div>`;
+});
+document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
