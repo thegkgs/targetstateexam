@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | India GK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f8;
+ color:#172033;
+}
+.header{
+ background:linear-gradient(135deg,#101d3a,#087f8c);
+ color:white;
+ text-align:center;
+ padding:22px 12px;
+ border-radius:0 0 22px 22px;
+}
+.logo{
+ width:58px;height:58px;
+ border-radius:50%;
+ background:#ff9d28;
+ color:#10203b;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ font-size:21px;
+ margin:auto auto 8px;
+ border:3px solid white;
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0000000c;
+}
+.stats{
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ gap:5px;
+ font-size:12px;
+}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ background:#087f8c;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px;
+}
+button:disabled{opacity:.5}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{
+ font-size:16px;
+ font-weight:bold;
+ line-height:1.6;
+ margin:12px 0;
+}
+.statement{
+ background:#f3f6fa;
+ border-left:4px solid #087f8c;
+ padding:12px;
+ border-radius:7px;
+ line-height:1.7;
+ font-size:14px;
+ margin:10px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:12px;
+ margin:8px 0;
+ background:#f1f4f8;
+ color:#172033;
+ border:1px solid #dce3ec;
+ border-radius:8px;
+ font-weight:normal;
+}
+.option.selected{
+ background:#d7f3ef;
+ border:2px solid #087f8c;
+}
+.option.correct{
+ background:#d5f5df;
+ border:2px solid #22934a;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d33;
+}
+.topline{
+ display:flex;
+ justify-content:space-between;
+ font-weight:bold;
+ color:#087f8c;
+}
+#quiz,#result{display:none}
+.explanation{
+ background:#f5f7fa;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
+ line-height:1.6;
+ font-size:14px;
+}
+.footer{
+ text-align:center;
+ color:#64748b;
+ font-size:12px;
+ padding:20px;
+}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3> प्रयागराज बाबु </h3>
+ <p>UPSI | UPSSSC | UPPCO | A.H.C | STATE EXAMS</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+ <h3> A.H.C </h3>
+ <p>भारत सामान्य ज्ञान – कथन आधारित प्रश्न</p>
+ <div class="stats">
+  <div><b>20</b>Questions</div>
+  <div><b>10 Min</b>Time</div>
+  <div><b>+1</b>Correct</div>
+  <div><b>0</b>Negative</div>
+ </div>
+ <hr>
+ <p>• सभी प्रश्न Statement Based हैं।</p>
+ <p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+ <p>• अंतिम Submit के बाद उत्तर एवं व्याख्या मिलेगी।</p>
+ <center>
+ <button onclick="startQuiz()" class="orange">START SERIES</button>
+ </center>
+</div>
+
+<div id="quiz" class="card">
+ <div class="topline">
+  <span id="qno">Question 1/20</span>
+  <span id="timer">10:00</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="options"></div>
+ <div style="text-align:center;margin-top:15px">
+  <button class="light" onclick="prev()">Previous</button>
+  <button onclick="next()">Next</button>
+  <button class="orange" onclick="submitQuiz()">Submit</button>
+ </div>
+</div>
+
+<div id="result" class="card">
+ <h2>TEST RESULT</h2>
+ <h1 id="score"></h1>
+ <p id="summary"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATION</h3>
+ <div id="review"></div>
+ <center>
+ <button onclick="location.reload()" class="orange">RESTART SERIES</button>
+ </center>
+</div>
+
+</div>
+
+<div class="footer">
+ <b>TARGET STATE EXAM</b><br>
+ GK | GS | Current Affairs | Computer<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ Join Telegram Channel
+ </a><br><br>
+ © 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+
+{
+q:"पाइपलाइनिंग एवं हज़ार्ड्स (Pipelining Hazards) के संदर्भ में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about pipelining hazards:",
+s:[
+"1. RAW (Read After Write) वास्तविक डेटा निर्भरता (True Dependency) के कारण उत्पन्न होता है।",
+"2. WAR और WAW हज़ार्ड्स को Register Renaming से समाप्त किया जा सकता है।",
+"3. Structural Hazard तब आता है जब एक ही क्लॉक साइकिल में दो निर्देश समान हार्डवेयर संसाधन चाहते हैं।"
+],
+o:["सभी सही","केवल 1 और 2","केवल 2 और 3","केवल 1 और 3"],
+a:0,
+e:"तीनों कथन सही हैं। RAW वास्तविक निर्भरता है, जबकि WAR/WAW नाम निर्भरताएँ हैं जिन्हें Register Renaming हल करता है।"
+},
+{
+q:"कैश मेमोरी (Cache Memory) के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about cache memory:",
+s:[
+"1. Write-Back नीति में लिखने का कार्य केवल Cache में होता है और ब्लॉक हटने पर Main Memory अपडेट होती है।",
+"2. Write-Through नीति में Cache और Main Memory दोनों एक साथ अपडेट होते हैं।",
+"3. Set-Associative Mapping में Tag, Set Index और Block Offset तीनों फ़ील्ड होते हैं।"
+],
+o:["सभी सही","केवल 1 और 2","केवल 1 और 3","केवल 2 और 3"],
+a:0,
+e:"तीनों कथन सही हैं। Write-Back में Dirty Bit का उपयोग होता है और Set-Associative एड्रेस को Tag, Index व Offset में बाँटता है।"
+},
+{
+q:"वर्चुअल मेमोरी एवं पेजिंग (Virtual Memory & Paging) के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about virtual memory and paging:",
+s:[
+"1. TLB (Translation Lookaside Buffer) पेज टेबल एक्सेस को तेज़ करने के लिए एक विशेष कैश है।",
+"2. Belady's Anomaly सामान्यतः LRU पेज प्रतिस्थापन एल्गोरिथ्म में दिखाई देती है।",
+"3. पेजिंग में बाहरी विखंडन (External Fragmentation) नहीं होता, पर आंतरिक विखंडन हो सकता है।"
+],
+o:["केवल 1 और 3","केवल 1 और 2","केवल 2 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 3 सही हैं। Belady's Anomaly मुख्यतः FIFO में देखी जाती है; LRU एक Stack Algorithm है जिसमें यह नहीं होती।"
+},
+{
+q:"ऑपरेटिंग सिस्टम में डेडलॉक (Deadlock) के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about deadlocks in OS:",
+s:[
+"1. Coffman की चारों शर्तें (Mutual Exclusion, Hold & Wait, No Preemption, Circular Wait) एक साथ सत्य होने पर ही डेडलॉक संभव है।",
+"2. Banker's Algorithm डेडलॉक बचाव (Avoidance) के लिए प्रयोग होता है।",
+"3. Safe State का अर्थ है कि हर प्रक्रिया के लिए कम से कम एक ऐसा क्रम मौजूद है जिससे वह बिना डेडलॉक के समाप्त हो सके।"
+],
+o:["सभी सही","केवल 1 और 2","केवल 2 और 3","केवल 1 और 3"],
+a:0,
+e:"तीनों कथन सही हैं। Safe State डेडलॉक की गारंटी नहीं रोकती, बल्कि सुरक्षित निष्पादन क्रम की उपलब्धता सुनिश्चित करती है।"
+},
+{
+q:"सिंक्रोनाइज़ेशन एवं सेमाफ़ोर्स (Synchronization & Semaphores) के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about synchronization and semaphores:",
+s:[
+"1. Test-and-Set हार्डवेयर निर्देश का उपयोग Spinlock बनाने में किया जा सकता है।",
+"2. Priority Inversion की समस्या को Priority Inheritance प्रोटोकॉल से कम किया जा सकता है।",
+"3. Counting Semaphore का मान कभी ऋणात्मक नहीं हो सकता।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। कई implementations में Counting Semaphore के ऋणात्मक मान प्रतीक्षा कर रही प्रक्रियाओं की संख्या दर्शाते हैं।"
+},
+{
+q:"डेटाबेस में ACID एवं ट्रांज़ैक्शन आइसोलेशन के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about ACID and transaction isolation:",
+s:[
+"1. Serializable आइसोलेशन स्तर Dirty Read, Non-Repeatable Read और Phantom Read तीनों को रोकता है।",
+"2. Conflict Serializability की जाँच Precedence Graph में साइकिल (Cycle) न होने से की जाती है।",
+"3. View Serializability हमेशा Conflict Serializability का उपसमुच्चय (Subset) होती है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Conflict Serializability, View Serializability का उपसमुच्चय होती है (Blind Writes को छोड़कर सामान्यतः CSR ⊂ VSR)।"
+},
+{
+q:"B+ ट्री एवं इंडेक्सिंग (B+ Tree Indexing) के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about B+ Trees:",
+s:[
+"1. B+ ट्री में सभी वास्तविक डेटा रिकॉर्ड्स/पॉइंटर्स केवल लीफ (Leaf) नोड्स पर होते हैं।",
+"2. लीफ नोड्स आपस में लिंक्ड लिस्ट के रूप में जुड़े होते हैं जिससे Range Query तेज़ होती है।",
+"3. B+ ट्री के इंटरनल नोड्स में केवल कीज़ (Keys) और चाइल्ड पॉइंटर्स होते हैं।"
+],
+o:["सभी सही","केवल 1 और 2","केवल 1 और 3","केवल 2 और 3"],
+a:0,
+e:"तीनों कथन सही हैं। यही संरचना B+ ट्री को B-ट्री की तुलना में Range Scan और Disk I/O के लिए अधिक उपयुक्त बनाती है।"
+},
+{
+q:"नॉर्मलाइज़ेशन एवं फंक्शनल डिपेंडेंसी के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about normalization and functional dependencies:",
+s:[
+"1. BCNF हर स्थिति में Dependency Preserving नहीं हो सकता।",
+"2. 3NF हमेशा Lossless Join और Dependency Preserving दोनों होता है।",
+"3. Partial Dependency को हटाने से रिलेशन 2NF में आता है।"
+],
+o:["सभी सही","केवल 1 और 2","केवल 2 और 3","केवल 1 और 3"],
+a:0,
+e:"तीनों कथन सही हैं। 3NF का सिंथेसिस एल्गोरिथ्म Lossless और Dependency Preserving दोनों देता है, जबकि BCNF में कभी-कभी FD टूट सकती है।"
+},
+{
+q:"TCP/IP प्रोटोकॉल स्टैक के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about TCP/IP:",
+s:[
+"1. TCP का Congestion Control धीमी शुरुआत (Slow Start) में CWND को प्रति RTT लगभग दोगुना करता है।",
+"2. Silly Window Syndrome को Nagle's Algorithm और Clark's Solution से कम किया जा सकता है।",
+"3. TCP का 3-Way Handshake केवल कनेक्शन समाप्त करने (Teardown) के लिए होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। 3-Way Handshake (SYN, SYN-ACK, ACK) कनेक्शन स्थापित करने के लिए होता है।"
+},
+{
+q:"राउटिंग प्रोटोकॉल एवं सबनेटिंग के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about routing and subnetting:",
+s:[
+"1. OSPF एक Link-State प्रोटोकॉल है जो Dijkstra एल्गोरिथ्म का उपयोग करता है।",
+"2. RIP में Hop Count की अधिकतम सीमा 15 होती है (16 को अनंत/Unreachable माना जाता है)।",
+"3. BGP एक Interior Gateway Protocol (IGP) है जो एक ही AS के भीतर चलता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। BGP एक Exterior Gateway Protocol (EGP) है जो Autonomous Systems के बीच रूटिंग करता है।"
+},
+{
+q:"कंप्यूटर नेटवर्क सुरक्षा एवं क्रिप्टोग्राफी के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about cryptography and network security:",
+s:[
+"1. AES एक सममित (Symmetric) ब्लॉक साइफ़र है जिसकी ब्लॉक लंबाई 128 बिट होती है।",
+"2. RSA की सुरक्षा बड़े पूर्णांकों के अभाज्य गुणनखंडन (Integer Factorization) की कठिनता पर आधारित है।",
+"3. SHA-256 एक Reversible एन्क्रिप्शन एल्गोरिथ्म है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। SHA-256 एक Cryptographic Hash Function है, जो Reversible नहीं है।"
+},
+{
+q:"कंपाइलर डिज़ाइन (Compiler Design) के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about compiler design:",
+s:[
+"1. Lexical Analysis टोकन्स उत्पन्न करता है और Whitespace/Comments हटाता है।",
+"2. LR(1) पार्सर्स की शक्ति LALR(1) पार्सर्स से कम होती है।",
+"3. Left Recursion को हटाना Top-Down (LL) पार्सिंग के लिए आवश्यक होता है।"
+],
+o:["केवल 1 और 3","केवल 1 और 2","केवल 2 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 3 सही हैं। LALR(1) में LR(1) की तुलना में कम स्टेट्स होते हैं, पर उसकी पार्सिंग शक्ति LR(1) से कम (या समान/सीमित) होती है।"
+},
+{
+q:"फ्लोटिंग-पॉइंट प्रतिनिधित्व (IEEE 754) के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about IEEE 754 floating-point representation:",
+s:[
+"1. Single Precision (binary32) में 1 Sign, 8 Exponent और 23 Fraction (Mantissa) बिट्स होते हैं।",
+"2. Subnormal संख्याएँ Underflow के पास अधिक सटीकता (Gradual Underflow) प्रदान करती हैं।",
+"3. IEEE 754 में -0 और +0 का बिट पैटर्न समान होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। IEEE 754 में Sign bit अलग होने के कारण +0 और -0 के बिट पैटर्न भिन्न होते हैं।"
+},
+{
+q:"बूलियन बीजगणित एवं डिजिटल लॉजिक के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about digital logic:",
+s:[
+"1. NAND और XOR दोनों ही Universal Gates हैं।",
+"2. Quine-McCluskey विधि का उपयोग बूलियन फ़ंक्शन के मिनिमाइज़ेशन के लिए किया जाता है।",
+"3. Master-Slave JK Flip-Flop का उपयोग Race-Around Condition को रोकने के लिए होता है।"
+],
+o:["केवल 2 और 3","केवल 1 और 2","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 2 और 3 सही हैं। NAND और NOR Universal Gates हैं, XOR Universal Gate नहीं है।"
+},
+{
+q:"सीपीयू शेड्यूलिंग एल्गोरिथ्म के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about CPU scheduling:",
+s:[
+"1. SRTF (Shortest Remaining Time First), SJF का Preemptive संस्करण है।",
+"2. Round Robin में Time Quantum बहुत बड़ा होने पर यह FCFS जैसा व्यवहार करता है।",
+"3. Multilevel Feedback Queue में प्रक्रियाएँ अपनी आयु या व्यवहार के आधार पर क्यू बदल सकती हैं।"
+],
+o:["सभी सही","केवल 1 और 2","केवल 2 और 3","केवल 1 और 3"],
+a:0,
+e:"तीनों कथन सही हैं। MLFQ Starvation और I/O-bound vs CPU-bound संतुलन के लिए प्रभावी है।"
+},
+{
+q:"फ़ाइल सिस्टम एवं डिस्क शेड्यूलिंग के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about file systems and disk scheduling:",
+s:[
+"1. Contiguous Allocation में External Fragmentation की समस्या होती है।",
+"2. Indexed Allocation में Direct, Indirect और Double Indirect ब्लॉक पॉइंटर्स का उपयोग हो सकता है।",
+"3. SCAN एल्गोरिथ्म में डिस्क आर्म केवल एक ही दिशा में चलती है और अंत से तुरंत 0 पर कूदती है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। अंत से तुरंत 0 पर कूदना C-SCAN (Circular SCAN) की विशेषता है, SCAN की नहीं।"
+},
+{
+q:"डिस्ट्रिब्यूटेड सिस्टम एवं CAP प्रमेय के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about distributed systems and CAP theorem:",
+s:[
+"1. Network Partition (P) की स्थिति में सिस्टम को Consistency (C) और Availability (A) में से एक चुनना पड़ता है।",
+"2. CP सिस्टम Partition के दौरान कुछ अनुरोधों को अस्वीकार कर सकता है।",
+"3. CAP प्रमेय का अर्थ है कि सामान्य (No Partition) स्थिति में भी C और A एक साथ संभव नहीं हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Partition न होने पर सिस्टम C और A दोनों दे सकता है।"
+},
+{
+q:"सॉफ्टवेयर इंजीनियरिंग एवं टेस्टिंग के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about software testing:",
+s:[
+"1. Cyclomatic Complexity किसी प्रोग्राम के स्वतंत्र पथों (Independent Paths) की संख्या बताती है।",
+"2. Regression Testing का मुख्य उद्देश्य नए बदलावों से पुराने फीचर्स के टूटने की जाँच करना है।",
+"3. Black-Box Testing में आंतरिक कोड संरचना और ब्रांच कवरेज का सीधा निरीक्षण अनिवार्य होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। आंतरिक कोड और ब्रांच कवरेज White-Box (Structural) Testing से जुड़े हैं।"
+},
+{
+q:"इंटरप्ट्स एवं DMA (Direct Memory Access) के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about interrupts and DMA:",
+s:[
+"1. Cycle Stealing मोड में DMA कंट्रोलर बस का उपयोग करते समय CPU को अस्थायी रूप से रोक सकता है।",
+"2. Vectored Interrupt में डिवाइस स्वयं अपना ISR (Interrupt Service Routine) पता प्रदान करता है।",
+"3. DMA ट्रांसफ़र के दौरान हर एक बाइट के लिए CPU को Interrupt भेजना अनिवार्य होता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। DMA का मुख्य लाभ ही यह है कि पूरा ब्लॉक ट्रांसफ़र होने पर एक ही Interrupt आता है।"
+},
+{
+q:"डेटा स्ट्रक्चर एवं एल्गोरिथ्म जटिलता के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about data structures and complexity:",
+s:[
+"1. Amortized Analysis के तहत Dynamic Array में Append का औसत समय O(1) होता है।",
+"2. Red-Black Tree एक Self-Balancing Binary Search Tree है जिसकी ऊँचाई O(log n) रहती है।",
+"3. Dijkstra एल्गोरिथ्म ऋणात्मक भार वाले चक्र (Negative Weight Cycle) में भी हमेशा सही Shortest Path देता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। Dijkstra ऋणात्मक एज/साइकिल के लिए गारंटीकृत नहीं है; उसके लिए Bellman-Ford उपयुक्त है।"
+}
+];
+
+let current=0;
+let answers={};
+let time=600;
+let interval=null;
+let finished=false;
+
+function startQuiz(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ showQuestion();
+ interval=setInterval(()=>{
+  time--;
+  let m=Math.floor(time/60);
+  let s=time%60;
+  document.getElementById("timer").innerText=
+  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  if(time<=0) submitQuiz();
+ },1000);
+}
+
+function showQuestion(){
+ let q=questions[current];
+ document.getElementById("qno").innerText=
+ "Question "+(current+1)+"/"+questions.length;
+
+ let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
+ q.s.forEach(x=>{
+  html+=`<div class="statement">${x}</div>`;
+ });
+ document.getElementById("question").innerHTML=html;
+
+ let opts="";
+ q.o.forEach((x,i)=>{
+  opts+=`<button class="option ${answers[current]===i?'selected':''}"
+  onclick="selectOption(${i})">
+  ${String.fromCharCode(65+i)}. ${x}
+  </button>`;
+ });
+ document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+ if(finished)return;
+ answers[current]=i;
+ showQuestion();
+}
+
+function next(){
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }
+}
+
+function prev(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitQuiz(){
+ if(finished)return;
+ if(!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+ finished=true;
+ clearInterval(interval);
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)score++;
+ });
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").innerText=
+ score+" / "+questions.length;
+ document.getElementById("summary").innerText=
+ "Correct: "+score+" | Wrong: "+
+ (Object.keys(answers).length-score)+
+ " | Unattempted: "+(questions.length-Object.keys(answers).length);
+
+ let html="";
+ questions.forEach((q,i)=>{
+  html+=`<div class="explanation">
+  <b>Q${i+1}. ${q.q}</b><br>
+  Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+  Correct Answer: <b>${q.o[q.a]}</b><br>
+  <b>Explanation:</b> ${q.e}
+  </div>`;
+ });
+ document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
