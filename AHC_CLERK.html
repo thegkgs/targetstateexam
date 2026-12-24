@@ -1,0 +1,541 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | India GK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f8;
+ color:#172033;
+}
+.header{
+ background:linear-gradient(135deg,#101d3a,#087f8c);
+ color:white;
+ text-align:center;
+ padding:22px 12px;
+ border-radius:0 0 22px 22px;
+}
+.logo{
+ width:58px;height:58px;
+ border-radius:50%;
+ background:#ff9d28;
+ color:#10203b;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ font-size:21px;
+ margin:auto auto 8px;
+ border:3px solid white;
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0000000c;
+}
+.stats{
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ gap:5px;
+ font-size:12px;
+}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ background:#087f8c;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px;
+}
+button:disabled{opacity:.5}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{
+ font-size:16px;
+ font-weight:bold;
+ line-height:1.6;
+ margin:12px 0;
+}
+.statement{
+ background:#f3f6fa;
+ border-left:4px solid #087f8c;
+ padding:12px;
+ border-radius:7px;
+ line-height:1.7;
+ font-size:14px;
+ margin:10px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:12px;
+ margin:8px 0;
+ background:#f1f4f8;
+ color:#172033;
+ border:1px solid #dce3ec;
+ border-radius:8px;
+ font-weight:normal;
+}
+.option.selected{
+ background:#d7f3ef;
+ border:2px solid #087f8c;
+}
+.option.correct{
+ background:#d5f5df;
+ border:2px solid #22934a;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d33;
+}
+.topline{
+ display:flex;
+ justify-content:space-between;
+ font-weight:bold;
+ color:#087f8c;
+}
+#quiz,#result{display:none}
+.explanation{
+ background:#f5f7fa;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
+ line-height:1.6;
+ font-size:14px;
+}
+.footer{
+ text-align:center;
+ color:#64748b;
+ font-size:12px;
+ padding:20px;
+}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3> प्रयागराज बाबु </h3>
+ <p>UPSI | UPSSSC | UPPCO | A.H.C | STATE EXAMS</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+ <h3> A.H.C </h3>
+ <p>भारत सामान्य ज्ञान – कथन आधारित प्रश्न</p>
+ <div class="stats">
+  <div><b>20</b>Questions</div>
+  <div><b>10 Min</b>Time</div>
+  <div><b>+1</b>Correct</div>
+  <div><b>0</b>Negative</div>
+ </div>
+ <hr>
+ <p>• सभी प्रश्न Statement Based हैं।</p>
+ <p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+ <p>• अंतिम Submit के बाद उत्तर एवं व्याख्या मिलेगी।</p>
+ <center>
+ <button onclick="startQuiz()" class="orange">START SERIES</button>
+ </center>
+</div>
+
+<div id="quiz" class="card">
+ <div class="topline">
+  <span id="qno">Question 1/20</span>
+  <span id="timer">10:00</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="options"></div>
+ <div style="text-align:center;margin-top:15px">
+  <button class="light" onclick="prev()">Previous</button>
+  <button onclick="next()">Next</button>
+  <button class="orange" onclick="submitQuiz()">Submit</button>
+ </div>
+</div>
+
+<div id="result" class="card">
+ <h2>TEST RESULT</h2>
+ <h1 id="score"></h1>
+ <p id="summary"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATION</h3>
+ <div id="review"></div>
+ <center>
+ <button onclick="location.reload()" class="orange">RESTART SERIES</button>
+ </center>
+</div>
+
+</div>
+
+<div class="footer">
+ <b>TARGET STATE EXAM</b><br>
+ GK | GS | Current Affairs | Computer<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ Join Telegram Channel
+ </a><br><br>
+ © 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+
+{
+q:"भारतीय संविधान के संबंध में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about the Constitution of India:",
+s:[
+"1. अनुच्छेद 352 के तहत राष्ट्रीय आपातकाल केवल 'सशस्त्र विद्रोह' के आधार पर ही लगाया जा सकता है।",
+"2. 44वें संविधान संशोधन ने 'आंतरिक अशांति' को 'सशस्त्र विद्रोह' से प्रतिस्थापित किया।",
+"3. राष्ट्रीय आपातकाल के दौरान अनुच्छेद 20 और 21 निलंबित नहीं किए जा सकते।"
+],
+o:["केवल 2 और 3","केवल 1 और 2","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 2 और 3 सही हैं। अनुच्छेद 352 के तहत युद्ध, बाह्य आक्रमण या सशस्त्र विद्रोह तीनों आधारों पर आपातकाल लग सकता है; अनुच्छेद 359 के तहत 20 और 21 निलंबित नहीं होते।"
+},
+{
+q:"भारत के नियंत्रक एवं महालेखा परीक्षक (CAG) के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about the Comptroller and Auditor General (CAG) of India:",
+s:[
+"1. CAG का कार्यकाल 6 वर्ष या 65 वर्ष की आयु (जो पहले हो) तक होता है।",
+"2. CAG को संसद के दोनों सदनों के विशेष बहुमत से महाभियोग द्वारा हटाया जा सकता है।",
+"3. CAG सार्वजनिक क्षेत्र के उपक्रमों (PSUs) का अंतिम लेखापरीक्षक होता है।"
+],
+o:["केवल 1","केवल 1 और 2","केवल 2 और 3","केवल 3"],
+a:0,
+e:"केवल कथन 1 सही है। CAG को सर्वोच्च न्यायालय के न्यायाधीश के समान रीति से हटाया जाता है (महाभियोग शब्द संविधान में नहीं है), और PSUs के लेखापरीक्षक की नियुक्ति CAG करता है।"
+},
+{
+q:"सिंधु घाटी सभ्यता के स्थलों के संबंध में विचार कीजिए:",
+h:"Consider the following statements about Indus Valley Civilization sites:",
+s:[
+"1. धोलावीरा में जल संरक्षण की उन्नत प्रणाली के प्रमाण मिले हैं।",
+"2. लोथल से गोदीवाड़ा (Dockyard) के अवशेष प्राप्त हुए हैं।",
+"3. कालीबंगा से पक्की ईंटों से बने विशाल स्नानागार के साक्ष्य मिले हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। विशाल स्नानागार मोहनजोदड़ो से मिला है, जबकि कालीबंगा से जुते हुए खेत और अग्निवेदिकाओं के प्रमाण मिले हैं।"
+},
+{
+q:"मौर्य प्रशासन एवं अभिलेखों के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about Mauryan administration and edicts:",
+s:[
+"1. रुद्रदामन का जूनागढ़ अभिलेख संस्कृत भाषा में लिखा गया प्रथम दीर्घ अभिलेख है।",
+"2. अशोक के धम्म महामात्रों की नियुक्ति का उल्लेख 5वें शिलालेख में मिलता है।",
+"3. कौटिल्य के अर्थशास्त्र में 'सन्निधाता' राजस्व संग्रह का प्रमुख अधिकारी था।"
+],
+o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। अर्थशास्त्र में 'समाहर्ता' राजस्व संग्रहकर्ता होता था और 'सन्निधाता' कोषाध्यक्ष/भंडाराध्यक्ष।"
+},
+{
+q:"दिल्ली सल्तनत के सुधारों के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about Delhi Sultanate reforms:",
+s:[
+"1. अलाउद्दीन खिलजी ने 'दाग' और 'चेहरा' प्रथा लागू की।",
+"2. मुहम्मद बिन तुगलक ने 'दीवान-ए-कोही' कृषि विभाग की स्थापना की।",
+"3. फिरोजशाह तुगलक ने 'खराज' कर को पूरी तरह समाप्त कर दिया।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। फिरोजशाह तुगलक ने सिंचाई कर (हक-ए-शर्ब) लगाया था, खराज समाप्त नहीं किया था।"
+},
+{
+q:"1857 के विद्रोह के संदर्भ में कथनों पर विचार कीजिए:",
+h:"Consider the following statements regarding the Revolt of 1857:",
+s:[
+"1. लखनऊ में विद्रोह का नेतृत्व बेगम हजरत महल ने किया।",
+"2. बरेली में खान बहादुर खान ने विद्रोह का नेतृत्व किया।",
+"3. 'द फर्स्ट इंडियन वॉर ऑफ इंडिपेंडेंस, 1857-1859' कार्ल मार्क्स की कृति है।"
+],
+o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। 'द फर्स्ट इंडियन वॉर ऑफ इंडिपेंडेंस, 1857-1859' कार्ल मार्क्स और फ्रेडरिक एंगेल्स के लेखों का संकलन है, पर यह पुस्तक शीर्षक से वी.डी. सावरकर की 'The Indian War of Independence' अधिक प्रसिद्ध है।"
+},
+{
+q:"भारतीय राष्ट्रीय कांग्रेस के अधिवेशनों के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about Indian National Congress sessions:",
+s:[
+"1. 1929 के लाहौर अधिवेशन की अध्यक्षता जवाहरलाल नेहरू ने की थी।",
+"2. 1931 के कराची अधिवेशन में मौलिक अधिकारों का प्रस्ताव पारित हुआ।",
+"3. 1924 के बेलगाम अधिवेशन की अध्यक्षता सरोजिनी नायडू ने की थी।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। 1924 के बेलगाम अधिवेशन की अध्यक्षता महात्मा गांधी ने की थी; सरोजिनी नायडू 1925 के कानपुर अधिवेशन की अध्यक्ष थीं।"
+},
+{
+q:"भारत के भौतिक भूगोल के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about India's physical geography:",
+s:[
+"1. पालघाट दर्रा अन्नामलाई और नीलगिरि पहाड़ियों के बीच स्थित है।",
+"2. 'करेवा' (Karewa) भू-आकृति कश्मीर घाटी में केसर की खेती के लिए प्रसिद्ध है।",
+"3. नर्मदा नदी भ्रंश घाटी से बहती है और डेल्टा बनाती है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। नर्मदा नदी भ्रंश घाटी से बहती है लेकिन ज्वारनदमुख (Estuary) बनाती है, डेल्टा नहीं।"
+},
+{
+q:"मानसून एवं जलवायु के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements regarding Indian monsoon and climate:",
+s:[
+"1. अल नीनो (El Nino) की स्थिति में सामान्यतः भारतीय मानसून कमजोर पड़ता है।",
+"2. पश्चिमी विक्षोभ (Western Disturbances) रबी फसलों के लिए लाभकारी होते हैं।",
+"3. कोरोमंडल तट पर अधिकांश वर्षा दक्षिण-पश्चिम मानसून से होती है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। कोरोमंडल तट (तमिलनाडु) पर अधिकांश वर्षा उत्तर-पूर्वी मानसून (लौटते मानसून) से होती है।"
+},
+{
+q:"भारतीय अर्थव्यवस्था में मौद्रिक नीति के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about monetary policy in India:",
+s:[
+"1. मौद्रिक नीति समिति (MPC) में कुल 6 सदस्य होते हैं।",
+"2. रेपो रेट बढ़ने पर वाणिज्यिक बैंकों की उधार लागत बढ़ती है।",
+"3. CRR पर RBI वाणिज्यिक बैंकों को ब्याज देता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। RBI अधिनियम 1934 के तहत CRR (नकद आरक्षित अनुपात) पर RBI कोई ब्याज नहीं देता।"
+},
+{
+q:"राजकोषीय घाटे एवं बजट के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about fiscal deficit and budget:",
+s:[
+"1. राजकोषीय घाटा कुल व्यय और उधार को छोड़कर कुल प्राप्तियों के बीच का अंतर है।",
+"2. प्राथमिक घाटा, राजकोषीय घाटे में से ब्याज भुगतानों को घटाकर निकाला जाता है।",
+"3. राजस्व घाटे में पूंजीगत व्यय को शामिल किया जाता है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। राजस्व घाटा केवल राजस्व प्राप्तियों और राजस्व व्यय का अंतर है; इसमें पूंजीगत व्यय शामिल नहीं होता।"
+},
+{
+q:"संविधान की अनुसूचियों के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about the Schedules of the Constitution:",
+s:[
+"1. 10वीं अनुसूची दलबदल विरोधी कानून से संबंधित है।",
+"2. 11वीं अनुसूची में पंचायती राज के लिए 29 विषय शामिल हैं।",
+"3. 6वीं अनुसूची असम, मेघालय, मणिपुर और त्रिपुरा के जनजातीय क्षेत्रों पर लागू होती है।"
+],
+o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। 6वीं अनुसूची में मणिपुर नहीं, बल्कि मिजोरम शामिल है (AMTM: असम, मेघालय, त्रिपुरा, मिजोरम)।"
+},
+{
+q:"मौलिक अधिकारों के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about Fundamental Rights:",
+s:[
+"1. अनुच्छेद 19 के अंतर्गत स्वतंत्रता का अधिकार केवल नागरिकों को प्राप्त है।",
+"2. अनुच्छेद 14 केवल नागरिकों को उपलब्ध है, विदेशियों को नहीं।",
+"3. अनुच्छेद 32 के तहत सर्वोच्च न्यायालय रिट जारी कर सकता है।"
+],
+o:["केवल 1 और 3","केवल 1 और 2","केवल 2 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 3 सही हैं। अनुच्छेद 14 ('विधि के समक्ष समता' और 'विधियों का समान संरक्षण') नागरिकों और विदेशियों दोनों को प्राप्त है।"
+},
+{
+q:"पारिस्थितिकी एवं जैव विविधता के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about ecology and biodiversity:",
+s:[
+"1. जैव आवर्धन (Biomagnification) में खाद्य श्रृंखला के उच्च स्तर पर प्रदूषकों की सांद्रता बढ़ती है।",
+"2. 'इकोटोन' दो पारिस्थितिक तंत्रों के बीच का संक्रमण क्षेत्र होता है।",
+"3. लाइकेन (Lichens) जल प्रदूषण के सबसे विश्वसनीय सूचक हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। लाइकेन मुख्यतः वायु प्रदूषण (विशेषकर SO2) के सूचक हैं।"
+},
+{
+q:"भारत के रामसर आर्द्रभूमियों एवं संरक्षण के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about wetlands and conservation in India:",
+s:[
+"1. रामसर कन्वेंशन 1971 में ईरान के रामसर शहर में अपनाया गया था।",
+"2. मोंट्रेक्स रिकॉर्ड (Montreux Record) उन आर्द्रभूमियों की सूची है जिनमें पारिस्थितिकीय परिवर्तन का खतरा है।",
+"3. भारत में कोई भी स्थल मोंट्रेक्स रिकॉर्ड में शामिल नहीं है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। भारत के केवलादेव राष्ट्रीय उद्यान और लोकटक झील जैसे स्थल मोंट्रेक्स रिकॉर्ड से जुड़े रहे हैं (चिल्का झील हटाई जा चुकी है)।"
+},
+{
+q:"संवैधानिक एवं गैर-संवैधानिक निकायों के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about constitutional and non-constitutional bodies:",
+s:[
+"1. वित्त आयोग एक संवैधानिक निकाय है जिसका गठन अनुच्छेद 280 के तहत होता है।",
+"2. राष्ट्रीय मानवाधिकार आयोग (NHRC) एक संवैधानिक निकाय है।",
+"3. नीति आयोग न तो संवैधानिक है और न ही वैधानिक।"
+],
+o:["केवल 1 और 3","केवल 1 और 2","केवल 2 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 3 सही हैं। NHRC एक वैधानिक (Statutory) निकाय है, जिसे मानव अधिकार संरक्षण अधिनियम, 1993 के तहत स्थापित किया गया।"
+},
+{
+q:"गुप्त काल के संदर्भ में कथनों पर विचार कीजिए:",
+h:"Consider the following statements about the Gupta period:",
+s:[
+"1. फाह्यान चंद्रगुप्त द्वितीय के शासनकाल में भारत आया था।",
+"2. कालिदास के नाटक 'अभिज्ञानशाकुंतलम' का अनुवाद विलियम जोन्स ने किया था।",
+"3. गुप्त शासकों ने चांदी के सिक्कों को 'दिनार' कहा था।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। गुप्त काल में स्वर्ण सिक्कों को 'दीनार' और रजत सिक्कों को सामान्यतः 'रूपक' कहा जाता था।"
+},
+{
+q:"संसदीय समितियों के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about parliamentary committees:",
+s:[
+"1. प्राक्कलन समिति (Estimates Committee) में केवल लोकसभा के 30 सदस्य होते हैं।",
+"2. लोक लेखा समिति (PAC) के अध्यक्ष की नियुक्ति परंपरागत रूप से विपक्ष से होती है।",
+"3. लोक लेखा समिति में राज्यसभा के 15 सदस्य होते हैं।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। PAC में कुल 22 सदस्य होते हैं—15 लोकसभा से और 7 राज्यसभा से।"
+},
+{
+q:"भारत के जैवमंडल रिजर्व (Biosphere Reserves) के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about Biosphere Reserves in India:",
+s:[
+"1. नीलगिरि भारत का पहला जैवमंडल रिजर्व था जिसे UNESCO के MAB कार्यक्रम में शामिल किया गया।",
+"2. कोर जोन में मानवीय गतिविधियों की पूर्ण अनुमति होती है।",
+"3. बफर जोन में अनुसंधान, शिक्षा और सीमित पर्यटन की अनुमति होती है।"
+],
+o:["केवल 1 और 3","केवल 1 और 2","केवल 2 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 3 सही हैं। कोर जोन (Core Zone) सख्ती से संरक्षित होता है और वहाँ सामान्य मानवीय गतिविधियाँ वर्जित होती हैं।"
+},
+{
+q:"अंतरराष्ट्रीय संगठनों एवं संधियों के संदर्भ में विचार कीजिए:",
+h:"Consider the following statements about international organizations and treaties:",
+s:[
+"1. मॉन्ट्रियल प्रोटोकॉल ओजोन क्षयकारी पदार्थों (ODS) से संबंधित है।",
+"2. क्योटो प्रोटोकॉल मुख्यतः ग्रीनहाउस गैस उत्सर्जन को कम करने से जुड़ा है।",
+"3. बेसल कन्वेंशन का संबंध परमाणु अप्रसार संधि (NPT) से है।"
+],
+o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+a:0,
+e:"कथन 1 और 2 सही हैं। बेसल कन्वेंशन खतरनाक अपशिष्टों के सीमा-पार संचलन और निपटान से संबंधित है।"
+}
+];
+
+let current=0;
+let answers={};
+let time=600;
+let interval=null;
+let finished=false;
+
+function startQuiz(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ showQuestion();
+ interval=setInterval(()=>{
+  time--;
+  let m=Math.floor(time/60);
+  let s=time%60;
+  document.getElementById("timer").innerText=
+  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  if(time<=0) submitQuiz();
+ },1000);
+}
+
+function showQuestion(){
+ let q=questions[current];
+ document.getElementById("qno").innerText=
+ "Question "+(current+1)+"/"+questions.length;
+
+ let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
+ q.s.forEach(x=>{
+  html+=`<div class="statement">${x}</div>`;
+ });
+ document.getElementById("question").innerHTML=html;
+
+ let opts="";
+ q.o.forEach((x,i)=>{
+  opts+=`<button class="option ${answers[current]===i?'selected':''}"
+  onclick="selectOption(${i})">
+  ${String.fromCharCode(65+i)}. ${x}
+  </button>`;
+ });
+ document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+ if(finished)return;
+ answers[current]=i;
+ showQuestion();
+}
+
+function next(){
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }
+}
+
+function prev(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitQuiz(){
+ if(finished)return;
+ if(!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+ finished=true;
+ clearInterval(interval);
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)score++;
+ });
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").innerText=
+ score+" / "+questions.length;
+ document.getElementById("summary").innerText=
+ "Correct: "+score+" | Wrong: "+
+ (Object.keys(answers).length-score)+
+ " | Unattempted: "+(questions.length-Object.keys(answers).length);
+
+ let html="";
+ questions.forEach((q,i)=>{
+  html+=`<div class="explanation">
+  <b>Q${i+1}. ${q.q}</b><br>
+  Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+  Correct Answer: <b>${q.o[q.a]}</b><br>
+  <b>Explanation:</b> ${q.e}
+  </div>`;
+ });
+ document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
