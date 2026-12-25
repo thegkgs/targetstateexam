@@ -1,0 +1,547 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | India GK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f8;
+ color:#172033;
+}
+.header{
+ background:linear-gradient(135deg,#101d3a,#087f8c);
+ color:white;
+ text-align:center;
+ padding:22px 12px;
+ border-radius:0 0 22px 22px;
+}
+.logo{
+ width:58px;height:58px;
+ border-radius:50%;
+ background:#ff9d28;
+ color:#10203b;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ font-size:21px;
+ margin:auto auto 8px;
+ border:3px solid white;
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0000000c;
+}
+.stats{
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ gap:5px;
+ font-size:12px;
+}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ background:#087f8c;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px;
+}
+button:disabled{opacity:.5}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{
+ font-size:16px;
+ font-weight:bold;
+ line-height:1.6;
+ margin:12px 0;
+}
+.statement{
+ background:#f3f6fa;
+ border-left:4px solid #087f8c;
+ padding:12px;
+ border-radius:7px;
+ line-height:1.7;
+ font-size:14px;
+ margin:10px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:12px;
+ margin:8px 0;
+ background:#f1f4f8;
+ color:#172033;
+ border:1px solid #dce3ec;
+ border-radius:8px;
+ font-weight:normal;
+}
+.option.selected{
+ background:#d7f3ef;
+ border:2px solid #087f8c;
+}
+.option.correct{
+ background:#d5f5df;
+ border:2px solid #22934a;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d33;
+}
+.topline{
+ display:flex;
+ justify-content:space-between;
+ font-weight:bold;
+ color:#087f8c;
+}
+#quiz,#result{display:none}
+.explanation{
+ background:#f5f7fa;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
+ line-height:1.6;
+ font-size:14px;
+}
+.footer{
+ text-align:center;
+ color:#64748b;
+ font-size:12px;
+ padding:20px;
+}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3> STATE EXAM </h3>
+ <p>UPSI | UPSSSC | UPPCO | A.H.C | STATE EXAMS</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+ <h3> STATE EXAM </h3>
+ <p>भारतीय इतिहास – कथन आधारित प्रश्न</p>
+ <div class="stats">
+  <div><b>20</b>Questions</div>
+  <div><b>10 Min</b>Time</div>
+  <div><b>+1</b>Correct</div>
+  <div><b>0</b>Negative</div>
+ </div>
+ <hr>
+ <p>• सभी प्रश्न Statement Based हैं।</p>
+ <p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+ <p>• अंतिम Submit के बाद उत्तर एवं व्याख्या मिलेगी।</p>
+ <center>
+ <button onclick="startQuiz()" class="orange">START SERIES</button>
+ </center>
+</div>
+
+<div id="quiz" class="card">
+ <div class="topline">
+  <span id="qno">Question 1/20</span>
+  <span id="timer">10:00</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="options"></div>
+ <div style="text-align:center;margin-top:15px">
+  <button class="light" onclick="prev()">Previous</button>
+  <button onclick="next()">Next</button>
+  <button class="orange" onclick="submitQuiz()">Submit</button>
+ </div>
+</div>
+
+<div id="result" class="card">
+ <h2>TEST RESULT</h2>
+ <h1 id="score"></h1>
+ <p id="summary"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATION</h3>
+ <div id="review"></div>
+ <center>
+ <button onclick="location.reload()" class="orange">RESTART SERIES</button>
+ </center>
+</div>
+
+</div>
+
+<div class="footer">
+ <b>TARGET STATE EXAM</b><br>
+ GK | GS | Current Affairs | Computer<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ Join Telegram Channel
+ </a><br><br>
+  CREATED BY - बागी
+ © 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const historyQuestions = [
+  // ================= प्राचीन इतिहास (1 - 7) =================
+  {
+    q:"सिंधु घाटी सभ्यता के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about the Indus Valley Civilization:",
+    s:[
+      "1. यह एक कांस्ययुगीन (Bronze Age) नगरीय सभ्यता थी।",
+      "2. लोथल से गोदीवाड़ा (Dockyard) के साक्ष्य मिले हैं।",
+      "3. यहाँ के लोग लोहे के नियमित उपयोग से पूर्णतः परिचित थे।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। सिंधु घाटी सभ्यता कांस्ययुगीन थी; लोहे का व्यापक प्रचलन उत्तर वैदिक काल में हुआ।"
+  },
+  {
+    q:"वैदिक काल के संदर्भ में निम्नलिखित कथनों पर विचार कीजिए:",
+    h:"Consider the following statements regarding the Vedic Period:",
+    s:[
+      "1. ऋग्वेद सबसे प्राचीन वेद है।",
+      "2. 'सत्यमेव जयते' मुंडकोपनिषद से लिया गया है।",
+      "3. सभा और समिति उत्तर वैदिक काल में पूरी तरह समाप्त हो गई थीं।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। सभा और समिति का महत्व कम अवश्य हुआ था, पर वे पूरी तरह समाप्त नहीं हुई थीं।"
+  },
+  {
+    q:"बौद्ध धर्म के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Buddhism:",
+    s:[
+      "1. गौतम बुद्ध ने अपना प्रथम उपदेश सारनाथ में दिया था।",
+      "2. चतुर्थ बौद्ध संगीति कनिष्क के शासनकाल में हुई थी।",
+      "3. त्रिपिटक जैन धर्म के प्रमुख ग्रंथ हैं।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। त्रिपिटक (सुत्त, विनय, अभिधम्म) बौद्ध धर्म से संबंधित हैं।"
+  },
+  {
+    q:"मौर्य साम्राज्य के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about the Mauryan Empire:",
+    s:[
+      "1. चंद्रगुप्त मौर्य के दरबार में मेगस्थनीज आया था।",
+      "2. 'अर्थशास्त्र' की रचना कौटिल्य ने की थी।",
+      "3. कलिंग युद्ध अशोक के राज्याभिषेक के दूसरे वर्ष में हुआ था।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। कलिंग युद्ध अशोक के राज्याभिषेक के आठवें वर्ष (लगभग 261 ईसा पूर्व) में हुआ था।"
+  },
+  {
+    q:"गुप्त काल के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about the Gupta Period:",
+    s:[
+      "1. समुद्रगुप्त को 'भारत का नेपोलियन' कहा जाता है।",
+      "2. फाह्यान चंद्रगुप्त द्वितीय के समय भारत आया था।",
+      "3. नालंदा विश्वविद्यालय की स्थापना गुप्त काल में नहीं हुई थी।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। नालंदा विश्वविद्यालय की स्थापना गुप्त शासक कुमारगुप्त प्रथम ने की थी।"
+  },
+  {
+    q:"जैन धर्म के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Jainism:",
+    s:[
+      "1. महावीर स्वामी जैन धर्म के 24वें तीर्थंकर थे।",
+      "2. सम्यक दर्शन, सम्यक ज्ञान और सम्यक चरित्र त्रिरत्न कहलाते हैं।",
+      "3. जैन धर्म पुनर्जन्म और कर्मवाद को अस्वीकार करता है।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। जैन धर्म कर्मवाद और पुनर्जन्म को मानता है।"
+  },
+  {
+    q:"संगम साहित्य के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Sangam Literature:",
+    s:[
+      "1. यह प्राचीन तमिल साहित्य से संबंधित है।",
+      "2. संगम युग का संबंध दक्षिण भारत के चेर, चोल और पांड्य राजवंशों से है।",
+      "3. 'शिलप्पादिकारम' संस्कृत का महाकाव्य है।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। 'शिलप्पादिकारम' तमिल भाषा का प्रसिद्ध महाकाव्य है।"
+  },
+
+  // ================= मध्यकालीन इतिहास (8 - 14) =================
+  {
+    q:"दिल्ली सल्तनत के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about the Delhi Sultanate:",
+    s:[
+      "1. कुतुबुद्दीन ऐबक ने गुलाम वंश की स्थापना की थी।",
+      "2. इल्तुतमिश ने 'इक्ता' व्यवस्था को सुदृढ़ किया।",
+      "3. दिल्ली सल्तनत की आधिकारिक भाषा मराठी थी।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। दिल्ली सल्तनत की आधिकारिक भाषा फ़ारसी थी।"
+  },
+  {
+    q:"अलाउद्दीन खिलजी के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Alauddin Khalji:",
+    s:[
+      "1. उसने बाजार नियंत्रण प्रणाली लागू की थी।",
+      "2. उसने घोड़ों को दागने (दाग) और सैनिकों का हुलिया लिखने की प्रथा शुरू की।",
+      "3. उसने जजिया कर को पूरी तरह समाप्त कर दिया था।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। अलाउद्दीन खिलजी ने सैन्य व आर्थिक सुधारों के लिए ये व्यवस्थाएँ लागू कीं।"
+  },
+  {
+    q:"विजयनगर साम्राज्य के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about the Vijayanagara Empire:",
+    s:[
+      "1. इसकी स्थापना हरिहर और बुक्का ने की थी।",
+      "2. कृष्णदेव राय तुलुव वंश के महान शासक थे।",
+      "3. 'अमुक्तमाल्यद' की रचना फ़ारसी भाषा में हुई थी।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। कृष्णदेव राय रचित 'अमुक्तमाल्यद' तेलुगु भाषा का ग्रंथ है।"
+  },
+  {
+    q:"भक्ति और सूफी आंदोलन के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Bhakti and Sufi movements:",
+    s:[
+      "1. कबीर निर्गुण भक्ति परंपरा के प्रमुख संत थे।",
+      "2. चिश्ती सिलसिला भारत में लोकप्रिय सूफी सिलसिला था।",
+      "3. रामानुजाचार्य अद्वैतवाद के प्रतिपादक थे।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। रामानुजाचार्य विशिष्टाद्वैतवाद से जुड़े थे, जबकि अद्वैतवाद से शंकराचार्य।"
+  },
+  {
+    q:"मुगल प्रशासन के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Mughal administration:",
+    s:[
+      "1. मनसबदारी व्यवस्था अकबर द्वारा शुरू की गई थी।",
+      "2. टोडरमल भू-राजस्व व्यवस्था (ज़ब्ती/दहसाला) से संबंधित थे।",
+      "3. 'आईन-ए-अकबरी' बाबर की आत्मकथा है।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। 'आईन-ए-अकबरी' अबुल फ़ज़ल ने लिखी थी; बाबर की आत्मकथा 'बाबरनामा' है।"
+  },
+  {
+    q:"शेरशाह सूरी के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Sher Shah Suri:",
+    s:[
+      "1. उसने ग्रांड ट्रंक रोड (सड़क-ए-आज़म) के पुनरुद्धार पर कार्य किया।",
+      "2. उसने 'रुपया' नामक चाँदी का सिक्का प्रचलित किया।",
+      "3. उसने 1526 ईस्वी में पानीपत का प्रथम युद्ध लड़ा था।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। पानीपत का प्रथम युद्ध 1526 में बाबर और इब्राहीम लोदी के बीच हुआ था।"
+  },
+  {
+    q:"मराठा साम्राज्य के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about the Maratha Empire:",
+    s:[
+      "1. छत्रपति शिवाजी महाराज का राज्याभिषेक 1674 में रायगढ़ में हुआ।",
+      "2. अष्टप्रधान मंडल शिवाजी के प्रशासन से जुड़ा था।",
+      "3. चौथ और सरदेशमुखी मुगलों द्वारा लगाए जाने वाले धार्मिक कर थे।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। चौथ और सरदेशमुखी मराठा साम्राज्य से जुड़े राजस्व/कर थे।"
+  },
+
+  // ================= आधुनिक इतिहास (15 - 20) =================
+  {
+    q:"1857 के विद्रोह के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about the Revolt of 1857:",
+    s:[
+      "1. इसका तात्कालिक कारण चर्बी वाले कारतूस थे।",
+      "2. मंगल पांडे का संबंध बैरकपुर छावनी से था।",
+      "3. इस विद्रोह के बाद भारत का शासन ईस्ट इंडिया कंपनी के पास ही रहा।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। 1858 के अधिनियम से शासन ब्रिटिश क्राउन के अधीन चला गया।"
+  },
+  {
+    q:"सामाजिक-धार्मिक सुधार आंदोलनों के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about socio-religious reform movements:",
+    s:[
+      "1. राजा राममोहन राय ने ब्रह्म समाज की स्थापना की।",
+      "2. स्वामी दयानंद सरस्वती ने आर्य समाज की स्थापना की।",
+      "3. सत्यशोधक समाज की स्थापना महात्मा गांधी ने की थी।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। सत्यशोधक समाज की स्थापना ज्योतिराव फुले ने 1873 में की थी।"
+  },
+  {
+    q:"भारतीय राष्ट्रीय कांग्रेस के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about the Indian National Congress:",
+    s:[
+      "1. इसकी स्थापना 1885 में ए.ओ. ह्यूम के प्रयासों से हुई।",
+      "2. प्रथम अधिवेशन की अध्यक्षता व्योमेश चंद्र बनर्जी ने की।",
+      "3. सूरत विभाजन (1907) में नरम दल और गरम दल का विलय हुआ था।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। सूरत अधिवेशन (1907) में कांग्रेस का विभाजन हुआ था।"
+  },
+  {
+    q:"स्वदेशी और बंगाल विभाजन के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements regarding the Partition of Bengal:",
+    s:[
+      "1. बंगाल विभाजन 1905 में लॉर्ड कर्जन के समय लागू हुआ।",
+      "2. इसके विरोध में स्वदेशी आंदोलन चलाया गया।",
+      "3. बंगाल विभाजन को 1911 में स्थायी रूप से लागू कर दिया गया।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। 1911 के दिल्ली दरबार में बंगाल विभाजन को रद्द कर दिया गया था।"
+  },
+  {
+    q:"गांधीजी के आंदोलनों के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Gandhian movements:",
+    s:[
+      "1. चंपारण सत्याग्रह (1917) नील किसानों से जुड़ा था।",
+      "2. असहयोग आंदोलन 1920 में प्रारंभ हुआ।",
+      "3. दांडी मार्च 1942 में भारत छोड़ो आंदोलन के दौरान हुआ था।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। दांडी मार्च (सविनय अवज्ञा आंदोलन) मार्च-अप्रैल 1930 में हुआ था।"
+  },
+  {
+    q:"संवैधानिक विकास और स्वतंत्रता के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about constitutional development and independence:",
+    s:[
+      "1. कैबिनेट मिशन योजना 1946 में भारत आई थी।",
+      "2. माउंटबेटन योजना के आधार पर भारतीय स्वतंत्रता अधिनियम, 1947 पारित हुआ।",
+      "3. भारत सरकार अधिनियम, 1935 ने प्रांतीय स्वायत्तता को समाप्त कर दिया था।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। भारत सरकार अधिनियम, 1935 ने प्रांतों में द्वैध शासन समाप्त कर प्रांतीय स्वायत्तता लागू की थी।"
+  }
+
+];
+
+let current=0;
+let answers={};
+let time=600;
+let interval=null;
+let finished=false;
+
+function startQuiz(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ showQuestion();
+ interval=setInterval(()=>{
+  time--;
+  let m=Math.floor(time/60);
+  let s=time%60;
+  document.getElementById("timer").innerText=
+  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  if(time<=0) submitQuiz();
+ },1000);
+}
+
+function showQuestion(){
+ let q=questions[current];
+ document.getElementById("qno").innerText=
+ "Question "+(current+1)+"/"+questions.length;
+
+ let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
+ q.s.forEach(x=>{
+  html+=`<div class="statement">${x}</div>`;
+ });
+ document.getElementById("question").innerHTML=html;
+
+ let opts="";
+ q.o.forEach((x,i)=>{
+  opts+=`<button class="option ${answers[current]===i?'selected':''}"
+  onclick="selectOption(${i})">
+  ${String.fromCharCode(65+i)}. ${x}
+  </button>`;
+ });
+ document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+ if(finished)return;
+ answers[current]=i;
+ showQuestion();
+}
+
+function next(){
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }
+}
+
+function prev(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitQuiz(){
+ if(finished)return;
+ if(!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+ finished=true;
+ clearInterval(interval);
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)score++;
+ });
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").innerText=
+ score+" / "+questions.length;
+ document.getElementById("summary").innerText=
+ "Correct: "+score+" | Wrong: "+
+ (Object.keys(answers).length-score)+
+ " | Unattempted: "+(questions.length-Object.keys(answers).length);
+
+ let html="";
+ questions.forEach((q,i)=>{
+  html+=`<div class="explanation">
+  <b>Q${i+1}. ${q.q}</b><br>
+  Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+  Correct Answer: <b>${q.o[q.a]}</b><br>
+  <b>Explanation:</b> ${q.e}
+  </div>`;
+ });
+ document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
