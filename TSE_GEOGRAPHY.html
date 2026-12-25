@@ -1,0 +1,544 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | India GK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f8;
+ color:#172033;
+}
+.header{
+ background:linear-gradient(135deg,#101d3a,#087f8c);
+ color:white;
+ text-align:center;
+ padding:22px 12px;
+ border-radius:0 0 22px 22px;
+}
+.logo{
+ width:58px;height:58px;
+ border-radius:50%;
+ background:#ff9d28;
+ color:#10203b;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ font-size:21px;
+ margin:auto auto 8px;
+ border:3px solid white;
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0000000c;
+}
+.stats{
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ gap:5px;
+ font-size:12px;
+}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ background:#087f8c;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px;
+}
+button:disabled{opacity:.5}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{
+ font-size:16px;
+ font-weight:bold;
+ line-height:1.6;
+ margin:12px 0;
+}
+.statement{
+ background:#f3f6fa;
+ border-left:4px solid #087f8c;
+ padding:12px;
+ border-radius:7px;
+ line-height:1.7;
+ font-size:14px;
+ margin:10px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:12px;
+ margin:8px 0;
+ background:#f1f4f8;
+ color:#172033;
+ border:1px solid #dce3ec;
+ border-radius:8px;
+ font-weight:normal;
+}
+.option.selected{
+ background:#d7f3ef;
+ border:2px solid #087f8c;
+}
+.option.correct{
+ background:#d5f5df;
+ border:2px solid #22934a;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d33;
+}
+.topline{
+ display:flex;
+ justify-content:space-between;
+ font-weight:bold;
+ color:#087f8c;
+}
+#quiz,#result{display:none}
+.explanation{
+ background:#f5f7fa;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
+ line-height:1.6;
+ font-size:14px;
+}
+.footer{
+ text-align:center;
+ color:#64748b;
+ font-size:12px;
+ padding:20px;
+}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3> STATE EXAM </h3>
+ <p>UPSI | UPSSSC | UPPCO | A.H.C | STATE EXAMS</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+ <h3> STATE EXAM </h3>
+ <p>भारतीय भूगोल – कथन आधारित प्रश्न</p>
+ <div class="stats">
+  <div><b>20</b>Questions</div>
+  <div><b>10 Min</b>Time</div>
+  <div><b>+1</b>Correct</div>
+  <div><b>0</b>Negative</div>
+ </div>
+ <hr>
+ <p>• सभी प्रश्न Statement Based हैं।</p>
+ <p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+ <p>• अंतिम Submit के बाद उत्तर एवं व्याख्या मिलेगी।</p>
+ <center>
+ <button onclick="startQuiz()" class="orange">START SERIES</button>
+ </center>
+</div>
+
+<div id="quiz" class="card">
+ <div class="topline">
+  <span id="qno">Question 1/20</span>
+  <span id="timer">10:00</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="options"></div>
+ <div style="text-align:center;margin-top:15px">
+  <button class="light" onclick="prev()">Previous</button>
+  <button onclick="next()">Next</button>
+  <button class="orange" onclick="submitQuiz()">Submit</button>
+ </div>
+</div>
+
+<div id="result" class="card">
+ <h2>TEST RESULT</h2>
+ <h1 id="score"></h1>
+ <p id="summary"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATION</h3>
+ <div id="review"></div>
+ <center>
+ <button onclick="location.reload()" class="orange">RESTART SERIES</button>
+ </center>
+</div>
+
+</div>
+
+<div class="footer">
+ <b>TARGET STATE EXAM</b><br>
+ GK | GS | Current Affairs | Computer<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ Join Telegram Channel
+ </a><br><br>
+  CREATED BY - बागी
+ © 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+   // ================= भारत का भूगोल (1 - 12) =================
+   {
+    q:"भारत की स्थिति और विस्तार के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements regarding India's location and extent:",
+    s:[
+      "1. भारत पूरी तरह उत्तरी और पूर्वी गोलार्ध में स्थित है।",
+      "2. कर्क रेखा भारत के 8 राज्यों से होकर गुजरती है।",
+      "3. भारत की मुख्य भूमि का दक्षिणतम बिंदु इंदिरा पॉइंट है।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। इंदिरा पॉइंट अंडमान-निकोबार में है; मुख्य भूमि का दक्षिणतम बिंदु कन्याकुमारी (केप कोमोरिन) है।"
+  },
+  {
+    q:"हिमालय पर्वत श्रृंखला के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about the Himalayan mountain range:",
+    s:[
+      "1. यह एक नवीन वलित पर्वत (Young Fold Mountain) है।",
+      "2. माउंट एवरेस्ट को नेपाल में 'सागरमाथा' कहा जाता है।",
+      "3. शिवालिक हिमालय की सबसे उत्तरी और प्राचीनतम श्रेणी है।"
+    ],
+    o:["केवल 1 और 3","केवल 1 और 2","केवल 2 और 3","सभी सही"],
+    a:1,
+    e:"कथन 1 और 2 सही हैं। शिवालिक हिमालय की सबसे दक्षिणी और नवीनतम श्रेणी है।"
+  },
+  {
+    q:"प्रायद्वीपीय पठार के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about the Peninsular Plateau:",
+    s:[
+      "1. यह गोंडवानालैंड के टूटने से बना प्राचीन भूभाग है।",
+      "2. दक्कन का पठार मुख्यतः बेसाल्ट लावा से निर्मित है।",
+      "3. अरावली एक नवीन ज्वालामुखीय पर्वत है।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","सभी सही","केवल 1 और 3"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। अरावली विश्व की सबसे प्राचीन अवशिष्ट/वलित पर्वत श्रेणियों में से एक है।"
+  },
+  {
+    q:"गंगा नदी तंत्र के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements regarding the Ganga river system:",
+    s:[
+      "1. भागीरथी और अलकनंदा के संगम से गंगा बनती है।",
+      "2. यमुना गंगा की सबसे बड़ी सहायक नदी है।",
+      "3. सुंदरबन डेल्टा गंगा और सतलुज नदियों के संगम पर बनता है।"
+    ],
+    o:["केवल 2 और 3","केवल 1 और 3","केवल 1 और 2","सभी सही"],
+    a:2,
+    e:"कथन 1 और 2 सही हैं। सुंदरबन डेल्टा गंगा और ब्रह्मपुत्र नदियों के संगम पर बनता है।"
+  },
+  {
+    q:"प्रायद्वीपीय नदियों के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Peninsular rivers:",
+    s:[
+      "1. नर्मदा और ताप्ती पश्चिम की ओर बहकर अरब सागर में गिरती हैं।",
+      "2. गोदावरी को 'दक्षिण गंगा' या 'वृद्ध गंगा' कहा जाता है।",
+      "3. कावेरी नदी केवल दक्षिण-पश्चिम मानसून से जल प्राप्त करती है।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। कावेरी को दक्षिण-पश्चिम और उत्तर-पूर्वी दोनों मानसूनों से वर्षा मिलती है।"
+  },
+  {
+    q:"भारत की जलवायु और मानसून के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements regarding India's climate and monsoon:",
+    s:[
+      "1. भारत की जलवायु उष्णकटिबंधीय मानसूनी प्रकार की है।",
+      "2. तमिलनाडु तट पर मुख्य वर्षा लौटते मानसून (उत्तर-पूर्वी मानसून) से होती है।",
+      "3. पश्चिमी विक्षोभ का भारत में कोई प्रभाव नहीं पड़ता।"
+    ],
+    o:["केवल 2 और 3","केवल 1 और 2","केवल 1 और 3","सभी सही"],
+    a:1,
+    e:"कथन 1 और 2 सही हैं। पश्चिमी विक्षोभ उत्तर-पश्चिम भारत में शीतकालीन वर्षा के लिए जिम्मेदार हैं।"
+  },
+  {
+    q:"भारत की मिट्टियों के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Indian soils:",
+    s:[
+      "1. काली मिट्टी (रेगुर) कपास की खेती के लिए उपयुक्त मानी जाती है।",
+      "2. जलोढ़ मिट्टी भारत के सबसे बड़े क्षेत्रफल पर पाई जाती है।",
+      "3. लैटेराइट मिट्टी में नाइट्रोजन और ह्यूमस की प्रचुरता होती है।"
+    ],
+    o:["केवल 1 और 3","केवल 2 और 3","केवल 1 और 2","सभी सही"],
+    a:2,
+    e:"कथन 1 और 2 सही हैं। लैटेराइट मिट्टी में सामान्यतः नाइट्रोजन, पोटाश और ह्यूमस की कमी होती है।"
+  },
+  {
+    q:"भारतीय वनस्पति और वनों के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Indian vegetation and forests:",
+    s:[
+      "1. भारत में उष्णकटिबंधीय पर्णपाती (मानसूनी) वन सबसे अधिक क्षेत्र में हैं।",
+      "2. मैंग्रोव वन खारे पानी वाले तटीय क्षेत्रों में पाए जाते हैं।",
+      "3. शंकुधारी वन केवल प्रायद्वीपीय पठार के शुष्क भागों में मिलते हैं।"
+    ],
+    o:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। शंकुधारी/पर्वतीय वन मुख्यतः हिमालयी क्षेत्रों में पाए जाते हैं।"
+  },
+  {
+    q:"भारत के खनिज संसाधनों के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements regarding India's mineral resources:",
+    s:[
+      "1. छोटानागपुर पठार को भारत का 'रूर प्रदेश' कहा जाता है।",
+      "2. बॉक्साइट एल्युमिनियम का प्रमुख अयस्क है।",
+      "3. भारत में कोयले का सर्वाधिक भंडार गोंडवाना क्रम की चट्टानों में नहीं है।"
+    ],
+    o:["केवल 1 और 3","केवल 1 और 2","केवल 2 और 3","सभी सही"],
+    a:1,
+    e:"कथन 1 और 2 सही हैं। भारत के लगभग 95% से अधिक कोयला भंडार गोंडवाना क्रम की चट्टानों में मिलते हैं।"
+  },
+  {
+    q:"भारतीय कृषि के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Indian agriculture:",
+    s:[
+      "1. रबी की फसलें अक्टूबर-नवंबर में बोई जाती हैं।",
+      "2. खरीफ की फसलों में धान, मक्का और कपास शामिल हैं।",
+      "3. जायद फसलें मानसून के चरम महीनों में उगाई जाती हैं।"
+    ],
+    o:["केवल 2 और 3","केवल 1 और 3","केवल 1 और 2","सभी सही"],
+    a:2,
+    e:"कथन 1 और 2 सही हैं। जायद फसलें (जैसे तरबूज, खीरा) रबी और खरीफ के बीच ग्रीष्म ऋतु में उगाई जाती हैं।"
+  },
+  {
+    q:"भारत के राष्ट्रीय उद्यान और जैवमंडल आरक्षित क्षेत्रों के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about National Parks and Biosphere Reserves:",
+    s:[
+      "1. काजीरंगा राष्ट्रीय उद्यान एक सींग वाले गैंडे के लिए प्रसिद्ध है।",
+      "2. नंदा देवी जैवमंडल आरक्षित क्षेत्र उत्तराखंड में स्थित है।",
+      "3. गिर राष्ट्रीय उद्यान राजस्थान में स्थित है।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। गिर राष्ट्रीय उद्यान गुजरात में एशियाई शेरों के लिए प्रसिद्ध है।"
+  },
+  {
+    q:"भारत के जलप्रपात और झीलों के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements regarding waterfalls and lakes in India:",
+    s:[
+      "1. चिल्का झील भारत की सबसे बड़ी खारे पानी की लैगून झील है।",
+      "2. वुलर झील जम्मू-कश्मीर में स्थित मीठे पानी की झील है।",
+      "3. सांभर झील केरल में स्थित है।"
+    ],
+    o:["केवल 2 और 3","केवल 1 और 2","केवल 1 और 3","सभी सही"],
+    a:1,
+    e:"कथन 1 और 2 सही हैं। सांभर झील राजस्थान में स्थित है।"
+  },
+
+  // ================= विश्व का भूगोल (13 - 20) =================
+  {
+    q:"पृथ्वी की गतियों के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Earth's motions:",
+    s:[
+      "1. घूर्णन (Rotation) से दिन और रात बनते हैं।",
+      "2. परिक्रमण (Revolution) और अक्षीय झुकाव से ऋतु परिवर्तन होता है।",
+      "3. पृथ्वी अपने अक्ष पर लंबवत (0°) झुकी हुई है।"
+    ],
+    o:["केवल 1 और 3","केवल 2 और 3","केवल 1 और 2","सभी सही"],
+    a:2,
+    e:"कथन 1 और 2 सही हैं। पृथ्वी अपने अक्षीय तल से लगभग 66.5° और लंब से लगभग 23.5° झुकी है।"
+  },
+  {
+    q:"अक्षांश और देशांतर रेखाओं के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements regarding latitudes and longitudes:",
+    s:[
+      "1. 0° अक्षांश को भूमध्य रेखा (Equator) कहते हैं।",
+      "2. 180° देशांतर को अंतर्राष्ट्रीय तिथि रेखा (IDL) के रूप में जाना जाता है।",
+      "3. प्रत्येक 1° देशांतर के अंतर पर समय में 12 मिनट का अंतर होता है।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। 1° देशांतर के अंतर पर समय में 4 मिनट (15° = 1 घंटा) का अंतर होता है।"
+  },
+  {
+    q:"पृथ्वी की आंतरिक संरचना के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about Earth's interior structure:",
+    s:[
+      "1. भूपर्पटी (Crust) सबसे बाहरी परत है।",
+      "2. क्रोड (Core) मुख्यतः निकल और लोहे (NiFe) से बना माना जाता है।",
+      "3. मेंटल का आयतन पृथ्वी के कुल आयतन का 1% से भी कम है।"
+    ],
+    o:["केवल 2 और 3","केवल 1 और 2","केवल 1 और 3","सभी सही"],
+    a:1,
+    e:"कथन 1 और 2 सही हैं। मेंटल पृथ्वी के आयतन का लगभग 84% हिस्सा घेरता है।"
+  },
+  {
+    q:"वायुमंडल की परतों के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about atmospheric layers:",
+    s:[
+      "1. क्षोभमंडल (Troposphere) में सभी मौसमी घटनाएँ होती हैं।",
+      "2. ओजोन परत मुख्यतः समतापमंडल (Stratosphere) में पाई जाती है।",
+      "3. आयनमंडल (Ionosphere) रेडियो तरंगों के परावर्तन से जुड़ा है।"
+    ],
+    o:["केवल 1 और 3","केवल 2 और 3","केवल 1 और 2","सभी सही"],
+    a:3,
+    e:"तीनों कथन सही हैं। क्षोभमंडल, समतापमंडल और आयनमंडल क्रमशः मौसम, ओजोन और संचार से जुड़े हैं।"
+  },
+  {
+    q:"महासागरीय धाराओं के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about ocean currents:",
+    s:[
+      "1. गल्फ स्ट्रीम अटलांटिक महासागर की एक गर्म धारा है।",
+      "2. लैब्राडोर धारा एक ठंडी महासागरीय धारा है।",
+      "3. महासागरीय धाराएँ केवल गुरुत्वाकर्षण बल से उत्पन्न होती हैं।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। धाराओं में पवन, कोरिओलिस बल, तापमान और लवणता की भी भूमिका होती है।"
+  },
+  {
+    q:"विश्व की प्रमुख जलडमरूमध्यों (Straits) के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about major straits of the world:",
+    s:[
+      "1. जिब्राल्टर जलडमरूमध्य अटलांटिक महासागर और भूमध्य सागर को जोड़ता है।",
+      "2. बेरिंग जलडमरूमध्य एशिया और उत्तरी अमेरिका को अलग करता है।",
+      "3. पाक जलडमरूमध्य भारत और मालदीव के बीच स्थित है।"
+    ],
+    o:["केवल 2 और 3","केवल 1 और 2","केवल 1 और 3","सभी सही"],
+    a:1,
+    e:"कथन 1 और 2 सही हैं। पाक जलडमरूमध्य भारत और श्रीलंका के बीच स्थित है।"
+  },
+  {
+    q:"विश्व के घास के मैदानों के संबंध में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements about world grasslands:",
+    s:[
+      "1. प्रेयरी (Prairies) उत्तरी अमेरिका के शीतोष्ण घास के मैदान हैं।",
+      "2. पंपास (Pampas) दक्षिण अमेरिका (अर्जेंटीना आदि) से जुड़े हैं।",
+      "3. सवाना (Savanna) मुख्यतः ध्रुवीय टुंड्रा क्षेत्र में पाए जाते हैं।"
+    ],
+    o:["केवल 1 और 3","केवल 2 और 3","केवल 1 और 2","सभी सही"],
+    a:2,
+    e:"कथन 1 और 2 सही हैं। सवाना उष्णकटिबंधीय घास के मैदान हैं।"
+  },
+  {
+    q:"ज्वालामुखी और भूकंप के संदर्भ में कथनों पर विचार कीजिए:",
+    h:"Consider the following statements regarding volcanoes and earthquakes:",
+    s:[
+      "1. प्रशांत महासागर के चारों ओर 'रिंग ऑफ फायर' (Ring of Fire) पाया जाता है।",
+      "2. सिस्मोग्राफ से भूकंपीय तरंगों का अभिलेखन किया जाता है।",
+      "3. रिक्टर स्केल केवल ज्वालामुखी के लावा का तापमान मापता है।"
+    ],
+    o:["केवल 1 और 2","केवल 1 और 3","केवल 2 और 3","सभी सही"],
+    a:0,
+    e:"कथन 1 और 2 सही हैं। रिक्टर स्केल भूकंप की तीव्रता/परिमाण मापने से संबंधित है।"
+  }
+];
+
+let current=0;
+let answers={};
+let time=600;
+let interval=null;
+let finished=false;
+
+function startQuiz(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ showQuestion();
+ interval=setInterval(()=>{
+  time--;
+  let m=Math.floor(time/60);
+  let s=time%60;
+  document.getElementById("timer").innerText=
+  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  if(time<=0) submitQuiz();
+ },1000);
+}
+
+function showQuestion(){
+ let q=questions[current];
+ document.getElementById("qno").innerText=
+ "Question "+(current+1)+"/"+questions.length;
+
+ let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
+ q.s.forEach(x=>{
+  html+=`<div class="statement">${x}</div>`;
+ });
+ document.getElementById("question").innerHTML=html;
+
+ let opts="";
+ q.o.forEach((x,i)=>{
+  opts+=`<button class="option ${answers[current]===i?'selected':''}"
+  onclick="selectOption(${i})">
+  ${String.fromCharCode(65+i)}. ${x}
+  </button>`;
+ });
+ document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+ if(finished)return;
+ answers[current]=i;
+ showQuestion();
+}
+
+function next(){
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }
+}
+
+function prev(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitQuiz(){
+ if(finished)return;
+ if(!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+ finished=true;
+ clearInterval(interval);
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)score++;
+ });
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").innerText=
+ score+" / "+questions.length;
+ document.getElementById("summary").innerText=
+ "Correct: "+score+" | Wrong: "+
+ (Object.keys(answers).length-score)+
+ " | Unattempted: "+(questions.length-Object.keys(answers).length);
+
+ let html="";
+ questions.forEach((q,i)=>{
+  html+=`<div class="explanation">
+  <b>Q${i+1}. ${q.q}</b><br>
+  Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+  Correct Answer: <b>${q.o[q.a]}</b><br>
+  <b>Explanation:</b> ${q.e}
+  </div>`;
+ });
+ document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
