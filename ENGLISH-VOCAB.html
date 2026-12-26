@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | India GK</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f8;
+ color:#172033;
+}
+.header{
+ background:linear-gradient(135deg,#101d3a,#087f8c);
+ color:white;
+ text-align:center;
+ padding:22px 12px;
+ border-radius:0 0 22px 22px;
+}
+.logo{
+ width:58px;height:58px;
+ border-radius:50%;
+ background:#ff9d28;
+ color:#10203b;
+ display:grid;
+ place-items:center;
+ font-weight:bold;
+ font-size:21px;
+ margin:auto auto 8px;
+ border:3px solid white;
+}
+.header h2{margin:5px;font-size:23px}
+.header p{margin:7px;font-size:12px;letter-spacing:1px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.card{
+ background:white;
+ padding:17px;
+ border-radius:14px;
+ margin-bottom:15px;
+ box-shadow:0 3px 12px #0000000c;
+}
+.stats{
+ display:flex;
+ justify-content:space-around;
+ text-align:center;
+ gap:5px;
+ font-size:12px;
+}
+.stats b{display:block;color:#087f8c;font-size:17px}
+button{
+ border:0;
+ padding:12px 17px;
+ border-radius:8px;
+ background:#087f8c;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+ margin:4px;
+}
+button:disabled{opacity:.5}
+.orange{background:#f28b20}
+.light{background:#e7edf4;color:#172033}
+.question{
+ font-size:16px;
+ font-weight:bold;
+ line-height:1.6;
+ margin:12px 0;
+}
+.statement{
+ background:#f3f6fa;
+ border-left:4px solid #087f8c;
+ padding:12px;
+ border-radius:7px;
+ line-height:1.7;
+ font-size:14px;
+ margin:10px 0;
+}
+.option{
+ display:block;
+ width:100%;
+ text-align:left;
+ padding:12px;
+ margin:8px 0;
+ background:#f1f4f8;
+ color:#172033;
+ border:1px solid #dce3ec;
+ border-radius:8px;
+ font-weight:normal;
+}
+.option.selected{
+ background:#d7f3ef;
+ border:2px solid #087f8c;
+}
+.option.correct{
+ background:#d5f5df;
+ border:2px solid #22934a;
+}
+.option.wrong{
+ background:#ffe0e0;
+ border:2px solid #d33;
+}
+.topline{
+ display:flex;
+ justify-content:space-between;
+ font-weight:bold;
+ color:#087f8c;
+}
+#quiz,#result{display:none}
+.explanation{
+ background:#f5f7fa;
+ padding:12px;
+ border-radius:8px;
+ margin:10px 0;
+ line-height:1.6;
+ font-size:14px;
+}
+.footer{
+ text-align:center;
+ color:#64748b;
+ font-size:12px;
+ padding:20px;
+}
+.footer a{color:#087f8c;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<div class="header">
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3> ENGLISH VOCAB </h3>
+ <p>UPSI | UPSSSC | UPPCO | A.H.C | STATE EXAMS</p>
+</div>
+
+<div class="container">
+
+<div class="card" id="intro">
+ <h3> A.H.C </h3>
+ <p>ENGLISH VOCAB – कथन आधारित प्रश्न</p>
+ <div class="stats">
+  <div><b>20</b>Questions</div>
+  <div><b>10 Min</b>Time</div>
+  <div><b>+1</b>Correct</div>
+  <div><b>0</b>Negative</div>
+ </div>
+ <hr>
+ <p>• सभी प्रश्न Statement Based हैं।</p>
+ <p>• प्रत्येक प्रश्न में चार विकल्प हैं।</p>
+ <p>• अंतिम Submit के बाद उत्तर एवं व्याख्या मिलेगी।</p>
+ <center>
+ <button onclick="startQuiz()" class="orange">START SERIES</button>
+ </center>
+</div>
+
+<div id="quiz" class="card">
+ <div class="topline">
+  <span id="qno">Question 1/20</span>
+  <span id="timer">10:00</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="options"></div>
+ <div style="text-align:center;margin-top:15px">
+  <button class="light" onclick="prev()">Previous</button>
+  <button onclick="next()">Next</button>
+  <button class="orange" onclick="submitQuiz()">Submit</button>
+ </div>
+</div>
+
+<div id="result" class="card">
+ <h2>TEST RESULT</h2>
+ <h1 id="score"></h1>
+ <p id="summary"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATION</h3>
+ <div id="review"></div>
+ <center>
+ <button onclick="location.reload()" class="orange">RESTART SERIES</button>
+ </center>
+</div>
+
+</div>
+
+<div class="footer">
+ <b>TARGET STATE EXAM</b><br>
+ GK | GS | Current Affairs | Computer<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ Join Telegram Channel
+ </a><br><br>
+ © 2026 TARGET STATE EXAM
+</div>
+
+<script>
+const questions=[
+
+  {
+    q: "'Abundant' का सही पर्यायवाची (Synonym) क्या है?",
+    h: "What is the correct synonym of 'Abundant'?",
+    o: ["Plentiful", "Scarce", "Rare", "Meager"],
+    a: 0,
+    e: "'Abundant' का अर्थ प्रचुर होता है; इसका सही पर्यायवाची 'Plentiful' है।"
+  },
+  {
+    q: "'Benevolent' का सही पर्यायवाची (Synonym) चुनिए:",
+    h: "Choose the correct synonym of 'Benevolent':",
+    o: ["Cruel", "Kind", "Selfish", "Harsh"],
+    a: 1,
+    e: "'Benevolent' (दयालु/परोपकारी) का सही पर्यायवाची 'Kind' है।"
+  },
+  {
+    q: "'Candid' का निकटतम अर्थ (Synonym) क्या है?",
+    h: "What is the closest synonym of 'Candid'?",
+    o: ["Deceptive", "Frank", "Vague", "Shy"],
+    a: 1,
+    e: "'Candid' का अर्थ स्पष्टवादी या निष्कपट होता है; सही विकल्प 'Frank' है।"
+  },
+  {
+    q: "'Diligent' का सही पर्यायवाची (Synonym) क्या है?",
+    h: "What is the correct synonym of 'Diligent'?",
+    o: ["Lazy", "Industrious", "Careless", "Idler"],
+    a: 1,
+    e: "'Diligent' (परिश्रमी) का पर्यायवाची 'Industrious' है।"
+  },
+  {
+    q: "'Ephemeral' का सही पर्यायवाची (Synonym) कौन-सा है?",
+    h: "Which one is the correct synonym of 'Ephemeral'?",
+    o: ["Eternal", "Permanent", "Transient", "Lasting"],
+    a: 2,
+    e: "'Ephemeral' का अर्थ क्षणभंगुर होता है; इसका पर्यायवाची 'Transient' है।"
+  },
+  {
+    q: "'Frugal' का सही पर्यायवाची (Synonym) क्या है?",
+    h: "What is the correct synonym of 'Frugal'?",
+    o: ["Extravagant", "Economical", "Wasteful", "Lavish"],
+    a: 1,
+    e: "'Frugal' (मितव्ययी) का पर्यायवाची 'Economical' है।"
+  },
+  {
+    q: "'Gregarious' का सही पर्यायवाची (Synonym) चुनिए:",
+    h: "Choose the correct synonym of 'Gregarious':",
+    o: ["Sociable", "Solitary", "Reserved", "Hostile"],
+    a: 0,
+    e: "'Gregarious' (मिलनसार/सामाजिक) का सही पर्यायवाची 'Sociable' है।"
+  },
+  {
+    q: "'Illuminate' का सही पर्यायवाची (Synonym) क्या है?",
+    h: "What is the correct synonym of 'Illuminate'?",
+    o: ["Darken", "Obscure", "Enlighten", "Hide"],
+    a: 2,
+    e: "'Illuminate' (प्रकाशित करना/स्पष्ट करना) का पर्यायवाची 'Enlighten' है।"
+  },
+  {
+    q: "'Jubilant' का सही पर्यायवाची (Synonym) क्या है?",
+    h: "What is the correct synonym of 'Jubilant'?",
+    o: ["Mournful", "Overjoyed", "Anxious", "Gloomy"],
+    a: 1,
+    e: "'Jubilant' (अत्यंत प्रसन्न) का सही पर्यायवाची 'Overjoyed' है।"
+  },
+  {
+    q: "'Lucid' का सही पर्यायवाची (Synonym) कौन-सा है?",
+    h: "Which one is the correct synonym of 'Lucid'?",
+    o: ["Confusing", "Ambiguous", "Clear", "Murky"],
+    a: 2,
+    e: "'Lucid' (स्पष्ट/सुबोध) का सही पर्यायवाची 'Clear' है।"
+  },
+  {
+    q: "'Ancient' का सही विलोम (Antonym) क्या है?",
+    h: "What is the correct antonym of 'Ancient'?",
+    o: ["Old", "Modern", "Historic", "Aged"],
+    a: 1,
+    e: "'Ancient' (प्राचीन) का सही विलोम 'Modern' (आधुनिक) है।"
+  },
+  {
+    q: "'Brave' का सही विलोम (Antonym) चुनिए:",
+    h: "Choose the correct antonym of 'Brave':",
+    o: ["Bold", "Courageous", "Cowardly", "Fearless"],
+    a: 2,
+    e: "'Brave' (साहसी) का सही विलोम 'Cowardly' (कायर) है।"
+  },
+  {
+    q: "'Construct' का सही विलोम (Antonym) क्या है?",
+    h: "What is the correct antonym of 'Construct'?",
+    o: ["Build", "Create", "Demolish", "Assemble"],
+    a: 2,
+    e: "'Construct' (निर्माण करना) का विलोम 'Demolish' (नष्ट करना) है।"
+  },
+  {
+    q: "'Expand' का सही विलोम (Antonym) क्या है?",
+    h: "What is the correct antonym of 'Expand'?",
+    o: ["Extend", "Contract", "Inflate", "Broaden"],
+    a: 1,
+    e: "'Expand' (फैलाना) का विलोम 'Contract' (सिकोड़ना) है।"
+  },
+  {
+    q: "'Generous' का सही विलोम (Antonym) कौन-सा है?",
+    h: "Which one is the correct antonym of 'Generous'?",
+    o: ["Liberal", "Charitable", "Stingy", "Noble"],
+    a: 2,
+    e: "'Generous' (उदार) का विलोम 'Stingy' (कंजूस) है।"
+  },
+  {
+    q: "'Hostile' का सही विलोम (Antonym) क्या है?",
+    h: "What is the correct antonym of 'Hostile'?",
+    o: ["Aggressive", "Friendly", "Bitter", "Antagonistic"],
+    a: 1,
+    e: "'Hostile' (शत्रुतापूर्ण) का विलोम 'Friendly' (मैत्रीपूर्ण) है।"
+  },
+  {
+    q: "'Optimistic' का सही विलोम (Antonym) चुनिए:",
+    h: "Choose the correct antonym of 'Optimistic':",
+    o: ["Hopeful", "Positive", "Pessimistic", "Confident"],
+    a: 2,
+    e: "'Optimistic' (आशावादी) का विलोम 'Pessimistic' (निराशावादी) है।"
+  },
+  {
+    q: "'Scarce' का सही विलोम (Antonym) क्या है?",
+    h: "What is the correct antonym of 'Scarce'?",
+    o: ["Limited", "Deficient", "Abundant", "Sparse"],
+    a: 2,
+    e: "'Scarce' (दुर्लभ/कम) का विलोम 'Abundant' (प्रचुर) है।"
+  },
+  {
+    q: "'Transparent' का सही विलोम (Antonym) क्या है?",
+    h: "What is the correct antonym of 'Transparent'?",
+    o: ["Clear", "Opaque", "Translucent", "Limpid"],
+    a: 1,
+    e: "'Transparent' (पारदर्शी) का विलोम 'Opaque' (अपारदर्शी) है।"
+  },
+  {
+    q: "'Victory' का सही विलोम (Antonym) कौन-सा है?",
+    h: "Which one is the correct antonym of 'Victory'?",
+    o: ["Triumph", "Success", "Defeat", "Conquest"],
+    a: 2,
+    e: "'Victory' (विजय) का विलोम 'Defeat' (पराजय) है।"
+  }
+];
+
+let current=0;
+let answers={};
+let time=600;
+let interval=null;
+let finished=false;
+
+function startQuiz(){
+ document.getElementById("intro").style.display="none";
+ document.getElementById("quiz").style.display="block";
+ showQuestion();
+ interval=setInterval(()=>{
+  time--;
+  let m=Math.floor(time/60);
+  let s=time%60;
+  document.getElementById("timer").innerText=
+  String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+  if(time<=0) submitQuiz();
+ },1000);
+}
+
+function showQuestion(){
+ let q=questions[current];
+ document.getElementById("qno").innerText=
+ "Question "+(current+1)+"/"+questions.length;
+
+ let html=`<div class="question">${q.q}<br><small>${q.h}</small></div>`;
+ q.s.forEach(x=>{
+  html+=`<div class="statement">${x}</div>`;
+ });
+ document.getElementById("question").innerHTML=html;
+
+ let opts="";
+ q.o.forEach((x,i)=>{
+  opts+=`<button class="option ${answers[current]===i?'selected':''}"
+  onclick="selectOption(${i})">
+  ${String.fromCharCode(65+i)}. ${x}
+  </button>`;
+ });
+ document.getElementById("options").innerHTML=opts;
+}
+
+function selectOption(i){
+ if(finished)return;
+ answers[current]=i;
+ showQuestion();
+}
+
+function next(){
+ if(current<questions.length-1){
+  current++;
+  showQuestion();
+ }
+}
+
+function prev(){
+ if(current>0){
+  current--;
+  showQuestion();
+ }
+}
+
+function submitQuiz(){
+ if(finished)return;
+ if(!confirm("क्या आप टेस्ट Submit करना चाहते हैं?"))return;
+ finished=true;
+ clearInterval(interval);
+
+ let score=0;
+ questions.forEach((q,i)=>{
+  if(answers[i]===q.a)score++;
+ });
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+ document.getElementById("score").innerText=
+ score+" / "+questions.length;
+ document.getElementById("summary").innerText=
+ "Correct: "+score+" | Wrong: "+
+ (Object.keys(answers).length-score)+
+ " | Unattempted: "+(questions.length-Object.keys(answers).length);
+
+ let html="";
+ questions.forEach((q,i)=>{
+  html+=`<div class="explanation">
+  <b>Q${i+1}. ${q.q}</b><br>
+  Your Answer: ${answers[i]===undefined?"Not Attempted":q.o[answers[i]]}<br>
+  Correct Answer: <b>${q.o[q.a]}</b><br>
+  <b>Explanation:</b> ${q.e}
+  </div>`;
+ });
+ document.getElementById("review").innerHTML=html;
+}
+</script>
+</body>
+</html>
