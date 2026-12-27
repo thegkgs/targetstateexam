@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Computer Mock Test | TARGET STATE EXAM</title>
+
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#edf2f8;color:#17243b;font-family:Arial}
+header{background:linear-gradient(120deg,#07152e,#174b85,#078b91);color:white;text-align:center;padding:25px 12px}
+header h1{margin:0;font-size:25px}
+.telegram{display:inline-block;background:#229ed9;color:white;padding:11px 20px;border-radius:25px;text-decoration:none;margin-top:10px}
+.container{max-width:850px;margin:20px auto;padding:12px}
+.card{background:white;padding:20px;border-radius:13px;margin-bottom:15px;box-shadow:0 3px 15px #0001}
+button{border:0;padding:13px;border-radius:8px;font-weight:bold;cursor:pointer;font-size:15px}
+.start{background:#087f8c;color:white;width:100%}
+.blue{background:#155ba2;color:white}
+.gray{background:#e5eaf2;color:#17243b}
+.red{background:#d93636;color:white}
+select{padding:10px;border-radius:7px;border:1px solid #ccc}
+.timer{background:#102d52;color:white;text-align:center;padding:13px;border-radius:9px;font-size:25px;font-weight:bold}
+.progress{height:8px;background:#ddd;border-radius:10px;margin:15px 0;overflow:hidden}
+#bar{height:100%;width:0;background:#08a58c}
+.option{display:block;width:100%;text-align:left;background:white;border:1px solid #d5dce7;margin:10px 0;padding:14px}
+.option.selected{background:#dceeff;border:2px solid #1769bd}
+.nav{display:flex;gap:10px;margin-top:20px}
+.nav button{flex:1}
+.palette{display:grid;grid-template-columns:repeat(8,1fr);gap:7px}
+.palette button{background:#e5eaf2}
+.palette button.answered{background:#079b73;color:white}
+.palette button.current{outline:3px solid #2775c8}
+.hidden{display:none!important}
+.score{font-size:42px;color:#078b82;font-weight:bold}
+footer{text-align:center;padding:20px;color:#64748b;font-size:13px}
+@media(max-width:500px){.palette{grid-template-columns:repeat(5,1fr)}}
+</style>
+</head>
+
+<body>
+
+<header>
+<h1>TARGET STATE EXAM</h1>
+<p>COMPUTER SCIENCE MOCK TEST</p>
+<p>MODERATE TO ADVANCED LEVEL</p>
+<a class="telegram" href="https://t.me/stateexam_2027" target="_blank">JOIN TELEGRAM CHANNEL</a>
+</header>
+
+<div class="container">
+
+<section class="card" id="instructions">
+<h2 id="instructionTitle">TEST INSTRUCTIONS</h2>
+<ul id="instructionList">
+<li>Total Questions: 40</li>
+<li>Time Duration: 20 Minutes</li>
+<li>Each Question: 1 Mark</li>
+<li>No Negative Marking</li>
+<li>Use Previous and Next buttons.</li>
+<li>Test automatically submits when time ends.</li>
+<li>Answer key and explanations after submission.</li>
+</ul>
+
+<label><b>Language / भाषा:</b></label>
+<select id="language" onchange="changeLanguage()">
+<option value="en">English</option>
+<option value="hi">हिंदी</option>
+</select>
+<br><br>
+<button type="button" class="start" onclick="startTest()">START TEST / परीक्षा शुरू करें</button>
+</section>
+
+<section id="quiz" class="hidden">
+
+<div class="card">
+<div class="timer" id="timer">20:00</div>
+<div class="progress"><div id="bar"></div></div>
+<div style="display:flex;justify-content:space-between">
+<b id="qcount">Question 1 / 40</b>
+<span id="attempted">Attempted: 0</span>
+</div>
+</div>
+
+<div class="card">
+<h3 id="question"></h3>
+<div id="options"></div>
+<div class="nav">
+<button type="button" class="gray" onclick="previousQuestion()">← Previous</button>
+<button type="button" class="blue" onclick="nextQuestion()">Next →</button>
+</div>
+</div>
+
+<div class="card">
+<h3 id="navigatorTitle">Question Navigator</h3>
+<div class="palette" id="palette"></div>
+<br>
+<button type="button" class="red" style="width:100%" onclick="submitTest(false)">SUBMIT TEST</button>
+</div>
+
+</section>
+
+<section class="card hidden" id="result">
+<h2>🏆 TEST RESULT</h2>
+<div class="score" id="score"></div>
+<h3 id="percentage"></h3>
+<p id="correct"></p>
+<p id="wrong"></p>
+<p id="skipped"></p>
+<hr>
+<h3>ANSWER KEY & EXPLANATIONS</h3>
+<div id="review"></div>
+<br>
+<button type="button" class="blue" onclick="location.reload()">RESTART TEST</button>
+</section>
+
+</div>
+
+<footer>
+<p>© 2026 TARGET STATE EXAM. All Rights Reserved.</p>
+<p>Educational Purpose Only</p>
+<a href="https://t.me/statexam_2027">Telegram Channel</a>
+</footer>
+
+<script>
+"use strict";
+
+const questions = [
+["Which algorithm prevents deadlock by checking safe states?", "सुरक्षित स्थिति जाँचकर Deadlock से कौन बचाता है?", ["Banker's Algorithm","Round Robin","FIFO","LRU"],0,"Banker's Algorithm checks whether resource allocation keeps the system in a safe state."],
+["Which normal form eliminates transitive dependency?", "Transitive Dependency किस Normal Form में समाप्त होती है?", ["1NF","2NF","3NF","4NF"],2,"3NF removes transitive dependencies of non-key attributes."],
+["Which page replacement algorithm suffers from Belady's anomaly?", "Belady's Anomaly किस Page Replacement Algorithm में होती है?", ["LRU","Optimal","FIFO","MRU"],2,"FIFO can suffer from Belady's anomaly."],
+["What is the average time complexity of Binary Search?", "Binary Search की Average Time Complexity क्या है?", ["O(n)","O(log n)","O(n²)","O(1)"],1,"Binary Search divides the search space into halves."],
+["Which SQL command removes all rows but retains table structure?", "कौन-सा SQL Command Table Structure बनाए रखते हुए सभी Rows हटाता है?", ["DROP","DELETE DATABASE","TRUNCATE","ALTER"],2,"TRUNCATE removes all records while keeping the table structure."],
+["Which system translates domain names into IP addresses?", "Domain Name को IP Address में कौन बदलता है?", ["FTP","DNS","SMTP","SNMP"],1,"DNS stands for Domain Name System."],
+["Which register stores the address of the next instruction?", "अगले Instruction का Address किस Register में रहता है?", ["IR","Accumulator","Program Counter","MAR"],2,"Program Counter stores the next instruction address."],
+["What is the main purpose of a semaphore?", "Semaphore का मुख्य उद्देश्य क्या है?", ["Formatting","Synchronization","Compression","Encryption"],1,"Semaphore controls access to shared resources."],
+["Which is a lossless image format?", "कौन-सा Lossless Image Format है?", ["JPEG","MP3","PNG","MPEG"],2,"PNG uses lossless compression."],
+["A minimal superkey is called what?", "Minimal Superkey को क्या कहते हैं?", ["Foreign Key","Candidate Key","Secondary Key","Alternate Attribute"],1,"A candidate key is a minimal superkey."],
+["Which TCP/IP layer handles routing?", "TCP/IP में Routing किस Layer का कार्य है?", ["Application","Transport","Internet","Presentation"],2,"The Internet Layer handles IP routing."],
+["Which gate produces 1 only when all inputs are 0?", "सभी Input 0 होने पर कौन-सा Gate Output 1 देता है?", ["AND","OR","NOR","XOR"],2,"NOR is the complement of OR."],
+["What is the hexadecimal equivalent of binary 11111111?", "Binary 11111111 का Hexadecimal क्या है?", ["EF","FF","F0","AA"],1,"1111 is F, so the answer is FF."],
+["Which scheduling algorithm is used in time-sharing systems?", "Time-sharing System में कौन-सा Scheduling Algorithm उपयोग होता है?", ["FCFS","Round Robin","SJF","LIFO"],1,"Round Robin allocates a time quantum to each process."],
+["Which ACID property ensures committed transactions remain permanent?", "Committed Transactions को स्थायी कौन-सी ACID Property बनाती है?", ["Atomicity","Consistency","Isolation","Durability"],3,"Durability ensures committed changes persist."],
+["What does RAID 1 provide?", "RAID 1 क्या प्रदान करता है?", ["Striping","Mirroring","Parity only","Compression"],1,"RAID 1 uses disk mirroring."],
+["Which data structure is used in DFS?", "DFS में कौन-सा Data Structure उपयोग होता है?", ["Queue","Stack","Heap","Hash Table"],1,"DFS uses a stack or recursion."],
+["Which is a non-volatile memory?", "कौन-सी Non-volatile Memory है?", ["SRAM","DRAM","Cache","ROM"],3,"ROM retains data without power."],
+["Which OSI layer performs encryption and decryption?", "OSI की कौन-सी Layer Encryption और Decryption करती है?", ["Session","Presentation","Network","Physical"],1,"Presentation Layer handles encryption and compression."],
+["What is the default HTTPS port?", "HTTPS का Default Port क्या है?", ["21","80","443","25"],2,"HTTPS uses TCP port 443 by default."],
+["Which SQL clause filters grouped records?", "Grouped Records को Filter करने के लिए कौन-सा SQL Clause है?", ["WHERE","ORDER BY","HAVING","DISTINCT"],2,"HAVING filters groups after GROUP BY."],
+["Which is an asymmetric cryptographic algorithm?", "कौन-सा Asymmetric Cryptographic Algorithm है?", ["AES","DES","RSA","MD5"],2,"RSA is a public-key cryptographic algorithm."],
+["Maximum edges in a simple undirected graph with n vertices?", "n Vertices वाले Simple Undirected Graph में अधिकतम Edges?", ["n²","n(n-1)/2","n(n+1)","2n"],1,"Maximum edges are n(n-1)/2."],
+["Which compiler phase checks grammar and syntax?", "Compiler का कौन-सा Phase Grammar और Syntax जाँचता है?", ["Lexical Analysis","Syntax Analysis","Code Generation","Linking"],1,"Syntax Analysis checks grammatical structure."],
+["Which IP class has default mask 255.255.0.0?", "255.255.0.0 किस IP Class का Default Mask है?", ["Class A","Class B","Class C","Class D"],1,"Class B uses 255.255.0.0."],
+["What allows multiple virtual machines on one physical computer?", "एक Physical Computer पर Multiple Virtual Machines चलाने की तकनीक?", ["Spooling","Virtualization","Defragmentation","Multiplexing"],1,"Virtualization creates multiple virtual environments."],
+["What is the main purpose of a database index?", "Database Index का मुख्य उद्देश्य क्या है?", ["Faster retrieval","Delete records","Encrypt tables","Format data"],0,"Indexes improve data retrieval speed."],
+["Which BST traversal produces sorted order?", "BST का कौन-सा Traversal Sorted Order देता है?", ["Preorder","Postorder","Inorder","Level order"],2,"Inorder traversal produces sorted order in a BST."],
+["Which protocol is reliable and connection-oriented?", "Reliable और Connection-Oriented Protocol कौन-सा है?", ["UDP","IP","TCP","ICMP"],2,"TCP provides reliable ordered delivery."],
+["What is XOR output when both inputs are identical?", "XOR के दोनों Inputs समान होने पर Output क्या होगा?", ["1","0","Undefined","High impedance"],1,"XOR gives 1 only for different inputs."],
+["Which technique divides memory into fixed-size blocks?", "Memory को Fixed-size Blocks में बाँटने की तकनीक?", ["Segmentation","Paging","Spooling","Swapping"],1,"Paging divides memory into fixed-size pages and frames."],
+["Which protocol is used to send email?", "Email भेजने के लिए कौन-सा Protocol है?", ["POP3","IMAP","SMTP","HTTP"],2,"SMTP is used to send email."],
+["Which data structure follows FIFO?", "कौन-सा Data Structure FIFO का पालन करता है?", ["Stack","Queue","Tree","Graph"],1,"Queue follows First In First Out."],
+["Which key uniquely identifies a row in a relational table?", "Relational Table में Row को Uniquely कौन पहचानता है?", ["Foreign Key","Primary Key","Index","View"],1,"Primary key uniquely identifies each row."],
+["What is the full form of DHCP?", "DHCP का Full Form क्या है?", ["Dynamic Host Configuration Protocol","Data Host Control Protocol","Digital Hypertext Control Protocol","Dynamic Hardware Connection Process"],0,"DHCP stands for Dynamic Host Configuration Protocol."],
+["Which scheduling algorithm can cause starvation?", "कौन-सा Scheduling Algorithm Starvation का कारण बन सकता है?", ["FCFS","Priority Scheduling","Round Robin","FIFO"],1,"Low-priority processes may wait indefinitely."],
+["Which device operates primarily at OSI Layer 3?", "OSI Layer 3 पर मुख्यतः कौन-सा Device काम करता है?", ["Hub","Switch","Router","Repeater"],2,"Router operates at the Network Layer."],
+["What is the worst-case time complexity of Quick Sort?", "Quick Sort की Worst Case Time Complexity क्या है?", ["O(n)","O(log n)","O(n log n)","O(n²)"],3,"Worst case occurs with highly unbalanced partitions."],
+["Which command displays the route packets take to a destination?", "Destination तक Packets का Route दिखाने वाली Command?", ["PING","TRACERT","FORMAT","IPCONFIG"],1,"TRACERT displays the network route."],
+["Which normal form requires every determinant to be a candidate key?", "हर Determinant का Candidate Key होना किस Normal Form की शर्त है?", ["1NF","2NF","3NF","BCNF"],3,"BCNF requires every determinant to be a candidate key."]
+];
+
+let current=0;
+let answers=Array(40).fill(-1);
+let remaining=1200;
+let clock=null;
+let started=false;
+let submitted=false;
+let language="en";
+
+function changeLanguage(){
+ language=document.getElementById("language").value;
+ if(started) renderQuestion();
+}
+
+function startTest(){
+ if(started || submitted) return;
+ started=true;
+ document.getElementById("instructions").classList.add("hidden");
+ document.getElementById("quiz").classList.remove("hidden");
+ current=0;
+ renderQuestion();
+ updateTimer();
+ clock=setInterval(function(){
+   remaining--;
+   updateTimer();
+   if(remaining<=0){
+     submitTest(true);
+   }
+ },1000);
+}
+
+function updateTimer(){
+ let minutes=Math.floor(remaining/60);
+ let seconds=remaining%60;
+ document.getElementById("timer").textContent=
+ String(minutes).padStart(2,"0")+":"+String(seconds).padStart(2,"0");
+}
+
+function renderQuestion(){
+ const q=questions[current];
+ document.getElementById("question").textContent=
+ (current+1)+". "+(language==="hi"?q[1]:q[0]);
+
+ document.getElementById("qcount").textContent=
+ (language==="hi"?"प्रश्न ":"Question ")+(current+1)+" / 40";
+
+ document.getElementById("attempted").textContent=
+ (language==="hi"?"हल किए: ":"Attempted: ")+
+ answers.filter(a=>a!==-1).length;
+
+ document.getElementById("bar").style.width=
+ ((current+1)/40*100)+"%";
+
+ let html="";
+ q[2].forEach(function(option,i){
+ html+=
+ '<button type="button" class="option '+(answers[current]===i?'selected':'')+
+ '" onclick="selectAnswer('+i+')">'+
+ String.fromCharCode(65+i)+". "+option+"</button>";
+ });
+ document.getElementById("options").innerHTML=html;
+
+ let nav="";
+ questions.forEach(function(q,i){
+ nav+='<button type="button" class="'+
+ (answers[i]!==-1?'answered ':'')+
+ (current===i?'current':'')+
+ '" onclick="goToQuestion('+i+')">'+(i+1)+'</button>';
+ });
+ document.getElementById("palette").innerHTML=nav;
+}
+
+function selectAnswer(n){
+ if(submitted)return;
+ answers[current]=n;
+ renderQuestion();
+}
+
+function goToQuestion(n){
+ if(submitted)return;
+ current=n;
+ renderQuestion();
+}
+
+function nextQuestion(){
+ if(current<39){
+ current++;
+ renderQuestion();
+ }
+}
+
+function previousQuestion(){
+ if(current>0){
+ current--;
+ renderQuestion();
+ }
+}
+
+function submitTest(auto){
+ if(submitted)return;
+ if(!auto){
+  if(!confirm(language==="hi"?"क्या आप Test जमा करना चाहते हैं?":"Are you sure you want to submit?"))return;
+ }
+ submitted=true;
+ clearInterval(clock);
+
+ let correct=0,wrong=0,skip=0;
+ questions.forEach(function(q,i){
+ if(answers[i]===-1)skip++;
+ else if(answers[i]===q[3])correct++;
+ else wrong++;
+ });
+
+ document.getElementById("quiz").classList.add("hidden");
+ document.getElementById("result").classList.remove("hidden");
+
+ document.getElementById("score").textContent=correct+" / 40";
+ document.getElementById("percentage").textContent=
+ "Percentage: "+(correct/40*100).toFixed(2)+"%";
+ document.getElementById("correct").textContent="Correct: "+correct;
+ document.getElementById("wrong").textContent="Wrong: "+wrong;
+ document.getElementById("skipped").textContent="Unattempted: "+skip;
+
+ let review="";
+ questions.forEach(function(q,i){
+ review+=
+ '<div style="border-bottom:1px solid #ddd;padding:12px 0">'+
+ '<b>Q'+(i+1)+'. '+(language==="hi"?q[1]:q[0])+'</b>'+
+ '<p>Your Answer: '+(answers[i]===-1?"Not Attempted":q[2][answers[i]])+'</p>'+
+ '<p style="color:green"><b>Correct Answer: '+q[2][q[3]]+'</b></p>'+
+ '<p>'+q[4]+'</p></div>';
+ });
+ document.getElementById("review").innerHTML=review;
+ window.scrollTo(0,0);
+}
+</script>
+
+</body>
+</html>
