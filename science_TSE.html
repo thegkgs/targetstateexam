@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | GK GS MCQ Series</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#172033;
+}
+header{
+ background:linear-gradient(135deg,#101d39,#087e8b);
+ color:white;
+ padding:22px 12px;
+ text-align:center;
+}
+.logo{
+ width:60px;
+ height:60px;
+ background:#ff8c00;
+ color:#ffffff;
+ border:2px solid #ffffff;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:auto;
+ font-weight:900;
+ font-size:20px;
+ letter-spacing:1px;
+ box-shadow:0 3px 12px #ff8c0066;
+}
+header h2{margin:10px 0 5px}
+header p{margin:5px;font-size:12px;letter-spacing:2px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.panel{
+ background:white;
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:14px;
+ box-shadow:0 3px 12px #00000012;
+}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ background:#087e8b;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.4}
+.lang button{padding:8px 14px}
+.lang .active{background:#f28c28}
+.timer{
+ color:#d35400;
+ font-weight:bold;
+ font-size:17px;
+}
+#question{font-size:18px;font-weight:bold;line-height:1.6}
+#statements{line-height:1.8;color:#334155}
+.option{
+ display:block;
+ border:1px solid #d5dce6;
+ border-radius:8px;
+ padding:12px;
+ margin:10px 0;
+ cursor:pointer;
+ line-height:1.5;
+}
+.option:has(input:checked){
+ border-color:#087e8b;
+ background:#e9f8f8;
+}
+.option input{margin-right:9px}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:18px;
+}
+.nav button{flex:1}
+#result{display:none}
+.explain{
+ background:#f5f7fa;
+ border-left:4px solid #087e8b;
+ padding:12px;
+ margin:12px 0;
+ border-radius:6px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#64748b;
+ font-size:13px;
+}
+footer a{color:#087e8b;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3>GK GS MCQ SERIES</h3>
+ <p>A.H.C | UPSSSC | UP POLICE | STATE EXAMS</p>
+</header>
+
+<div class="container">
+
+<div class="panel top">
+ <div class="lang">
+  <button id="enBtn" class="active" onclick="setLang('en')">English</button>
+  <button id="hiBtn" onclick="setLang('hi')">हिंदी</button>
+ </div>
+ <div class="timer"> <span id="time">10:00</span></div>
+</div>
+
+<div class="panel" id="quiz">
+ <div class="top">
+  <b id="qcount">Question 1 / 20</b>
+  <span id="marks">+1 / -0.25</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="statements"></div>
+ <div id="options"></div>
+
+ <div class="nav">
+  <button onclick="prevQ()" id="prev">Previous</button>
+  <button onclick="nextQ()" id="next">Next</button>
+ </div>
+ <button onclick="submitTest()" style="width:100%;margin-top:15px;background:#e56c26">
+ FINAL SUBMIT
+ </button>
+</div>
+
+<div class="panel" id="result">
+ <h2>TEST RESULT</h2>
+ <h3 id="score"></h3>
+ <p id="details"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATIONS</h3>
+ <div id="answers"></div>
+ <button onclick="location.reload()">RESTART SERIES</button>
+</div>
+
+</div>
+
+<footer>
+ GK | GS | CURRENT AFFAIRS | COMPUTER<br>
+ © 2026 TARGET STATE EXAM<br>
+ CREATED BY — बागी<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ JOIN TELEGRAM CHANNEL
+ </a>
+</footer>
+
+<script>
+const questions=[
+
+{
+q:"Consider the following statements about the human blood:",
+h:"मानव रक्त के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Red blood cells contain haemoglobin.",
+"2. Platelets help in blood clotting.",
+"3. Mature human red blood cells have a nucleus."
+],
+hs:[
+"1. लाल रक्त कोशिकाओं में हीमोग्लोबिन होता है।",
+"2. प्लेटलेट्स रक्त का थक्का जमाने में सहायता करती हैं।",
+"3. मनुष्य की परिपक्व लाल रक्त कोशिकाओं में केन्द्रक होता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:0,
+e:"Statement 3 is incorrect because mature human red blood cells lack a nucleus.",
+eh:"कथन 3 गलत है क्योंकि मनुष्य की परिपक्व लाल रक्त कोशिकाओं में केन्द्रक नहीं होता।"
+},
+{
+q:"Consider the following statements about light:",
+h:"प्रकाश के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Light travels faster in water than in vacuum.",
+"2. A rainbow involves refraction, dispersion and internal reflection.",
+"3. A convex lens can form a real image."
+],
+hs:[
+"1. प्रकाश निर्वात की तुलना में जल में तेज चलता है।",
+"2. इंद्रधनुष बनने में अपवर्तन, वर्ण-विक्षेपण और आंतरिक परावर्तन होता है।",
+"3. उत्तल लेंस वास्तविक प्रतिबिंब बना सकता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:1,
+e:"Statement 1 is incorrect because the speed of light is maximum in vacuum.",
+eh:"कथन 1 गलत है क्योंकि प्रकाश की चाल निर्वात में सबसे अधिक होती है।"
+},
+{
+q:"Consider the following statements about acids and bases:",
+h:"अम्ल और क्षार के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Acids turn blue litmus red.",
+"2. At 25°C, a solution with pH 10 is acidic.",
+"3. Neutralisation of an acid by a base generally forms salt and water."
+],
+hs:[
+"1. अम्ल नीले लिटमस को लाल कर देते हैं।",
+"2. 25°C पर pH 10 वाला विलयन अम्लीय होता है।",
+"3. अम्ल और क्षार के उदासीनीकरण से सामान्यतः लवण और जल बनते हैं।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:2,
+e:"Statement 2 is incorrect because a solution with pH 10 is basic.",
+eh:"कथन 2 गलत है क्योंकि pH 10 वाला विलयन क्षारीय होता है।"
+},
+{
+q:"Consider the following statements about photosynthesis:",
+h:"प्रकाश-संश्लेषण के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. It takes place in chloroplasts in green plants.",
+"2. Carbon dioxide is used in this process.",
+"3. The oxygen released comes from water."
+],
+hs:[
+"1. हरे पौधों में यह क्लोरोप्लास्ट में होता है।",
+"2. इस प्रक्रिया में कार्बन डाइऑक्साइड का उपयोग होता है।",
+"3. मुक्त होने वाली ऑक्सीजन जल से आती है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:3,
+e:"All statements are correct. Oxygen is released by the splitting of water in chloroplasts.",
+eh:"सभी कथन सही हैं। क्लोरोप्लास्ट में जल के अपघटन से ऑक्सीजन मुक्त होती है।"
+},
+{
+q:"Consider the following statements about sound:",
+h:"ध्वनि के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Sound can travel through vacuum.",
+"2. Sound generally travels faster in solids than in gases.",
+"3. Frequencies above 20,000 Hz are called ultrasonic."
+],
+hs:[
+"1. ध्वनि निर्वात में गमन कर सकती है।",
+"2. ध्वनि सामान्यतः गैसों की तुलना में ठोसों में तेज चलती है।",
+"3. 20,000 Hz से अधिक आवृत्ति की ध्वनि पराश्रव्य कहलाती है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:1,
+e:"Statement 1 is incorrect because sound needs a material medium.",
+eh:"कथन 1 गलत है क्योंकि ध्वनि को संचरण के लिए भौतिक माध्यम चाहिए।"
+},
+{
+q:"Consider the following statements about vitamins:",
+h:"विटामिन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Deficiency of Vitamin C causes scurvy.",
+"2. Vitamin D helps in the absorption of calcium.",
+"3. Vitamin K is water-soluble."
+],
+hs:[
+"1. विटामिन C की कमी से स्कर्वी होता है।",
+"2. विटामिन D कैल्शियम के अवशोषण में सहायता करता है।",
+"3. विटामिन K जल में घुलनशील है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:0,
+e:"Statement 3 is incorrect because Vitamin K is fat-soluble.",
+eh:"कथन 3 गलत है क्योंकि विटामिन K वसा में घुलनशील है।"
+},
+{
+q:"Consider the following statements about atomic structure:",
+h:"परमाणु संरचना के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Protons are positively charged.",
+"2. Isotopes have the same atomic number but different mass numbers.",
+"3. Electrons are located inside the nucleus."
+],
+hs:[
+"1. प्रोटॉन धनावेशित होते हैं।",
+"2. समस्थानिकों की परमाणु संख्या समान और द्रव्यमान संख्या भिन्न होती है।",
+"3. इलेक्ट्रॉन नाभिक के अंदर स्थित होते हैं।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:0,
+e:"Statement 3 is incorrect because electrons are found outside the nucleus.",
+eh:"कथन 3 गलत है क्योंकि इलेक्ट्रॉन नाभिक के बाहर पाए जाते हैं।"
+},
+{
+q:"Consider the following statements about cell organelles:",
+h:"कोशिकांगों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Ribosomes are the sites of photosynthesis.",
+"2. Mitochondria are called the powerhouse of the cell.",
+"3. Lysosomes contain digestive enzymes."
+],
+hs:[
+"1. राइबोसोम प्रकाश-संश्लेषण के स्थल हैं।",
+"2. माइटोकॉन्ड्रिया को कोशिका का शक्तिगृह कहा जाता है।",
+"3. लाइसोसोम में पाचक एंजाइम होते हैं।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:1,
+e:"Statement 1 is incorrect because ribosomes are the sites of protein synthesis.",
+eh:"कथन 1 गलत है क्योंकि राइबोसोम प्रोटीन संश्लेषण के स्थल हैं।"
+},
+{
+q:"Consider the following statements about motion and force:",
+h:"गति और बल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The SI unit of force is newton.",
+"2. Velocity is a vector quantity.",
+"3. Action and reaction forces act on two different bodies."
+],
+hs:[
+"1. बल का SI मात्रक न्यूटन है।",
+"2. वेग एक सदिश राशि है।",
+"3. क्रिया और प्रतिक्रिया बल दो अलग-अलग वस्तुओं पर लगते हैं।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:3,
+e:"All statements are correct. Action and reaction are equal, opposite and act on different bodies.",
+eh:"सभी कथन सही हैं। क्रिया और प्रतिक्रिया बराबर, विपरीत और अलग-अलग वस्तुओं पर लगती हैं।"
+},
+{
+q:"Consider the following statements about metals:",
+h:"धातुओं के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Mercury is liquid at room temperature.",
+"2. Sodium is stored in water.",
+"3. Silver is a very good conductor of electricity."
+],
+hs:[
+"1. पारा कमरे के ताप पर द्रव होता है।",
+"2. सोडियम को जल में रखा जाता है।",
+"3. चाँदी विद्युत की बहुत अच्छी सुचालक है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:2,
+e:"Statement 2 is incorrect because sodium reacts vigorously with water and is stored in kerosene.",
+eh:"कथन 2 गलत है क्योंकि सोडियम जल से तीव्र अभिक्रिया करता है, इसलिए इसे केरोसिन में रखा जाता है।"
+},
+{
+q:"Consider the following statements about human hormones:",
+h:"मानव हार्मोन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Insulin is secreted by the liver.",
+"2. Thyroxine contains iodine.",
+"3. Adrenaline is secreted by the adrenal gland."
+],
+hs:[
+"1. इंसुलिन यकृत से स्रावित होता है।",
+"2. थायरॉक्सिन में आयोडीन होता है।",
+"3. एड्रेनालिन अधिवृक्क ग्रंथि से स्रावित होता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:1,
+e:"Statement 1 is incorrect because insulin is secreted by the beta cells of the pancreas.",
+eh:"कथन 1 गलत है क्योंकि इंसुलिन अग्न्याशय की बीटा कोशिकाओं से स्रावित होता है।"
+},
+{
+q:"Consider the following statements about electricity:",
+h:"विद्युत के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The SI unit of electric current is ampere.",
+"2. The SI unit of resistance is volt.",
+"3. A fuse protects a circuit from excessive current."
+],
+hs:[
+"1. विद्युत धारा का SI मात्रक एम्पियर है।",
+"2. प्रतिरोध का SI मात्रक वोल्ट है।",
+"3. फ्यूज परिपथ को अत्यधिक धारा से बचाता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:2,
+e:"Statement 2 is incorrect because the SI unit of resistance is ohm.",
+eh:"कथन 2 गलत है क्योंकि प्रतिरोध का SI मात्रक ओम है।"
+},
+{
+q:"Consider the following statements about human diseases:",
+h:"मानव रोगों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Tuberculosis is caused by a bacterium.",
+"2. Dengue is caused by a virus.",
+"3. Malaria is caused by a protozoan."
+],
+hs:[
+"1. क्षय रोग जीवाणु से होता है।",
+"2. डेंगू विषाणु से होता है।",
+"3. मलेरिया प्रोटोजोआ से होता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:3,
+e:"All statements are correct. The malaria parasite is Plasmodium.",
+eh:"सभी कथन सही हैं। मलेरिया का परजीवी प्लाज्मोडियम है।"
+},
+{
+q:"Consider the following statements about carbon:",
+h:"कार्बन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Diamond and graphite are allotropes of carbon.",
+"2. Graphite conducts electricity.",
+"3. Each carbon atom in diamond is bonded to three other carbon atoms."
+],
+hs:[
+"1. हीरा और ग्रेफाइट कार्बन के अपररूप हैं।",
+"2. ग्रेफाइट विद्युत का चालन करता है।",
+"3. हीरे में प्रत्येक कार्बन परमाणु तीन अन्य कार्बन परमाणुओं से जुड़ा होता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:0,
+e:"Statement 3 is incorrect because each carbon atom in diamond is bonded to four others.",
+eh:"कथन 3 गलत है क्योंकि हीरे में प्रत्येक कार्बन परमाणु चार अन्य परमाणुओं से जुड़ा होता है।"
+},
+{
+q:"Consider the following statements about gravitation:",
+h:"गुरुत्वाकर्षण के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The mass of a body remains the same on the Earth and the Moon.",
+"2. The weight of a body is greater on the Moon than on the Earth.",
+"3. The value of g is greater at the poles than at the equator."
+],
+hs:[
+"1. किसी वस्तु का द्रव्यमान पृथ्वी और चंद्रमा पर समान रहता है।",
+"2. किसी वस्तु का भार पृथ्वी की तुलना में चंद्रमा पर अधिक होता है।",
+"3. g का मान भूमध्य रेखा की तुलना में ध्रुवों पर अधिक होता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:2,
+e:"Statement 2 is incorrect because weight on the Moon is about one-sixth of that on the Earth.",
+eh:"कथन 2 गलत है क्योंकि चंद्रमा पर भार पृथ्वी के भार का लगभग छठा भाग होता है।"
+},
+{
+q:"Consider the following statements about the human digestive system:",
+h:"मानव पाचन तंत्र के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Bile is produced by the gall bladder.",
+"2. Pepsin helps in the digestion of proteins.",
+"3. Most absorption of nutrients occurs in the small intestine."
+],
+hs:[
+"1. पित्त रस पित्ताशय में बनता है।",
+"2. पेप्सिन प्रोटीन के पाचन में सहायता करता है।",
+"3. पोषक तत्वों का अधिकांश अवशोषण छोटी आँत में होता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:1,
+e:"Statement 1 is incorrect because bile is produced by the liver and stored in the gall bladder.",
+eh:"कथन 1 गलत है क्योंकि पित्त रस यकृत में बनता है और पित्ताशय में संचित होता है।"
+},
+{
+q:"Consider the following statements about gases:",
+h:"गैसों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Nitrogen is the most abundant gas in the Earth's atmosphere.",
+"2. Ozone absorbs much of the Sun's ultraviolet radiation.",
+"3. Methane is a greenhouse gas."
+],
+hs:[
+"1. नाइट्रोजन पृथ्वी के वायुमंडल में सबसे अधिक मात्रा वाली गैस है।",
+"2. ओजोन सूर्य के पराबैंगनी विकिरण का बड़ा भाग अवशोषित करती है।",
+"3. मीथेन एक ग्रीनहाउस गैस है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:3,
+e:"All statements are correct. Nitrogen forms about 78% of dry air.",
+eh:"सभी कथन सही हैं। शुष्क वायु में लगभग 78% नाइट्रोजन होती है।"
+},
+{
+q:"Consider the following statements about genetics:",
+h:"आनुवंशिकी के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. DNA contains the base uracil in place of thymine.",
+"2. Human body cells normally have 23 pairs of chromosomes.",
+"3. Gregor Mendel is known as the father of genetics."
+],
+hs:[
+"1. DNA में थाइमिन के स्थान पर यूरेसिल क्षारक होता है।",
+"2. मनुष्य की कायिक कोशिकाओं में सामान्यतः 23 जोड़े गुणसूत्र होते हैं।",
+"3. ग्रेगर मेंडल को आनुवंशिकी का जनक कहा जाता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:1,
+e:"Statement 1 is incorrect because uracil is found in RNA, while DNA contains thymine.",
+eh:"कथन 1 गलत है क्योंकि यूरेसिल RNA में पाया जाता है, जबकि DNA में थाइमिन होता है।"
+},
+{
+q:"Consider the following statements about heat:",
+h:"ऊष्मा के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Heat from the Sun reaches the Earth mainly by radiation.",
+"2. Water has maximum density at about 4°C.",
+"3. At normal atmospheric pressure, pure water boils at 100 K."
+],
+hs:[
+"1. सूर्य की ऊष्मा पृथ्वी तक मुख्यतः विकिरण द्वारा पहुँचती है।",
+"2. जल का घनत्व लगभग 4°C पर अधिकतम होता है।",
+"3. सामान्य वायुमंडलीय दाब पर शुद्ध जल 100 K पर उबलता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:0,
+e:"Statement 3 is incorrect because water boils at 100°C, which is about 373 K.",
+eh:"कथन 3 गलत है क्योंकि जल 100°C अर्थात लगभग 373 K पर उबलता है।"
+},
+{
+q:"Consider the following statements about common chemicals:",
+h:"सामान्य रसायनों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The chemical name of baking soda is sodium hydrogen carbonate.",
+"2. Washing soda is used to soften hard water.",
+"3. Plaster of Paris is obtained by heating gypsum."
+],
+hs:[
+"1. बेकिंग सोडा का रासायनिक नाम सोडियम हाइड्रोजन कार्बोनेट है।",
+"2. धावन सोडा का उपयोग कठोर जल को मृदु करने में होता है।",
+"3. प्लास्टर ऑफ पेरिस जिप्सम को गर्म करके प्राप्त किया जाता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:3,
+e:"All statements are correct. Gypsum is heated to about 373 K to make Plaster of Paris.",
+eh:"सभी कथन सही हैं। प्लास्टर ऑफ पेरिस बनाने के लिए जिप्सम को लगभग 373 K तक गर्म किया जाता है।"
+},
+
+];
+
+let current=0;
+let lang="en";
+let selected=Array(questions.length).fill(-1);
+let seconds=600;
+let submitted=false;
+let timerInterval;
+
+function setLang(l){
+ lang=l;
+ document.getElementById("enBtn").classList.toggle("active",l==="en");
+ document.getElementById("hiBtn").classList.toggle("active",l==="hi");
+ render();
+}
+
+function render(){
+ let q=questions[current];
+ document.getElementById("qcount").innerText=
+ (lang==="en"?"Question ":"प्रश्न ")+(current+1)+" / "+questions.length;
+
+ document.getElementById("question").innerText=
+ lang==="en"?q.q:q.h;
+
+ document.getElementById("statements").innerHTML=
+ (lang==="en"?q.s:q.hs).map(x=>"<p>"+x+"</p>").join("");
+
+ document.getElementById("options").innerHTML="";
+ (lang==="en"?q.o:q.oh).forEach((op,i)=>{
+  let label=document.createElement("label");
+  label.className="option";
+  let radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=i;
+  radio.checked=selected[current]===i;
+  radio.onchange=()=>selected[current]=i;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(op));
+  document.getElementById("options").appendChild(label);
+ });
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===questions.length-1;
+}
+
+function nextQ(){
+ if(current<questions.length-1){current++;render()}
+}
+function prevQ(){
+ if(current>0){current--;render()}
+}
+
+function submitTest(){
+ if(submitted)return;
+ if(!confirm(lang==="en"?"Are you sure you want to submit?":"क्या आप टेस्ट सबमिट करना चाहते हैं?"))return;
+ submitted=true;
+ clearInterval(timerInterval);
+
+ let correct=0,wrong=0,skip=0;
+ questions.forEach((q,i)=>{
+  if(selected[i]===-1)skip++;
+  else if(selected[i]===q.a)correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*0.25;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("score").innerText=
+ "Score: "+score.toFixed(2)+" / "+questions.length;
+ document.getElementById("details").innerText=
+ "Correct: "+correct+" | Wrong: "+wrong+" | Skipped: "+skip;
+
+ document.getElementById("answers").innerHTML=
+ questions.map((q,i)=>`
+ <div class="explain">
+ <b>Q${i+1}. ${lang==="en"?q.q:q.h}</b><br>
+ <b>Correct Answer:</b>
+ ${lang==="en"?q.o[q.a]:q.oh[q.a]}<br>
+ <b>Your Answer:</b>
+ ${selected[i]===-1?"Not Attempted":
+ (lang==="en"?q.o[selected[i]]:q.oh[selected[i]])}<br>
+ <b>Explanation:</b>
+ ${lang==="en"?q.e:q.eh}
+ </div>
+ `).join("");
+}
+
+function updateTimer(){
+ if(seconds<=0){
+  document.getElementById("time").innerText="00:00";
+  submitTest();
+  return;
+ }
+ seconds--;
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ document.getElementById("time").innerText=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+render();
+timerInterval=setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
