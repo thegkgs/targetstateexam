@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | GK GS MCQ Series</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#172033;
+}
+header{
+ background:linear-gradient(135deg,#101d39,#087e8b);
+ color:white;
+ padding:22px 12px;
+ text-align:center;
+}
+.logo{
+ width:60px;
+ height:60px;
+ background:#ff8c00;
+ color:#ffffff;
+ border:2px solid #ffffff;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:auto;
+ font-weight:900;
+ font-size:20px;
+ letter-spacing:1px;
+ box-shadow:0 3px 12px #ff8c0066;
+}
+header h2{margin:10px 0 5px}
+header p{margin:5px;font-size:12px;letter-spacing:2px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.panel{
+ background:white;
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:14px;
+ box-shadow:0 3px 12px #00000012;
+}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ background:#087e8b;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.4}
+.lang button{padding:8px 14px}
+.lang .active{background:#f28c28}
+.timer{
+ color:#d35400;
+ font-weight:bold;
+ font-size:17px;
+}
+#question{font-size:18px;font-weight:bold;line-height:1.6}
+#statements{line-height:1.8;color:#334155}
+.option{
+ display:block;
+ border:1px solid #d5dce6;
+ border-radius:8px;
+ padding:12px;
+ margin:10px 0;
+ cursor:pointer;
+ line-height:1.5;
+}
+.option:has(input:checked){
+ border-color:#087e8b;
+ background:#e9f8f8;
+}
+.option input{margin-right:9px}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:18px;
+}
+.nav button{flex:1}
+#result{display:none}
+.explain{
+ background:#f5f7fa;
+ border-left:4px solid #087e8b;
+ padding:12px;
+ margin:12px 0;
+ border-radius:6px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#64748b;
+ font-size:13px;
+}
+footer a{color:#087e8b;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3>GK GS MCQ SERIES</h3>
+ <p>UPSI | UPSSSC | UP POLICE | UPPCO | STATE EXAMS</p>
+</header>
+
+<div class="container">
+
+<div class="panel top">
+ <div class="lang">
+  <button id="enBtn" class="active" onclick="setLang('en')">English</button>
+  <button id="hiBtn" onclick="setLang('hi')">हिंदी</button>
+ </div>
+ <div class="timer">⏱️ <span id="time">10:00</span></div>
+</div>
+
+<div class="panel" id="quiz">
+ <div class="top">
+  <b id="qcount">Question 1 / 20</b>
+  <span id="marks">+1 / -0.25</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="statements"></div>
+ <div id="options"></div>
+
+ <div class="nav">
+  <button onclick="prevQ()" id="prev">Previous</button>
+  <button onclick="nextQ()" id="next">Next</button>
+ </div>
+ <button onclick="submitTest()" style="width:100%;margin-top:15px;background:#e56c26">
+ FINAL SUBMIT
+ </button>
+</div>
+
+<div class="panel" id="result">
+ <h2>TEST RESULT</h2>
+ <h3 id="score"></h3>
+ <p id="details"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATIONS</h3>
+ <div id="answers"></div>
+ <button onclick="location.reload()">RESTART SERIES</button>
+</div>
+
+</div>
+
+<footer>
+ GK | GS | CURRENT AFFAIRS | COMPUTER<br>
+ © 2026 TARGET STATE EXAM<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ JOIN TELEGRAM CHANNEL
+ </a>
+</footer>
+
+<script>
+const questions=[
+
+{
+q:"Consider the following statements about the Indian Constitution:",
+h:"भारतीय संविधान के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Article 32 provides the right to constitutional remedies.",
+"2. Article 21 deals with protection of life and personal liberty.",
+"3. Article 19 is available to all persons, irrespective of citizenship."
+],
+hs:[
+"1. अनुच्छेद 32 संवैधानिक उपचारों का अधिकार प्रदान करता है।",
+"2. अनुच्छेद 21 जीवन और व्यक्तिगत स्वतंत्रता के संरक्षण से संबंधित है।",
+"3. अनुच्छेद 19 सभी व्यक्तियों को नागरिकता की परवाह किए बिना प्राप्त है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:0,
+e:"Article 19 rights are available only to citizens, while Articles 21 and 32 have broader application.",
+eh:"अनुच्छेद 19 के अधिकार केवल नागरिकों को प्राप्त हैं, जबकि अनुच्छेद 21 और 32 का व्यापक दायरा है।"
+},
+
+{
+q:"Which of the following is the largest gland in the human body?",
+h:"मानव शरीर की सबसे बड़ी ग्रंथि कौन-सी है?",
+s:[],hs:[],
+o:["Pancreas","Liver","Thyroid","Pituitary"],
+oh:["अग्न्याशय","यकृत","थायरॉइड","पीयूष ग्रंथि"],
+a:1,
+e:"The liver is the largest gland in the human body.",
+eh:"यकृत मानव शरीर की सबसे बड़ी ग्रंथि है।"
+},
+
+{
+q:"Consider the following statements about photosynthesis:",
+h:"प्रकाश संश्लेषण के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Chlorophyll absorbs light energy.",
+"2. Oxygen released during photosynthesis comes from water.",
+"3. Photosynthesis occurs only at night."
+],
+hs:[
+"1. क्लोरोफिल प्रकाश ऊर्जा का अवशोषण करता है।",
+"2. प्रकाश संश्लेषण के दौरान निकलने वाली ऑक्सीजन जल से आती है।",
+"3. प्रकाश संश्लेषण केवल रात में होता है।"
+],
+o:["1 and 2 only","2 and 3 only","1 and 3 only","All three"],
+oh:["केवल 1 और 2","केवल 2 और 3","केवल 1 और 3","तीनों"],
+a:0,
+e:"Photosynthesis uses light energy. Oxygen is released through the splitting of water.",
+eh:"प्रकाश संश्लेषण में प्रकाश ऊर्जा का उपयोग होता है तथा जल के विघटन से ऑक्सीजन निकलती है।"
+},
+
+{
+q:"Who was the first Indian Governor-General of independent India?",
+h:"स्वतंत्र भारत के प्रथम भारतीय गवर्नर जनरल कौन थे?",
+s:[],hs:[],
+o:["Lord Mountbatten","C. Rajagopalachari","Dr. Rajendra Prasad","Jawaharlal Nehru"],
+oh:["लॉर्ड माउंटबेटन","सी. राजगोपालाचारी","डॉ. राजेंद्र प्रसाद","जवाहरलाल नेहरू"],
+a:1,
+e:"C. Rajagopalachari became the first Indian Governor-General in 1948.",
+eh:"सी. राजगोपालाचारी 1948 में स्वतंत्र भारत के प्रथम भारतीय गवर्नर जनरल बने।"
+},
+
+{
+q:"Which vitamin is essential for blood clotting?",
+h:"रक्त का थक्का जमने के लिए कौन-सा विटामिन आवश्यक है?",
+s:[],hs:[],
+o:["Vitamin A","Vitamin B12","Vitamin K","Vitamin D"],
+oh:["विटामिन A","विटामिन B12","विटामिन K","विटामिन D"],
+a:2,
+e:"Vitamin K plays an important role in blood clotting.",
+eh:"विटामिन K रक्त का थक्का जमाने में महत्वपूर्ण भूमिका निभाता है।"
+},
+
+{
+q:"The Tropic of Cancer passes through how many Indian states?",
+h:"कर्क रेखा भारत के कितने राज्यों से होकर गुजरती है?",
+s:[],hs:[],
+o:["6","7","8","9"],
+oh:["6","7","8","9"],
+a:2,
+e:"The Tropic of Cancer passes through eight Indian states.",
+eh:"कर्क रेखा भारत के आठ राज्यों से होकर गुजरती है।"
+},
+
+{
+q:"Which is the longest river flowing entirely within India?",
+h:"पूर्णतः भारत में बहने वाली सबसे लंबी नदी कौन-सी है?",
+s:[],hs:[],
+o:["Ganga","Godavari","Narmada","Krishna"],
+oh:["गंगा","गोदावरी","नर्मदा","कृष्णा"],
+a:1,
+e:"Godavari is the longest river flowing entirely within India.",
+eh:"गोदावरी पूर्णतः भारत में बहने वाली सबसे लंबी नदी है।"
+},
+
+{
+q:"Who founded the Brahmo Samaj?",
+h:"ब्रह्म समाज की स्थापना किसने की थी?",
+s:[],hs:[],
+o:["Swami Vivekananda","Raja Ram Mohan Roy","Dayanand Saraswati","Ishwar Chandra Vidyasagar"],
+oh:["स्वामी विवेकानंद","राजा राममोहन राय","दयानंद सरस्वती","ईश्वरचंद्र विद्यासागर"],
+a:1,
+e:"Raja Ram Mohan Roy founded the Brahmo Samaj in 1828.",
+eh:"राजा राममोहन राय ने 1828 में ब्रह्म समाज की स्थापना की थी।"
+},
+
+{
+q:"Which gas is mainly responsible for the greenhouse effect among the following?",
+h:"निम्नलिखित में से कौन-सी गैस ग्रीनहाउस प्रभाव में प्रमुख भूमिका निभाती है?",
+s:[],hs:[],
+o:["Oxygen","Nitrogen","Carbon dioxide","Hydrogen"],
+oh:["ऑक्सीजन","नाइट्रोजन","कार्बन डाइऑक्साइड","हाइड्रोजन"],
+a:2,
+e:"Carbon dioxide is an important greenhouse gas.",
+eh:"कार्बन डाइऑक्साइड एक प्रमुख ग्रीनहाउस गैस है।"
+},
+
+{
+q:"The Permanent Settlement was introduced by:",
+h:"स्थायी बंदोबस्त किसके द्वारा लागू किया गया था?",
+s:[],hs:[],
+o:["Lord Wellesley","Lord Cornwallis","Lord Dalhousie","Lord Curzon"],
+oh:["लॉर्ड वेलेजली","लॉर्ड कॉर्नवालिस","लॉर्ड डलहौजी","लॉर्ड कर्जन"],
+a:1,
+e:"Lord Cornwallis introduced the Permanent Settlement in Bengal in 1793.",
+eh:"लॉर्ड कॉर्नवालिस ने 1793 में बंगाल में स्थायी बंदोबस्त लागू किया था।"
+},
+
+{
+q:"Which part of the cell is known as the powerhouse of the cell?",
+h:"कोशिका का पावरहाउस किसे कहा जाता है?",
+s:[],hs:[],
+o:["Nucleus","Ribosome","Mitochondria","Golgi body"],
+oh:["केंद्रक","राइबोसोम","माइटोकॉन्ड्रिया","गॉल्जी बॉडी"],
+a:2,
+e:"Mitochondria produce most of the usable energy in the cell.",
+eh:"माइटोकॉन्ड्रिया कोशिका के लिए अधिकांश उपयोगी ऊर्जा का उत्पादन करता है।"
+},
+
+{
+q:"Which Schedule of the Constitution deals with the allocation of seats in the Rajya Sabha?",
+h:"संविधान की कौन-सी अनुसूची राज्यसभा में सीटों के आवंटन से संबंधित है?",
+s:[],hs:[],
+o:["Third Schedule","Fourth Schedule","Fifth Schedule","Seventh Schedule"],
+oh:["तीसरी अनुसूची","चौथी अनुसूची","पाँचवीं अनुसूची","सातवीं अनुसूची"],
+a:1,
+e:"The Fourth Schedule deals with allocation of seats in the Council of States.",
+eh:"चौथी अनुसूची में राज्यों की परिषद अर्थात राज्यसभा में सीटों के आवंटन का उल्लेख है।"
+},
+
+{
+q:"Which instrument is used to measure atmospheric pressure?",
+h:"वायुमंडलीय दाब मापने के लिए किस यंत्र का उपयोग किया जाता है?",
+s:[],hs:[],
+o:["Hygrometer","Barometer","Anemometer","Seismograph"],
+oh:["आर्द्रतामापी","बैरोमीटर","एनीमोमीटर","सीस्मोग्राफ"],
+a:1,
+e:"A barometer is used to measure atmospheric pressure.",
+eh:"बैरोमीटर का उपयोग वायुमंडलीय दाब मापने के लिए किया जाता है।"
+},
+
+{
+q:"The headquarters of the International Court of Justice is located at:",
+h:"अंतरराष्ट्रीय न्यायालय का मुख्यालय कहाँ स्थित है?",
+s:[],hs:[],
+o:["Geneva","New York","The Hague","Paris"],
+oh:["जिनेवा","न्यूयॉर्क","द हेग","पेरिस"],
+a:2,
+e:"The International Court of Justice is located in The Hague, Netherlands.",
+eh:"अंतरराष्ट्रीय न्यायालय नीदरलैंड के द हेग में स्थित है।"
+},
+
+{
+q:"Which soil is most suitable for cotton cultivation in India?",
+h:"भारत में कपास की खेती के लिए कौन-सी मिट्टी सर्वाधिक उपयुक्त है?",
+s:[],hs:[],
+o:["Laterite soil","Black soil","Red soil","Desert soil"],
+oh:["लैटेराइट मिट्टी","काली मिट्टी","लाल मिट्टी","मरुस्थलीय मिट्टी"],
+a:1,
+e:"Black soil retains moisture and is suitable for cotton cultivation.",
+eh:"काली मिट्टी नमी बनाए रखती है और कपास की खेती के लिए उपयुक्त है।"
+},
+
+{
+q:"Who was the first woman President of the Indian National Congress?",
+h:"भारतीय राष्ट्रीय कांग्रेस की प्रथम महिला अध्यक्ष कौन थीं?",
+s:[],hs:[],
+o:["Sarojini Naidu","Annie Besant","Vijayalakshmi Pandit","Sucheta Kripalani"],
+oh:["सरोजिनी नायडू","एनी बेसेंट","विजयलक्ष्मी पंडित","सुचेता कृपलानी"],
+a:1,
+e:"Annie Besant became the first woman President of INC in 1917.",
+eh:"एनी बेसेंट 1917 में कांग्रेस की पहली महिला अध्यक्ष बनीं।"
+},
+
+{
+q:"Which of the following is a non-renewable source of energy?",
+h:"निम्नलिखित में से कौन-सा ऊर्जा का अनवीकरणीय स्रोत है?",
+s:[],hs:[],
+o:["Solar energy","Wind energy","Coal","Tidal energy"],
+oh:["सौर ऊर्जा","पवन ऊर्जा","कोयला","ज्वारीय ऊर्जा"],
+a:2,
+e:"Coal is a fossil fuel and a non-renewable energy source.",
+eh:"कोयला एक जीवाश्म ईंधन और अनवीकरणीय ऊर्जा स्रोत है।"
+},
+
+{
+q:"The term 'Blue Revolution' is associated with:",
+h:"नीली क्रांति का संबंध किससे है?",
+s:[],hs:[],
+o:["Milk production","Fish production","Food grains","Oilseeds"],
+oh:["दुग्ध उत्पादन","मत्स्य उत्पादन","खाद्यान्न","तिलहन"],
+a:1,
+e:"Blue Revolution is associated with increased fish production.",
+eh:"नीली क्रांति का संबंध मत्स्य उत्पादन में वृद्धि से है।"
+},
+
+{
+q:"Which Article of the Indian Constitution deals with the Finance Commission?",
+h:"भारतीय संविधान का कौन-सा अनुच्छेद वित्त आयोग से संबंधित है?",
+s:[],hs:[],
+o:["Article 280","Article 324","Article 356","Article 368"],
+oh:["अनुच्छेद 280","अनुच्छेद 324","अनुच्छेद 356","अनुच्छेद 368"],
+a:0,
+e:"Article 280 provides for the Finance Commission.",
+eh:"अनुच्छेद 280 वित्त आयोग के गठन का प्रावधान करता है।"
+},
+
+{
+q:"Which layer of the atmosphere contains the ozone layer?",
+h:"वायुमंडल की किस परत में ओजोन परत पाई जाती है?",
+s:[],hs:[],
+o:["Troposphere","Stratosphere","Mesosphere","Thermosphere"],
+oh:["क्षोभमंडल","समतापमंडल","मध्यमंडल","तापमंडल"],
+a:1,
+e:"The ozone layer is mainly located in the stratosphere.",
+eh:"ओजोन परत मुख्यतः समतापमंडल में स्थित होती है।"
+}
+
+];
+
+let current=0;
+let lang="en";
+let selected=Array(questions.length).fill(-1);
+let seconds=600;
+let submitted=false;
+let timerInterval;
+
+function setLang(l){
+ lang=l;
+ document.getElementById("enBtn").classList.toggle("active",l==="en");
+ document.getElementById("hiBtn").classList.toggle("active",l==="hi");
+ render();
+}
+
+function render(){
+ let q=questions[current];
+ document.getElementById("qcount").innerText=
+ (lang==="en"?"Question ":"प्रश्न ")+(current+1)+" / "+questions.length;
+
+ document.getElementById("question").innerText=
+ lang==="en"?q.q:q.h;
+
+ document.getElementById("statements").innerHTML=
+ (lang==="en"?q.s:q.hs).map(x=>"<p>"+x+"</p>").join("");
+
+ document.getElementById("options").innerHTML="";
+ (lang==="en"?q.o:q.oh).forEach((op,i)=>{
+  let label=document.createElement("label");
+  label.className="option";
+  let radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=i;
+  radio.checked=selected[current]===i;
+  radio.onchange=()=>selected[current]=i;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(op));
+  document.getElementById("options").appendChild(label);
+ });
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===questions.length-1;
+}
+
+function nextQ(){
+ if(current<questions.length-1){current++;render()}
+}
+function prevQ(){
+ if(current>0){current--;render()}
+}
+
+function submitTest(){
+ if(submitted)return;
+ if(!confirm(lang==="en"?"Are you sure you want to submit?":"क्या आप टेस्ट सबमिट करना चाहते हैं?"))return;
+ submitted=true;
+ clearInterval(timerInterval);
+
+ let correct=0,wrong=0,skip=0;
+ questions.forEach((q,i)=>{
+  if(selected[i]===-1)skip++;
+  else if(selected[i]===q.a)correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*0.25;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("score").innerText=
+ "Score: "+score.toFixed(2)+" / "+questions.length;
+ document.getElementById("details").innerText=
+ "Correct: "+correct+" | Wrong: "+wrong+" | Skipped: "+skip;
+
+ document.getElementById("answers").innerHTML=
+ questions.map((q,i)=>`
+ <div class="explain">
+ <b>Q${i+1}. ${lang==="en"?q.q:q.h}</b><br>
+ <b>Correct Answer:</b>
+ ${lang==="en"?q.o[q.a]:q.oh[q.a]}<br>
+ <b>Your Answer:</b>
+ ${selected[i]===-1?"Not Attempted":
+ (lang==="en"?q.o[selected[i]]:q.oh[selected[i]])}<br>
+ <b>Explanation:</b>
+ ${lang==="en"?q.e:q.eh}
+ </div>
+ `).join("");
+}
+
+function updateTimer(){
+ if(seconds<=0){
+  document.getElementById("time").innerText="00:00";
+  submitTest();
+  return;
+ }
+ seconds--;
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ document.getElementById("time").innerText=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+render();
+timerInterval=setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
