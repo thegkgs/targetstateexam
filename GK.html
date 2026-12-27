@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f1f5f9;font-family:Arial,sans-serif;color:#172554}
+header{background:#142b50;color:white;text-align:center;padding:22px}
+header h1{margin:0}
+.container{max-width:800px;margin:20px auto;padding:12px}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:16px;box-shadow:0 2px 10px #0001}
+.info{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+#timer{color:#dc2626;font-weight:bold}
+.option{display:block;background:#f1f5f9;padding:13px;margin:10px 0;border-radius:7px;cursor:pointer}
+.option:hover{background:#dbeafe}
+button{border:0;border-radius:7px;padding:12px 18px;background:#174ea6;color:white;font-size:15px;cursor:pointer}
+button:disabled{opacity:.5}
+.actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap}
+#quiz,#result{display:none}
+.correct{color:green}
+.wrong{color:#dc2626}
+</style>
+</head>
+<body>
+
+<header>
+<h1>TARGET STATE EXAM</h1>
+<p>GENERAL KNOWLEDGE MOCK TEST</p>
+</header>
+
+<div class="container">
+
+<div class="card">
+<h2>भारत सामान्य ज्ञान टेस्ट</h2>
+<div class="info">
+<span>कुल प्रश्न: 20</span>
+<span>कुल अंक: 20</span>
+<span>समय: 15 मिनट</span>
+</div>
+<p>सभी प्रश्न हल करने के बाद Submit Test दबाएं।</p>
+<button id="startBtn" onclick="startTest()">START TEST</button>
+</div>
+
+<div id="quiz" class="card">
+<div class="info">
+<b id="progress"></b>
+<b>समय: <span id="timer">15:00</span></b>
+</div>
+<hr>
+<h3 id="question"></h3>
+<div id="options"></div>
+<div class="actions">
+<button onclick="previousQuestion()">Previous</button>
+<button onclick="nextQuestion()" id="nextBtn">Next</button>
+<button onclick="finishTest()">Submit Test</button>
+</div>
+</div>
+
+<div id="result" class="card">
+<h2>आपका परीक्षा परिणाम</h2>
+<h2 id="score"></h2>
+<p id="percentage"></p>
+<p id="attempted"></p>
+<hr>
+<h3>Answer Key एवं Explanation</h3>
+<div id="review"></div>
+<button onclick="location.reload()">Retake Test</button>
+</div>
+
+</div>
+
+<script>
+const questions = [
+{
+q:"भारतीय संविधान कब लागू हुआ?",
+o:["15 अगस्त 1947","26 जनवरी 1950","26 नवंबर 1949","2 अक्टूबर 1950"],
+a:1,e:"भारतीय संविधान 26 जनवरी 1950 को लागू हुआ।"
+},
+{
+q:"भारत का राष्ट्रीय पशु कौन है?",
+o:["शेर","हाथी","बाघ","तेंदुआ"],
+a:2,e:"बाघ भारत का राष्ट्रीय पशु है।"
+},
+{
+q:"भारत के प्रथम राष्ट्रपति कौन थे?",
+o:["डॉ. राजेंद्र प्रसाद","डॉ. राधाकृष्णन","जवाहरलाल नेहरू","सरदार पटेल"],
+a:0,e:"डॉ. राजेंद्र प्रसाद भारत के प्रथम राष्ट्रपति थे।"
+},
+{
+q:"भारतीय संविधान में मौलिक अधिकार किस भाग में हैं?",
+o:["भाग I","भाग II","भाग III","भाग IV"],
+a:2,e:"मौलिक अधिकार संविधान के भाग III में हैं।"
+},
+{
+q:"भारत की सबसे लंबी नदी कौन-सी है?",
+o:["यमुना","गंगा","गोदावरी","नर्मदा"],
+a:1,e:"गंगा भारत की सबसे लंबी नदी है।"
+},
+{
+q:"भारत का राष्ट्रीय गान किसने लिखा?",
+o:["बंकिम चंद्र चटर्जी","रवींद्रनाथ टैगोर","प्रेमचंद","महात्मा गांधी"],
+a:1,e:"जन गण मन की रचना रवींद्रनाथ टैगोर ने की।"
+},
+{
+q:"प्लासी का युद्ध कब हुआ था?",
+o:["1757","1764","1857","1773"],
+a:0,e:"प्लासी का युद्ध 1757 में हुआ था।"
+},
+{
+q:"भारत छोड़ो आंदोलन कब शुरू हुआ?",
+o:["1920","1930","1942","1947"],
+a:2,e:"भारत छोड़ो आंदोलन अगस्त 1942 में शुरू हुआ।"
+},
+{
+q:"भारत की राजधानी क्या है?",
+o:["मुंबई","कोलकाता","नई दिल्ली","चेन्नई"],
+a:2,e:"भारत की राजधानी नई दिल्ली है।"
+},
+{
+q:"सूर्य के सबसे निकट ग्रह कौन-सा है?",
+o:["शुक्र","बुध","पृथ्वी","मंगल"],
+a:1,e:"बुध सूर्य के सबसे निकट ग्रह है।"
+},
+{
+q:"भारतीय रिजर्व बैंक की स्थापना कब हुई?",
+o:["1930","1935","1947","1950"],
+a:1,e:"RBI की स्थापना 1 अप्रैल 1935 को हुई।"
+},
+{
+q:"पंचायती राज व्यवस्था को संवैधानिक दर्जा किस संशोधन से मिला?",
+o:["42वां","44वां","73वां","74वां"],
+a:2,e:"73वें संविधान संशोधन अधिनियम, 1992 से पंचायती राज को संवैधानिक दर्जा मिला।"
+},
+{
+q:"क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य कौन-सा है?",
+o:["उत्तर प्रदेश","मध्य प्रदेश","राजस्थान","महाराष्ट्र"],
+a:2,e:"राजस्थान क्षेत्रफल की दृष्टि से भारत का सबसे बड़ा राज्य है।"
+},
+{
+q:"सांची स्तूप किस राज्य में स्थित है?",
+o:["उत्तर प्रदेश","मध्य प्रदेश","बिहार","राजस्थान"],
+a:1,e:"सांची स्तूप मध्य प्रदेश में स्थित है।"
+},
+{
+q:"भारत में हरित क्रांति के जनक किसे कहा जाता है?",
+o:["एम.एस. स्वामीनाथन","वर्गीज कुरियन","होमी भाभा","सी.वी. रमन"],
+a:0,e:"भारत में हरित क्रांति के जनक एम.एस. स्वामीनाथन हैं।"
+},
+{
+q:"भारतीय संविधान की प्रारूप समिति के अध्यक्ष कौन थे?",
+o:["जवाहरलाल नेहरू","डॉ. बी.आर. आंबेडकर","राजेंद्र प्रसाद","सरदार पटेल"],
+a:1,e:"डॉ. बी.आर. आंबेडकर प्रारूप समिति के अध्यक्ष थे।"
+},
+{
+q:"काजीरंगा राष्ट्रीय उद्यान किस राज्य में है?",
+o:["असम","सिक्किम","मेघालय","मणिपुर"],
+a:0,e:"काजीरंगा राष्ट्रीय उद्यान असम में स्थित है।"
+},
+{
+q:"श्वेत क्रांति का संबंध किससे है?",
+o:["गेहूं","दूध","मछली","तेल"],
+a:1,e:"श्वेत क्रांति का संबंध दुग्ध उत्पादन से है।"
+},
+{
+q:"भारत का राष्ट्रीय जलीय जीव कौन है?",
+o:["मगरमच्छ","गंगा नदी डॉल्फिन","कछुआ","व्हेल"],
+a:1,e:"गंगा नदी डॉल्फिन भारत का राष्ट्रीय जलीय जीव है।"
+},
+{
+q:"संयुक्त राष्ट्र संघ की स्थापना कब हुई?",
+o:["1942","1945","1947","1950"],
+a:1,e:"संयुक्त राष्ट्र संघ की स्थापना 24 अक्टूबर 1945 को हुई।"
+}
+];
+
+let current=0;
+let answers=Array(questions.length).fill(-1);
+let time=900;
+let interval;
+let submitted=false;
+
+function startTest(){
+document.getElementById("startBtn").disabled=true;
+document.getElementById("quiz").style.display="block";
+showQuestion();
+interval=setInterval(()=>{
+time--;
+let m=Math.floor(time/60);
+let s=time%60;
+document.getElementById("timer").textContent=
+String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+if(time<=0)finishTest();
+},1000);
+}
+
+function showQuestion(){
+let q=questions[current];
+document.getElementById("progress").textContent=
+"Question "+(current+1)+" / "+questions.length;
+document.getElementById("question").textContent=q.q;
+let html="";
+q.o.forEach((option,i)=>{
+html+=`<label class="option">
+<input type="radio" name="answer" value="${i}"
+${answers[current]===i?"checked":""}
+onchange="saveAnswer(${i})">
+${String.fromCharCode(65+i)}. ${option}
+</label>`;
+});
+document.getElementById("options").innerHTML=html;
+document.getElementById("nextBtn").textContent=
+current===questions.length-1?"Last Question":"Next";
+}
+
+function saveAnswer(i){answers[current]=i}
+
+function nextQuestion(){
+if(current<questions.length-1){
+current++;
+showQuestion();
+}
+}
+
+function previousQuestion(){
+if(current>0){
+current--;
+showQuestion();
+}
+}
+
+function finishTest(){
+if(submitted)return;
+submitted=true;
+clearInterval(interval);
+let correct=0,attempt=0,review="";
+questions.forEach((q,i)=>{
+if(answers[i]!==-1)attempt++;
+if(answers[i]===q.a)correct++;
+review+=`<div class="card">
+<b>Q${i+1}. ${q.q}</b>
+<p>आपका उत्तर: ${answers[i]===-1?"Attempt नहीं किया":q.o[answers[i]]}</p>
+<p class="correct">सही उत्तर: ${q.o[q.a]}</p>
+<p>${q.e}</p>
+</div>`;
+});
+document.getElementById("quiz").style.display="none";
+document.getElementById("result").style.display="block";
+document.getElementById("score").textContent=
+correct+" / "+questions.length+" अंक";
+document.getElementById("percentage").textContent=
+"प्रतिशत: "+(correct/questions.length*100)+"%";
+document.getElementById("attempted").textContent=
+"Attempted: "+attempt+" | Unattempted: "+(questions.length-attempt);
+document.getElementById("review").innerHTML=review;
+}
+</script>
+</body>
+</html>
