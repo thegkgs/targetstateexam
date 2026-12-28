@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | COMPUTER-01</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#172033;
+}
+header{
+ background:linear-gradient(135deg,#101d39,#087e8b);
+ color:white;
+ padding:22px 12px;
+ text-align:center;
+}
+.logo{
+ width:60px;
+ height:60px;
+ background:#ff8c00;
+ color:#ffffff;
+ border:2px solid #ffffff;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:auto;
+ font-weight:900;
+ font-size:20px;
+ letter-spacing:1px;
+ box-shadow:0 3px 12px #ff8c0066;
+}
+header h2{margin:10px 0 5px}
+header p{margin:5px;font-size:12px;letter-spacing:2px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.panel{
+ background:white;
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:14px;
+ box-shadow:0 3px 12px #00000012;
+}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ background:#087e8b;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.4}
+.lang button{padding:8px 14px}
+.lang .active{background:#f28c28}
+.timer{
+ color:#d35400;
+ font-weight:bold;
+ font-size:17px;
+}
+#question{font-size:18px;font-weight:bold;line-height:1.6}
+#statements{line-height:1.8;color:#334155}
+.option{
+ display:block;
+ border:1px solid #d5dce6;
+ border-radius:8px;
+ padding:12px;
+ margin:10px 0;
+ cursor:pointer;
+ line-height:1.5;
+}
+.option:has(input:checked){
+ border-color:#087e8b;
+ background:#e9f8f8;
+}
+.option input{margin-right:9px}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:18px;
+}
+.nav button{flex:1}
+#result{display:none}
+.explain{
+ background:#f5f7fa;
+ border-left:4px solid #087e8b;
+ padding:12px;
+ margin:12px 0;
+ border-radius:6px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#64748b;
+ font-size:13px;
+}
+footer a{color:#087e8b;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3>GK GS MCQ SERIES</h3>
+ <p>A.H.C | UPSSSC | UP POLICE | STATE EXAMS</p>
+</header>
+
+<div class="container">
+
+<div class="panel top">
+ <div class="lang">
+  <button id="enBtn" class="active" onclick="setLang('en')">English</button>
+  <button id="hiBtn" onclick="setLang('hi')">हिंदी</button>
+ </div>
+ <div class="timer"> <span id="time">10:00</span></div>
+</div>
+
+<div class="panel" id="quiz">
+ <div class="top">
+  <b id="qcount">Question 1 / 20</b>
+  <span id="marks">+1 / -0.25</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="statements"></div>
+ <div id="options"></div>
+
+ <div class="nav">
+  <button onclick="prevQ()" id="prev">Previous</button>
+  <button onclick="nextQ()" id="next">Next</button>
+ </div>
+ <button onclick="submitTest()" style="width:100%;margin-top:15px;background:#e56c26">
+ FINAL SUBMIT
+ </button>
+</div>
+
+<div class="panel" id="result">
+ <h2>TEST RESULT</h2>
+ <h3 id="score"></h3>
+ <p id="details"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATIONS</h3>
+ <div id="answers"></div>
+ <button onclick="location.reload()">RESTART SERIES</button>
+</div>
+
+</div>
+
+<footer>
+ GK | GS | CURRENT AFFAIRS | COMPUTER<br>
+ © 2026 TARGET STATE EXAM<br>
+ CREATED BY — बागी<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ JOIN TELEGRAM CHANNEL
+ </a>
+</footer>
+
+<script>
+const questions=[
+
+{
+q:"Consider the following statements about semiconductor memory:",
+h:"सेमीकंडक्टर मेमोरी के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. EPROM is erased using ultraviolet light.",
+"2. EEPROM can be erased electrically.",
+"3. Flash memory is a form of EEPROM."
+],
+hs:[
+"1. EPROM को पराबैंगनी प्रकाश से मिटाया जाता है।",
+"2. EEPROM को विद्युत द्वारा मिटाया जा सकता है।",
+"3. फ्लैश मेमोरी EEPROM का ही एक रूप है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about number systems:",
+h:"संख्या पद्धतियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. (2F)16 equals (47)10.",
+"2. (101.101)2 equals (5.625)10.",
+"3. The 8-bit 2's complement of 00000101 is 11111010."
+],
+hs:[
+"1. (2F)16, (47)10 के बराबर है।",
+"2. (101.101)2, (5.625)10 के बराबर है।",
+"3. 00000101 का 8-बिट 2's कॉम्प्लीमेंट 11111010 है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The 2's complement of 00000101 is 11111011.",
+eh:"00000101 का 2's कॉम्प्लीमेंट 11111011 होता है।"
+},
+{
+q:"Consider the following statements about data representation:",
+h:"डेटा निरूपण के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The range of 8-bit 2's complement numbers is -128 to +127.",
+"2. The BCD representation of decimal 12 is 1100.",
+"3. 1's complement has two representations of zero."
+],
+hs:[
+"1. 8-बिट 2's कॉम्प्लीमेंट संख्याओं की सीमा -128 से +127 है।",
+"2. दशमलव 12 का BCD निरूपण 1100 है।",
+"3. 1's कॉम्प्लीमेंट में शून्य के दो निरूपण होते हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The BCD form of 12 is 0001 0010; 1100 is its pure binary form.",
+eh:"12 का BCD रूप 0001 0010 है; 1100 उसका शुद्ध बाइनरी रूप है।"
+},
+{
+q:"Consider the following statements about character encoding:",
+h:"कैरेक्टर एन्कोडिंग के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Standard ASCII is a 7-bit code.",
+"2. The ASCII value of capital 'A' is 97.",
+"3. UTF-8 is a variable-length encoding."
+],
+hs:[
+"1. मानक ASCII एक 7-बिट कोड है।",
+"2. बड़े अक्षर 'A' का ASCII मान 97 है।",
+"3. UTF-8 परिवर्तनीय लंबाई वाली एन्कोडिंग है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The ASCII value of 'A' is 65; 97 is for 'a'.",
+eh:"'A' का ASCII मान 65 है; 97 'a' का है।"
+},
+{
+q:"Consider the following statements about the OSI model:",
+h:"OSI मॉडल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Encryption is a function associated with the Presentation layer.",
+"2. TCP works at the Transport layer.",
+"3. IP works at the Network layer."
+],
+hs:[
+"1. एन्क्रिप्शन प्रेजेंटेशन लेयर से संबंधित कार्य है।",
+"2. TCP ट्रांसपोर्ट लेयर पर कार्य करता है।",
+"3. IP नेटवर्क लेयर पर कार्य करता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about internet protocols:",
+h:"इंटरनेट प्रोटोकॉल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. TCP is a connection-oriented protocol.",
+"2. UDP guarantees delivery of data.",
+"3. DNS resolves domain names into IP addresses."
+],
+hs:[
+"1. TCP एक कनेक्शन-ओरिएंटेड प्रोटोकॉल है।",
+"2. UDP डेटा पहुँचने की गारंटी देता है।",
+"3. DNS डोमेन नाम को IP एड्रेस में बदलता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"UDP does not guarantee delivery.",
+eh:"UDP डेटा पहुँचने की गारंटी नहीं देता।"
+},
+{
+q:"Consider the following statements about default port numbers:",
+h:"डिफॉल्ट पोर्ट नंबर के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. SMTP uses port 110 by default.",
+"2. HTTP uses port 80 by default.",
+"3. HTTPS uses port 443 by default."
+],
+hs:[
+"1. SMTP डिफॉल्ट रूप से पोर्ट 110 का उपयोग करता है।",
+"2. HTTP डिफॉल्ट रूप से पोर्ट 80 का उपयोग करता है।",
+"3. HTTPS डिफॉल्ट रूप से पोर्ट 443 का उपयोग करता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"SMTP uses port 25; port 110 is used by POP3.",
+eh:"SMTP पोर्ट 25 का उपयोग करता है; पोर्ट 110 POP3 का है।"
+},
+{
+q:"Consider the following statements about IPv4 addressing:",
+h:"IPv4 एड्रेसिंग के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. 127.0.0.1 is a loopback address.",
+"2. 192.168.1.1 is a private address.",
+"3. In classful addressing, the first octet of Class B ranges from 128 to 191."
+],
+hs:[
+"1. 127.0.0.1 एक लूपबैक एड्रेस है।",
+"2. 192.168.1.1 एक प्राइवेट एड्रेस है।",
+"3. क्लासफुल एड्रेसिंग में क्लास B का पहला ऑक्टेट 128 से 191 तक होता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about CPU scheduling:",
+h:"CPU शेड्यूलिंग के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Round Robin uses a time quantum.",
+"2. FCFS is a preemptive algorithm.",
+"3. SJF gives minimum average waiting time when all processes arrive together."
+],
+hs:[
+"1. राउंड रॉबिन टाइम क्वांटम का उपयोग करता है।",
+"2. FCFS एक प्रीएम्प्टिव एल्गोरिद्म है।",
+"3. सभी प्रोसेस एक साथ आने पर SJF न्यूनतम औसत प्रतीक्षा समय देता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"FCFS is a non-preemptive algorithm.",
+eh:"FCFS एक नॉन-प्रीएम्प्टिव एल्गोरिद्म है।"
+},
+{
+q:"Consider the following statements about operating system concepts:",
+h:"ऑपरेटिंग सिस्टम की अवधारणाओं के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Circular wait is a necessary condition for deadlock.",
+"2. Preemption of resources is a necessary condition for deadlock.",
+"3. Thrashing is associated with excessive paging."
+],
+hs:[
+"1. सर्कुलर वेट डेडलॉक की एक आवश्यक शर्त है।",
+"2. संसाधनों का प्रीएम्प्शन डेडलॉक की आवश्यक शर्त है।",
+"3. थ्रैशिंग का संबंध अत्यधिक पेजिंग से है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The necessary condition for deadlock is no preemption, not preemption.",
+eh:"डेडलॉक की आवश्यक शर्त नो-प्रीएम्प्शन है, प्रीएम्प्शन नहीं।"
+},
+{
+q:"Consider the following statements about memory management:",
+h:"मेमोरी प्रबंधन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Pure paging suffers from external fragmentation.",
+"2. Virtual memory makes use of secondary storage.",
+"3. Segmentation can cause external fragmentation."
+],
+hs:[
+"1. शुद्ध पेजिंग में बाहरी विखंडन होता है।",
+"2. वर्चुअल मेमोरी द्वितीयक भंडारण का उपयोग करती है।",
+"3. सेगमेंटेशन से बाहरी विखंडन हो सकता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Pure paging avoids external fragmentation but may cause internal fragmentation.",
+eh:"शुद्ध पेजिंग में बाहरी विखंडन नहीं होता, आंतरिक विखंडन हो सकता है।"
+},
+{
+q:"Consider the following statements about SQL and DBMS:",
+h:"SQL और DBMS के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. CREATE is a DDL command.",
+"2. TRUNCATE is classified as a DDL command.",
+"3. 'A' in ACID stands for Atomicity."
+],
+hs:[
+"1. CREATE एक DDL कमांड है।",
+"2. TRUNCATE को DDL कमांड में रखा जाता है।",
+"3. ACID में 'A' का अर्थ Atomicity है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about database normalisation:",
+h:"डेटाबेस नॉर्मलाइजेशन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. 1NF removes transitive dependency.",
+"2. 2NF removes partial dependency.",
+"3. A relation in 3NF is also in 2NF."
+],
+hs:[
+"1. 1NF ट्रांजिटिव निर्भरता को हटाता है।",
+"2. 2NF आंशिक निर्भरता को हटाता है।",
+"3. 3NF में स्थित रिलेशन 2NF में भी होता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Transitive dependency is removed in 3NF.",
+eh:"ट्रांजिटिव निर्भरता 3NF में हटाई जाती है।"
+},
+{
+q:"Consider the following statements about MS Excel formulas:",
+h:"MS Excel के सूत्रों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The formula =-2^2 returns 4.",
+"2. The formula =2+3*4 returns 20.",
+"3. VLOOKUP searches for the value in the first column of the table range."
+],
+hs:[
+"1. सूत्र =-2^2 का परिणाम 4 आता है।",
+"2. सूत्र =2+3*4 का परिणाम 20 आता है।",
+"3. VLOOKUP टेबल रेंज के पहले कॉलम में मान खोजता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Multiplication is done first, so =2+3*4 returns 14.",
+eh:"पहले गुणा होता है, इसलिए =2+3*4 का परिणाम 14 है।"
+},
+{
+q:"Consider the following statements about logic gates:",
+h:"लॉजिक गेट के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. XNOR of inputs 0 and 0 is 0.",
+"2. XOR gives 1 when two inputs differ.",
+"3. NAND of inputs 1 and 1 is 0."
+],
+hs:[
+"1. इनपुट 0 और 0 पर XNOR का आउटपुट 0 होता है।",
+"2. दो इनपुट अलग होने पर XOR 1 देता है।",
+"3. इनपुट 1 और 1 पर NAND का आउटपुट 0 होता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"XNOR gives 1 when both inputs are the same.",
+eh:"दोनों इनपुट समान होने पर XNOR 1 देता है।"
+},
+{
+q:"Consider the following statements about data structures:",
+h:"डेटा स्ट्रक्चर के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Binary search requires sorted data.",
+"2. A stack follows the FIFO principle.",
+"3. A simple queue follows the FIFO principle."
+],
+hs:[
+"1. बाइनरी सर्च के लिए डेटा क्रमबद्ध होना चाहिए।",
+"2. स्टैक FIFO सिद्धांत पर कार्य करता है।",
+"3. साधारण क्यू FIFO सिद्धांत पर कार्य करती है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"A stack follows LIFO.",
+eh:"स्टैक LIFO सिद्धांत पर कार्य करता है।"
+},
+{
+q:"Consider the following statements about time complexity:",
+h:"टाइम कॉम्प्लेक्सिटी के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The worst-case complexity of Quick Sort is O(n²).",
+"2. The worst-case complexity of Merge Sort is O(n log n).",
+"3. The worst-case complexity of binary search is O(n)."
+],
+hs:[
+"1. क्विक सॉर्ट की वर्स्ट-केस कॉम्प्लेक्सिटी O(n²) है।",
+"2. मर्ज सॉर्ट की वर्स्ट-केस कॉम्प्लेक्सिटी O(n log n) है।",
+"3. बाइनरी सर्च की वर्स्ट-केस कॉम्प्लेक्सिटी O(n) है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The worst-case complexity of binary search is O(log n).",
+eh:"बाइनरी सर्च की वर्स्ट-केस कॉम्प्लेक्सिटी O(log n) है।"
+},
+{
+q:"Consider the following statements about cyber law and security in India:",
+h:"भारत में साइबर कानून और सुरक्षा के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. CERT-In functions under the Ministry of Home Affairs.",
+"2. The IT Act, 2000 came into force on 17 October 2000.",
+"3. Section 66A of the IT Act was struck down in 2015."
+],
+hs:[
+"1. CERT-In गृह मंत्रालय के अधीन कार्य करता है।",
+"2. IT अधिनियम, 2000, 17 अक्टूबर 2000 को लागू हुआ।",
+"3. IT अधिनियम की धारा 66A को 2015 में रद्द किया गया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"CERT-In functions under the Ministry of Electronics and IT.",
+eh:"CERT-In इलेक्ट्रॉनिकी और आईटी मंत्रालय के अधीन कार्य करता है।"
+},
+{
+q:"Consider the following statements about digital signatures:",
+h:"डिजिटल हस्ताक्षर के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. A digital signature by itself keeps the message confidential.",
+"2. It is created using the sender's private key.",
+"3. It is verified using the sender's public key."
+],
+hs:[
+"1. डिजिटल हस्ताक्षर अपने आप संदेश को गोपनीय रखता है।",
+"2. यह प्रेषक की प्राइवेट की से बनाया जाता है।",
+"3. इसे प्रेषक की पब्लिक की से सत्यापित किया जाता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"A digital signature gives authentication and integrity, not confidentiality by itself.",
+eh:"डिजिटल हस्ताक्षर प्रमाणीकरण और अखंडता देता है, अपने आप गोपनीयता नहीं।"
+},
+{
+q:"Consider the following statements about early computers:",
+h:"प्रारंभिक कंप्यूटरों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. ENIAC used vacuum tubes.",
+"2. UNIVAC I was based on transistors.",
+"3. Intel 4004 was the first commercially available microprocessor."
+],
+hs:[
+"1. ENIAC में वैक्यूम ट्यूब का उपयोग हुआ था।",
+"2. UNIVAC I ट्रांजिस्टर पर आधारित था।",
+"3. Intel 4004 पहला व्यावसायिक रूप से उपलब्ध माइक्रोप्रोसेसर था।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"UNIVAC I used vacuum tubes.",
+eh:"UNIVAC I में वैक्यूम ट्यूब का उपयोग हुआ था।"
+},
+
+];
+
+let current=0;
+let lang="en";
+let selected=Array(questions.length).fill(-1);
+let seconds=600;
+let submitted=false;
+let timerInterval;
+
+function setLang(l){
+ lang=l;
+ document.getElementById("enBtn").classList.toggle("active",l==="en");
+ document.getElementById("hiBtn").classList.toggle("active",l==="hi");
+ render();
+}
+
+function render(){
+ let q=questions[current];
+ document.getElementById("qcount").innerText=
+ (lang==="en"?"Question ":"प्रश्न ")+(current+1)+" / "+questions.length;
+
+ document.getElementById("question").innerText=
+ lang==="en"?q.q:q.h;
+
+ document.getElementById("statements").innerHTML=
+ (lang==="en"?q.s:q.hs).map(x=>"<p>"+x+"</p>").join("");
+
+ document.getElementById("options").innerHTML="";
+ (lang==="en"?q.o:q.oh).forEach((op,i)=>{
+  let label=document.createElement("label");
+  label.className="option";
+  let radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=i;
+  radio.checked=selected[current]===i;
+  radio.onchange=()=>selected[current]=i;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(op));
+  document.getElementById("options").appendChild(label);
+ });
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===questions.length-1;
+}
+
+function nextQ(){
+ if(current<questions.length-1){current++;render()}
+}
+function prevQ(){
+ if(current>0){current--;render()}
+}
+
+function submitTest(){
+ if(submitted)return;
+ if(!confirm(lang==="en"?"Are you sure you want to submit?":"क्या आप टेस्ट सबमिट करना चाहते हैं?"))return;
+ submitted=true;
+ clearInterval(timerInterval);
+
+ let correct=0,wrong=0,skip=0;
+ questions.forEach((q,i)=>{
+  if(selected[i]===-1)skip++;
+  else if(selected[i]===q.a)correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*0.25;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("score").innerText=
+ "Score: "+score.toFixed(2)+" / "+questions.length;
+ document.getElementById("details").innerText=
+ "Correct: "+correct+" | Wrong: "+wrong+" | Skipped: "+skip;
+
+ document.getElementById("answers").innerHTML=
+ questions.map((q,i)=>`
+ <div class="explain">
+ <b>Q${i+1}. ${lang==="en"?q.q:q.h}</b><br>
+ <b>Correct Answer:</b>
+ ${lang==="en"?q.o[q.a]:q.oh[q.a]}<br>
+ <b>Your Answer:</b>
+ ${selected[i]===-1?"Not Attempted":
+ (lang==="en"?q.o[selected[i]]:q.oh[selected[i]])}<br>
+ <b>Explanation:</b>
+ ${lang==="en"?q.e:q.eh}
+ </div>
+ `).join("");
+}
+
+function updateTimer(){
+ if(seconds<=0){
+  document.getElementById("time").innerText="00:00";
+  submitTest();
+  return;
+ }
+ seconds--;
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ document.getElementById("time").innerText=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+render();
+timerInterval=setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
