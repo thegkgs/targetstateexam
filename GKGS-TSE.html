@@ -1,0 +1,668 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | GK GS MCQ Series</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#172033;
+}
+header{
+ background:linear-gradient(135deg,#101d39,#087e8b);
+ color:white;
+ padding:22px 12px;
+ text-align:center;
+}
+.logo{
+ width:60px;
+ height:60px;
+ background:#ff8c00;
+ color:#ffffff;
+ border:2px solid #ffffff;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:auto;
+ font-weight:900;
+ font-size:20px;
+ letter-spacing:1px;
+ box-shadow:0 3px 12px #ff8c0066;
+}
+header h2{margin:10px 0 5px}
+header p{margin:5px;font-size:12px;letter-spacing:2px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.panel{
+ background:white;
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:14px;
+ box-shadow:0 3px 12px #00000012;
+}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ background:#087e8b;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.4}
+.lang button{padding:8px 14px}
+.lang .active{background:#f28c28}
+.timer{
+ color:#d35400;
+ font-weight:bold;
+ font-size:17px;
+}
+#question{font-size:18px;font-weight:bold;line-height:1.6}
+#statements{line-height:1.8;color:#334155}
+.option{
+ display:block;
+ border:1px solid #d5dce6;
+ border-radius:8px;
+ padding:12px;
+ margin:10px 0;
+ cursor:pointer;
+ line-height:1.5;
+}
+.option:has(input:checked){
+ border-color:#087e8b;
+ background:#e9f8f8;
+}
+.option input{margin-right:9px}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:18px;
+}
+.nav button{flex:1}
+#result{display:none}
+.explain{
+ background:#f5f7fa;
+ border-left:4px solid #087e8b;
+ padding:12px;
+ margin:12px 0;
+ border-radius:6px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#64748b;
+ font-size:13px;
+}
+footer a{color:#087e8b;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3>GK GS MCQ SERIES</h3>
+ <p>UPSI | UPSSSC | UP POLICE | UPPCO | STATE EXAMS</p>
+</header>
+
+<div class="container">
+
+<div class="panel top">
+ <div class="lang">
+  <button id="enBtn" class="active" onclick="setLang('en')">English</button>
+  <button id="hiBtn" onclick="setLang('hi')">हिंदी</button>
+ </div>
+ <div class="timer">⏱️ <span id="time">10:00</span></div>
+</div>
+
+<div class="panel" id="quiz">
+ <div class="top">
+  <b id="qcount">Question 1 / 20</b>
+  <span id="marks">+1 / -0.25</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="statements"></div>
+ <div id="options"></div>
+
+ <div class="nav">
+  <button onclick="prevQ()" id="prev">Previous</button>
+  <button onclick="nextQ()" id="next">Next</button>
+ </div>
+ <button onclick="submitTest()" style="width:100%;margin-top:15px;background:#e56c26">
+ FINAL SUBMIT
+ </button>
+</div>
+
+<div class="panel" id="result">
+ <h2>TEST RESULT</h2>
+ <h3 id="score"></h3>
+ <p id="details"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATIONS</h3>
+ <div id="answers"></div>
+ <button onclick="location.reload()">RESTART SERIES</button>
+</div>
+
+</div>
+
+<footer>
+ GK | GS | CURRENT AFFAIRS | COMPUTER<br>
+ © 2026 TARGET STATE EXAM<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ JOIN TELEGRAM CHANNEL
+ </a>
+</footer>
+
+<script>
+const questions=[
+
+{
+q:"Consider the following statements about the Rajya Sabha:",
+h:"राज्यसभा के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. It is a permanent House and is not subject to dissolution.",
+"2. A Money Bill can be introduced only in the Lok Sabha.",
+"3. The Vice-President is a member of the Rajya Sabha."
+],
+hs:[
+"1. यह एक स्थायी सदन है और इसका विघटन नहीं होता।",
+"2. धन विधेयक केवल लोकसभा में प्रस्तुत किया जा सकता है।",
+"3. उपराष्ट्रपति राज्यसभा का सदस्य होता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The Vice-President is the ex-officio Chairman of the Rajya Sabha but not its member.",
+eh:"उपराष्ट्रपति राज्यसभा का पदेन सभापति होता है, सदस्य नहीं।"
+},
+{
+q:"Consider the following statements about Constitutional Amendments:",
+h:"संविधान संशोधनों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The 42nd Amendment added the words Socialist, Secular and Integrity to the Preamble.",
+"2. The 44th Amendment removed the right to property from Fundamental Rights.",
+"3. The 61st Amendment lowered the voting age from 21 to 18 years."
+],
+hs:[
+"1. 42वें संशोधन ने प्रस्तावना में समाजवादी, पंथनिरपेक्ष और अखंडता शब्द जोड़े।",
+"2. 44वें संशोधन ने संपत्ति के अधिकार को मौलिक अधिकारों से हटाया।",
+"3. 61वें संशोधन ने मतदान की आयु 21 से घटाकर 18 वर्ष की।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about Emergency provisions:",
+h:"आपातकालीन प्रावधानों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Article 352 deals with National Emergency.",
+"2. Financial Emergency has never been proclaimed in India.",
+"3. Article 19 is automatically suspended under Article 358 even when Emergency is due to armed rebellion."
+],
+hs:[
+"1. अनुच्छेद 352 राष्ट्रीय आपातकाल से संबंधित है।",
+"2. भारत में वित्तीय आपातकाल कभी घोषित नहीं हुआ है।",
+"3. सशस्त्र विद्रोह के कारण लगे आपातकाल में भी अनुच्छेद 358 के तहत अनुच्छेद 19 स्वतः निलंबित होता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"Article 358 operates only when Emergency is on grounds of war or external aggression.",
+eh:"अनुच्छेद 358 केवल युद्ध या बाहरी आक्रमण के आधार पर लगे आपातकाल में लागू होता है।"
+},
+{
+q:"Consider the following statements about constitutional bodies:",
+h:"संवैधानिक निकायों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Finance Commission is constituted under Article 280.",
+"2. NITI Aayog is a constitutional body.",
+"3. The office of the CAG is provided under Article 148."
+],
+hs:[
+"1. वित्त आयोग का गठन अनुच्छेद 280 के तहत होता है।",
+"2. नीति आयोग एक संवैधानिक निकाय है।",
+"3. CAG के पद का प्रावधान अनुच्छेद 148 में है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"NITI Aayog was created by an executive resolution in 2015.",
+eh:"नीति आयोग 2015 में कार्यकारी संकल्प द्वारा बनाया गया था।"
+},
+{
+q:"Consider the following statements about British-era Acts:",
+h:"ब्रिटिशकालीन अधिनियमों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Government of India Act, 1919 introduced provincial autonomy.",
+"2. The Charter Act of 1833 made the Governor-General of Bengal the Governor-General of India.",
+"3. The Indian Councils Act, 1909 introduced separate electorates for Muslims."
+],
+hs:[
+"1. भारत शासन अधिनियम, 1919 ने प्रांतीय स्वायत्तता लागू की।",
+"2. 1833 के चार्टर अधिनियम ने बंगाल के गवर्नर-जनरल को भारत का गवर्नर-जनरल बनाया।",
+"3. भारतीय परिषद अधिनियम, 1909 ने मुसलमानों के लिए पृथक निर्वाचन लागू किया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Provincial autonomy was introduced by the Act of 1935.",
+eh:"प्रांतीय स्वायत्तता 1935 के अधिनियम से लागू हुई।"
+},
+{
+q:"Consider the following statements about the Indus Valley Civilisation:",
+h:"सिंधु घाटी सभ्यता के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. A dockyard has been found at Lothal.",
+"2. Evidence of a ploughed field has been found at Kalibangan.",
+"3. Harappa was first excavated by R. D. Banerjee."
+],
+hs:[
+"1. लोथल से गोदीवाड़ा (डॉकयार्ड) मिला है।",
+"2. कालीबंगा से जुते हुए खेत के साक्ष्य मिले हैं।",
+"3. हड़प्पा की पहली खुदाई आर. डी. बनर्जी ने की थी।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"Harappa was excavated by Daya Ram Sahni; R. D. Banerjee is linked with Mohenjo-daro.",
+eh:"हड़प्पा की खुदाई दयाराम साहनी ने की; आर. डी. बनर्जी का संबंध मोहनजोदड़ो से है।"
+},
+{
+q:"Consider the following statements about Buddhist Councils:",
+h:"बौद्ध संगीतियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Third Council was held at Kundalvana.",
+"2. The First Council was held at Rajagriha.",
+"3. The Second Council was held at Vaishali."
+],
+hs:[
+"1. तीसरी संगीति कुंडलवन में हुई थी।",
+"2. पहली संगीति राजगृह में हुई थी।",
+"3. दूसरी संगीति वैशाली में हुई थी।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The Third Council was held at Pataliputra; the Fourth at Kundalvana.",
+eh:"तीसरी संगीति पाटलिपुत्र में और चौथी कुंडलवन में हुई थी।"
+},
+{
+q:"Consider the following statements about sessions of the Indian National Congress:",
+h:"भारतीय राष्ट्रीय कांग्रेस के अधिवेशनों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Congress split at the Surat session of 1907.",
+"2. The 1929 Lahore session was presided over by Motilal Nehru.",
+"3. The Lucknow Pact was accepted in 1916."
+],
+hs:[
+"1. 1907 के सूरत अधिवेशन में कांग्रेस का विभाजन हुआ।",
+"2. 1929 के लाहौर अधिवेशन की अध्यक्षता मोतीलाल नेहरू ने की।",
+"3. लखनऊ समझौता 1916 में स्वीकार किया गया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The Lahore session was presided over by Jawaharlal Nehru.",
+eh:"लाहौर अधिवेशन के अध्यक्ष जवाहरलाल नेहरू थे।"
+},
+{
+q:"Consider the following statements about Akbar's reign:",
+h:"अकबर के शासनकाल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Akbar abolished Jizya in 1564.",
+"2. Din-i-Ilahi was introduced in 1582.",
+"3. The Buland Darwaza commemorates the victory over Gujarat."
+],
+hs:[
+"1. अकबर ने 1564 में जजिया कर समाप्त किया।",
+"2. दीन-ए-इलाही 1582 में शुरू किया गया।",
+"3. बुलंद दरवाजा गुजरात विजय की स्मृति में बना।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about Indian rivers:",
+h:"भारतीय नदियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Tapti originates from Amarkantak.",
+"2. The Narmada flows into the Arabian Sea.",
+"3. The Godavari is the longest river of Peninsular India."
+],
+hs:[
+"1. ताप्ती नदी अमरकंटक से निकलती है।",
+"2. नर्मदा नदी अरब सागर में गिरती है।",
+"3. गोदावरी प्रायद्वीपीय भारत की सबसे लंबी नदी है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The Tapti originates near Multai in Madhya Pradesh.",
+eh:"ताप्ती मध्य प्रदेश के मुलताई के पास से निकलती है।"
+},
+{
+q:"Consider the following statements about India's location:",
+h:"भारत की अवस्थिति के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Tropic of Cancer passes through eight states.",
+"2. The Tropic of Cancer passes through Odisha.",
+"3. The 82°30' E meridian used for IST passes near Mirzapur."
+],
+hs:[
+"1. कर्क रेखा आठ राज्यों से होकर गुजरती है।",
+"2. कर्क रेखा ओडिशा से होकर गुजरती है।",
+"3. IST के लिए प्रयुक्त 82°30' पूर्वी देशांतर मिर्जापुर के पास से गुजरता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The Tropic of Cancer does not pass through Odisha.",
+eh:"कर्क रेखा ओडिशा से नहीं गुजरती।"
+},
+{
+q:"Consider the following statements about Himalayan passes:",
+h:"हिमालयी दर्रों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Nathu La is in Sikkim.",
+"2. Shipki La is in Himachal Pradesh.",
+"3. Lipulekh is in Uttarakhand."
+],
+hs:[
+"1. नाथू ला सिक्किम में है।",
+"2. शिपकी ला हिमाचल प्रदेश में है।",
+"3. लिपुलेख उत्तराखंड में है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three passes are correctly matched.",
+eh:"तीनों दर्रे सही सुमेलित हैं।"
+},
+{
+q:"Consider the following statements about soils of India:",
+h:"भारत की मिट्टियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Black soil is well suited for cotton.",
+"2. Laterite soil is rich in nitrogen.",
+"3. Alluvial soil is the most widespread soil in India."
+],
+hs:[
+"1. काली मिट्टी कपास के लिए उपयुक्त है।",
+"2. लैटेराइट मिट्टी नाइट्रोजन से भरपूर होती है।",
+"3. जलोढ़ मिट्टी भारत में सबसे अधिक विस्तृत है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Laterite soil is generally poor in nitrogen due to heavy leaching.",
+eh:"तीव्र निक्षालन के कारण लैटेराइट मिट्टी में प्रायः नाइट्रोजन की कमी होती है।"
+},
+{
+q:"Consider the following statements about the Reserve Bank of India:",
+h:"भारतीय रिजर्व बैंक के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. It was established in 1935.",
+"2. It was nationalised in 1949.",
+"3. The one-rupee note is issued by the RBI."
+],
+hs:[
+"1. इसकी स्थापना 1935 में हुई।",
+"2. इसका राष्ट्रीयकरण 1949 में हुआ।",
+"3. एक रुपये का नोट RBI जारी करता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The one-rupee note is issued by the Government of India.",
+eh:"एक रुपये का नोट भारत सरकार जारी करती है।"
+},
+{
+q:"Consider the following statements about monetary policy:",
+h:"मौद्रिक नीति के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Repo rate is the rate at which RBI lends short-term funds to banks against securities.",
+"2. An increase in CRR raises the lending capacity of banks.",
+"3. The Monetary Policy Committee has six members."
+],
+hs:[
+"1. रेपो दर वह दर है जिस पर RBI प्रतिभूतियों के बदले बैंकों को अल्पकालिक ऋण देता है।",
+"2. CRR बढ़ने से बैंकों की ऋण देने की क्षमता बढ़ती है।",
+"3. मौद्रिक नीति समिति में छह सदस्य होते हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"A higher CRR reduces the lending capacity of banks.",
+eh:"CRR बढ़ने से बैंकों की ऋण देने की क्षमता घटती है।"
+},
+{
+q:"Consider the following statements about the Goods and Services Tax:",
+h:"वस्तु एवं सेवा कर (GST) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. It was enabled by the 101st Constitutional Amendment.",
+"2. It came into force on 1 July 2017.",
+"3. The GST Council is chaired by the Prime Minister."
+],
+hs:[
+"1. इसे 101वें संविधान संशोधन द्वारा संभव बनाया गया।",
+"2. यह 1 जुलाई 2017 से लागू हुआ।",
+"3. GST परिषद की अध्यक्षता प्रधानमंत्री करते हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The GST Council is chaired by the Union Finance Minister.",
+eh:"GST परिषद के अध्यक्ष केंद्रीय वित्त मंत्री होते हैं।"
+},
+{
+q:"Consider the following statements about the human body:",
+h:"मानव शरीर के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Blood group AB positive is the universal donor.",
+"2. Insulin is secreted by the pancreas.",
+"3. Vitamin K helps in blood clotting."
+],
+hs:[
+"1. AB पॉजिटिव रक्त समूह सर्वदाता है।",
+"2. इंसुलिन अग्न्याशय से स्रावित होता है।",
+"3. विटामिन K रक्त का थक्का जमने में सहायक है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"O negative is the universal red-cell donor; AB positive is the universal recipient.",
+eh:"O नेगेटिव लाल रक्त कोशिकाओं का सर्वदाता है; AB पॉजिटिव सर्वग्राही है।"
+},
+{
+q:"Consider the following statements about sound and light:",
+h:"ध्वनि और प्रकाश के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Sound cannot travel through vacuum.",
+"2. Sound travels faster in steel than in air.",
+"3. The sky appears blue due to scattering of light."
+],
+hs:[
+"1. ध्वनि निर्वात में गमन नहीं कर सकती।",
+"2. ध्वनि की चाल वायु की तुलना में इस्पात में अधिक होती है।",
+"3. प्रकाश के प्रकीर्णन के कारण आकाश नीला दिखाई देता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about the environment:",
+h:"पर्यावरण के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Montreal Protocol is mainly about conservation of wetlands.",
+"2. Chilika Lake is a Ramsar site.",
+"3. Keibul Lamjao, a floating national park, is in Manipur."
+],
+hs:[
+"1. मॉन्ट्रियल प्रोटोकॉल मुख्यतः आर्द्रभूमि संरक्षण से संबंधित है।",
+"2. चिल्का झील एक रामसर स्थल है।",
+"3. तैरता राष्ट्रीय उद्यान केइबुल लामजाओ मणिपुर में है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The Montreal Protocol deals with ozone-depleting substances; wetlands come under the Ramsar Convention.",
+eh:"मॉन्ट्रियल प्रोटोकॉल ओजोन क्षयकारी पदार्थों से संबंधित है; आर्द्रभूमि रामसर अभिसमय के अंतर्गत है।"
+},
+{
+q:"Consider the following statements about classical dances:",
+h:"शास्त्रीय नृत्यों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Sattriya belongs to Assam.",
+"2. Kuchipudi belongs to Andhra Pradesh.",
+"3. Mohiniyattam belongs to Tamil Nadu."
+],
+hs:[
+"1. सत्त्रिया का संबंध असम से है।",
+"2. कुचिपुड़ी का संबंध आंध्र प्रदेश से है।",
+"3. मोहिनीअट्टम का संबंध तमिलनाडु से है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"Mohiniyattam is a classical dance of Kerala.",
+eh:"मोहिनीअट्टम केरल का शास्त्रीय नृत्य है।"
+},
+
+];
+
+let current=0;
+let lang="en";
+let selected=Array(questions.length).fill(-1);
+let seconds=600;
+let submitted=false;
+let timerInterval;
+
+function setLang(l){
+ lang=l;
+ document.getElementById("enBtn").classList.toggle("active",l==="en");
+ document.getElementById("hiBtn").classList.toggle("active",l==="hi");
+ render();
+}
+
+function render(){
+ let q=questions[current];
+ document.getElementById("qcount").innerText=
+ (lang==="en"?"Question ":"प्रश्न ")+(current+1)+" / "+questions.length;
+
+ document.getElementById("question").innerText=
+ lang==="en"?q.q:q.h;
+
+ document.getElementById("statements").innerHTML=
+ (lang==="en"?q.s:q.hs).map(x=>"<p>"+x+"</p>").join("");
+
+ document.getElementById("options").innerHTML="";
+ (lang==="en"?q.o:q.oh).forEach((op,i)=>{
+  let label=document.createElement("label");
+  label.className="option";
+  let radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=i;
+  radio.checked=selected[current]===i;
+  radio.onchange=()=>selected[current]=i;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(op));
+  document.getElementById("options").appendChild(label);
+ });
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===questions.length-1;
+}
+
+function nextQ(){
+ if(current<questions.length-1){current++;render()}
+}
+function prevQ(){
+ if(current>0){current--;render()}
+}
+
+function submitTest(){
+ if(submitted)return;
+ if(!confirm(lang==="en"?"Are you sure you want to submit?":"क्या आप टेस्ट सबमिट करना चाहते हैं?"))return;
+ submitted=true;
+ clearInterval(timerInterval);
+
+ let correct=0,wrong=0,skip=0;
+ questions.forEach((q,i)=>{
+  if(selected[i]===-1)skip++;
+  else if(selected[i]===q.a)correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*0.25;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("score").innerText=
+ "Score: "+score.toFixed(2)+" / "+questions.length;
+ document.getElementById("details").innerText=
+ "Correct: "+correct+" | Wrong: "+wrong+" | Skipped: "+skip;
+
+ document.getElementById("answers").innerHTML=
+ questions.map((q,i)=>`
+ <div class="explain">
+ <b>Q${i+1}. ${lang==="en"?q.q:q.h}</b><br>
+ <b>Correct Answer:</b>
+ ${lang==="en"?q.o[q.a]:q.oh[q.a]}<br>
+ <b>Your Answer:</b>
+ ${selected[i]===-1?"Not Attempted":
+ (lang==="en"?q.o[selected[i]]:q.oh[selected[i]])}<br>
+ <b>Explanation:</b>
+ ${lang==="en"?q.e:q.eh}
+ </div>
+ `).join("");
+}
+
+function updateTimer(){
+ if(seconds<=0){
+  document.getElementById("time").innerText="00:00";
+  submitTest();
+  return;
+ }
+ seconds--;
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ document.getElementById("time").innerText=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+render();
+timerInterval=setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
