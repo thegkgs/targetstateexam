@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | GK GS MCQ Series</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#172033;
+}
+header{
+ background:linear-gradient(135deg,#101d39,#087e8b);
+ color:white;
+ padding:22px 12px;
+ text-align:center;
+}
+.logo{
+ width:60px;
+ height:60px;
+ background:#ff8c00;
+ color:#ffffff;
+ border:2px solid #ffffff;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:auto;
+ font-weight:900;
+ font-size:20px;
+ letter-spacing:1px;
+ box-shadow:0 3px 12px #ff8c0066;
+}
+header h2{margin:10px 0 5px}
+header p{margin:5px;font-size:12px;letter-spacing:2px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.panel{
+ background:white;
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:14px;
+ box-shadow:0 3px 12px #00000012;
+}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ background:#087e8b;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.4}
+.lang button{padding:8px 14px}
+.lang .active{background:#f28c28}
+.timer{
+ color:#d35400;
+ font-weight:bold;
+ font-size:17px;
+}
+#question{font-size:18px;font-weight:bold;line-height:1.6}
+#statements{line-height:1.8;color:#334155}
+.option{
+ display:block;
+ border:1px solid #d5dce6;
+ border-radius:8px;
+ padding:12px;
+ margin:10px 0;
+ cursor:pointer;
+ line-height:1.5;
+}
+.option:has(input:checked){
+ border-color:#087e8b;
+ background:#e9f8f8;
+}
+.option input{margin-right:9px}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:18px;
+}
+.nav button{flex:1}
+#result{display:none}
+.explain{
+ background:#f5f7fa;
+ border-left:4px solid #087e8b;
+ padding:12px;
+ margin:12px 0;
+ border-radius:6px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#64748b;
+ font-size:13px;
+}
+footer a{color:#087e8b;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3>GK GS MCQ SERIES</h3>
+ <p>UPSI | UPSSSC | UP POLICE | UPPCO | STATE EXAMS</p>
+</header>
+
+<div class="container">
+
+<div class="panel top">
+ <div class="lang">
+  <button id="enBtn" class="active" onclick="setLang('en')">English</button>
+  <button id="hiBtn" onclick="setLang('hi')">हिंदी</button>
+ </div>
+ <div class="timer">⏱️ <span id="time">10:00</span></div>
+</div>
+
+<div class="panel" id="quiz">
+ <div class="top">
+  <b id="qcount">Question 1 / 20</b>
+  <span id="marks">+1 / -0.25</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="statements"></div>
+ <div id="options"></div>
+
+ <div class="nav">
+  <button onclick="prevQ()" id="prev">Previous</button>
+  <button onclick="nextQ()" id="next">Next</button>
+ </div>
+ <button onclick="submitTest()" style="width:100%;margin-top:15px;background:#e56c26">
+ FINAL SUBMIT
+ </button>
+</div>
+
+<div class="panel" id="result">
+ <h2>TEST RESULT</h2>
+ <h3 id="score"></h3>
+ <p id="details"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATIONS</h3>
+ <div id="answers"></div>
+ <button onclick="location.reload()">RESTART SERIES</button>
+</div>
+
+</div>
+
+<footer>
+ GK | GS | CURRENT AFFAIRS | COMPUTER<br>
+ © 2026 TARGET STATE EXAM<br>
+ CREATED BY — TARGET STATE EXAM<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ JOIN TELEGRAM CHANNEL
+ </a>
+</footer>
+
+<script>
+const questions=[
+
+// बौद्ध धर्म (10)
+{
+q:"Consider the following statements about the life of Gautama Buddha:",
+h:"गौतम बुद्ध के जीवन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. He was born at Lumbini.",
+"2. He attained enlightenment at Bodh Gaya.",
+"3. He delivered his first sermon at Kushinagar."
+],
+hs:[
+"1. उनका जन्म लुंबिनी में हुआ था।",
+"2. उन्हें बोधगया में ज्ञान प्राप्त हुआ।",
+"3. उन्होंने अपना पहला उपदेश कुशीनगर में दिया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The first sermon was delivered at Sarnath, not Kushinagar.",
+eh:"पहला उपदेश सारनाथ में दिया गया था, कुशीनगर में नहीं।"
+},
+{
+q:"Consider the following statements about the Buddhist Councils:",
+h:"बौद्ध संगीतियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The First Council was held at Rajagriha during the reign of Ajatashatru.",
+"2. The Second Council was held at Vaishali.",
+"3. The Third Council was held under the patronage of Kanishka."
+],
+hs:[
+"1. प्रथम संगीति अजातशत्रु के शासनकाल में राजगृह में हुई।",
+"2. द्वितीय संगीति वैशाली में हुई।",
+"3. तृतीय संगीति कनिष्क के संरक्षण में हुई।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The Third Council was held at Pataliputra under Ashoka.",
+eh:"तृतीय संगीति अशोक के संरक्षण में पाटलिपुत्र में हुई थी।"
+},
+{
+q:"Consider the following statements about the Fourth Buddhist Council:",
+h:"चतुर्थ बौद्ध संगीति के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. It was held in Kashmir during the reign of Kanishka.",
+"2. It was presided over by Vasumitra.",
+"3. It is associated with the division into Mahayana and Hinayana."
+],
+hs:[
+"1. यह कनिष्क के शासनकाल में कश्मीर में हुई।",
+"2. इसकी अध्यक्षता वसुमित्र ने की।",
+"3. यह महायान और हीनयान में विभाजन से जुड़ी है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about Buddhist literature:",
+h:"बौद्ध साहित्य के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Vinaya Pitaka mainly deals with philosophical analysis.",
+"2. The Sutta Pitaka contains the discourses of the Buddha.",
+"3. The Theravada Tripitaka is in the Pali language."
+],
+hs:[
+"1. विनय पिटक मुख्यतः दार्शनिक विश्लेषण से संबंधित है।",
+"2. सुत्त पिटक में बुद्ध के उपदेश संकलित हैं।",
+"3. थेरवाद त्रिपिटक पालि भाषा में है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The Vinaya Pitaka deals with monastic rules; philosophical analysis is in the Abhidhamma Pitaka.",
+eh:"विनय पिटक में संघ के नियम हैं; दार्शनिक विश्लेषण अभिधम्म पिटक में है।"
+},
+{
+q:"Consider the following statements about the teachings of Buddhism:",
+h:"बौद्ध धर्म की शिक्षाओं के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Dukkha is the first of the Four Noble Truths.",
+"2. The Buddha accepted the authority of the Vedas.",
+"3. The Eightfold Path leads to the cessation of suffering."
+],
+hs:[
+"1. दुःख चार आर्य सत्यों में पहला है।",
+"2. बुद्ध ने वेदों की प्रामाणिकता स्वीकार की।",
+"3. अष्टांगिक मार्ग दुःख निरोध की ओर ले जाता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The Buddha rejected the authority of the Vedas.",
+eh:"बुद्ध ने वेदों की प्रामाणिकता को अस्वीकार किया।"
+},
+{
+q:"Consider the following statements about Buddhist symbols:",
+h:"बौद्ध प्रतीकों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The horse symbolises the Great Renunciation.",
+"2. The wheel symbolises the first sermon.",
+"3. The stupa symbolises Mahaparinirvana."
+],
+hs:[
+"1. घोड़ा महाभिनिष्क्रमण का प्रतीक है।",
+"2. चक्र प्रथम उपदेश का प्रतीक है।",
+"3. स्तूप महापरिनिर्वाण का प्रतीक है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three symbols are correctly matched.",
+eh:"तीनों प्रतीक सही सुमेलित हैं।"
+},
+{
+q:"Consider the following statements about Mahayana Buddhism:",
+h:"महायान बौद्ध धर्म के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. It emphasises the ideal of the Bodhisattva.",
+"2. Nagarjuna propounded the Madhyamika philosophy.",
+"3. It rejects the worship of images of the Buddha."
+],
+hs:[
+"1. यह बोधिसत्व के आदर्श पर बल देता है।",
+"2. नागार्जुन ने माध्यमिक दर्शन का प्रतिपादन किया।",
+"3. यह बुद्ध की मूर्ति पूजा को अस्वीकार करता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"Image worship of the Buddha became popular in Mahayana.",
+eh:"महायान में बुद्ध की मूर्ति पूजा लोकप्रिय हुई।"
+},
+{
+q:"Consider the following statements about Buddhist texts and authors:",
+h:"बौद्ध ग्रंथों और लेखकों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Vasubandhu wrote the Buddhacharita.",
+"2. Milindapanho records a dialogue between Menander and Nagasena.",
+"3. Buddhaghosa wrote the Visuddhimagga."
+],
+hs:[
+"1. बुद्धचरित की रचना वसुबंधु ने की।",
+"2. मिलिंदपन्हो में मिनांडर और नागसेन का संवाद है।",
+"3. विसुद्धिमग्ग की रचना बुद्धघोष ने की।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The Buddhacharita was written by Ashvaghosha.",
+eh:"बुद्धचरित की रचना अश्वघोष ने की थी।"
+},
+{
+q:"Consider the following statements about the Buddhist Sangha:",
+h:"बौद्ध संघ के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Women were admitted to the Sangha at the request of Ananda.",
+"2. Debtors could join the Sangha without any restriction.",
+"3. Mahaprajapati Gautami was the first woman to join the Sangha."
+],
+hs:[
+"1. आनंद के अनुरोध पर महिलाओं को संघ में प्रवेश मिला।",
+"2. ऋणी व्यक्ति बिना किसी प्रतिबंध के संघ में शामिल हो सकते थे।",
+"3. महाप्रजापति गौतमी संघ में शामिल होने वाली पहली महिला थीं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Debtors could not join the Sangha without repaying their debts.",
+eh:"ऋणी व्यक्ति ऋण चुकाए बिना संघ में शामिल नहीं हो सकते थे।"
+},
+{
+q:"Consider the following statements about Gautama Buddha:",
+h:"गौतम बुद्ध के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. He belonged to the Shakya clan.",
+"2. Alara Kalama was one of his teachers.",
+"3. He attained Mahaparinirvana at Kushinagar."
+],
+hs:[
+"1. वे शाक्य कुल के थे।",
+"2. आलार कालाम उनके गुरुओं में से एक थे।",
+"3. उन्हें कुशीनगर में महापरिनिर्वाण प्राप्त हुआ।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+
+// जैन धर्म (10)
+{
+q:"Consider the following statements about the Tirthankaras:",
+h:"तीर्थंकरों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Rishabhadeva was the first Tirthankara.",
+"2. Parshvanatha was the 23rd Tirthankara.",
+"3. Mahavira was the founder of Jainism."
+],
+hs:[
+"1. ऋषभदेव प्रथम तीर्थंकर थे।",
+"2. पार्श्वनाथ 23वें तीर्थंकर थे।",
+"3. महावीर जैन धर्म के संस्थापक थे।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"Mahavira was the 24th Tirthankara, not the founder.",
+eh:"महावीर 24वें तीर्थंकर थे, संस्थापक नहीं।"
+},
+{
+q:"Consider the following statements about the life of Mahavira:",
+h:"महावीर के जीवन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. He was born at Pavapuri.",
+"2. His mother Trishala was related to the Lichchhavi chief Chetaka.",
+"3. He attained Kaivalya near Jrimbhikagrama."
+],
+hs:[
+"1. उनका जन्म पावापुरी में हुआ था।",
+"2. उनकी माता त्रिशला का संबंध लिच्छवी प्रमुख चेटक से था।",
+"3. उन्हें जृम्भिकग्राम के निकट कैवल्य प्राप्त हुआ।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Mahavira was born at Kundagrama near Vaishali.",
+eh:"महावीर का जन्म वैशाली के निकट कुंडग्राम में हुआ था।"
+},
+{
+q:"Consider the following statements about Jain principles:",
+h:"जैन सिद्धांतों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Right faith, right knowledge and right conduct form the Triratna.",
+"2. Parshvanatha preached four vows.",
+"3. Mahavira added the vow of Brahmacharya."
+],
+hs:[
+"1. सम्यक दर्शन, सम्यक ज्ञान और सम्यक चरित्र त्रिरत्न हैं।",
+"2. पार्श्वनाथ ने चार व्रतों का उपदेश दिया।",
+"3. महावीर ने ब्रह्मचर्य व्रत जोड़ा।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about the Jain Councils:",
+h:"जैन संगीतियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The First Council was held at Pataliputra under Sthulabhadra.",
+"2. The Second Council was held at Vaishali.",
+"3. Jain Agamas were finally written down at Valabhi."
+],
+hs:[
+"1. प्रथम संगीति स्थूलभद्र के नेतृत्व में पाटलिपुत्र में हुई।",
+"2. द्वितीय संगीति वैशाली में हुई।",
+"3. जैन आगमों को अंतिम रूप से वल्लभी में लिपिबद्ध किया गया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The Second Council was held at Valabhi under Devardhi Kshamashramana.",
+eh:"द्वितीय संगीति देवर्धि क्षमाश्रमण के नेतृत्व में वल्लभी में हुई।"
+},
+{
+q:"Consider the following statements about Jain philosophy:",
+h:"जैन दर्शन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Jainism believes in a God who created the universe.",
+"2. Syadvada is the theory of conditional predication.",
+"3. Anekantavada holds that reality has many aspects."
+],
+hs:[
+"1. जैन धर्म सृष्टिकर्ता ईश्वर में विश्वास करता है।",
+"2. स्यादवाद सापेक्ष कथन का सिद्धांत है।",
+"3. अनेकांतवाद के अनुसार सत्य के अनेक पक्ष होते हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Jainism does not accept a creator God.",
+eh:"जैन धर्म सृष्टिकर्ता ईश्वर को नहीं मानता।"
+},
+{
+q:"Consider the following statements about the Jain sects:",
+h:"जैन संप्रदायों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Digambara monks do not wear clothes.",
+"2. Digambaras believe women can attain liberation in the same birth.",
+"3. Shvetambara monks wear white clothes."
+],
+hs:[
+"1. दिगंबर मुनि वस्त्र धारण नहीं करते।",
+"2. दिगंबर मानते हैं कि स्त्री इसी जन्म में मोक्ष पा सकती है।",
+"3. श्वेतांबर साधु सफेद वस्त्र धारण करते हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Digambaras hold that a woman must be reborn as a man to attain liberation.",
+eh:"दिगंबरों के अनुसार स्त्री को मोक्ष के लिए पुरुष रूप में जन्म लेना होता है।"
+},
+{
+q:"Consider the following statements about early Jain history (according to Jain tradition):",
+h:"प्रारंभिक जैन इतिहास (जैन परंपरा के अनुसार) के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Bhadrabahu led a group of monks to South India.",
+"2. Chandragupta Maurya went to Shravanabelagola.",
+"3. Sthulabhadra led the monks who remained in Magadha."
+],
+hs:[
+"1. भद्रबाहु भिक्षुओं के एक समूह को दक्षिण भारत ले गए।",
+"2. चंद्रगुप्त मौर्य श्रवणबेलगोला गए।",
+"3. स्थूलभद्र ने मगध में रहे भिक्षुओं का नेतृत्व किया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements agree with Jain tradition.",
+eh:"तीनों कथन जैन परंपरा के अनुसार सही हैं।"
+},
+{
+q:"Consider the following statements about Jain literature and art:",
+h:"जैन साहित्य और कला के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Kalpasutra is attributed to Bhadrabahu.",
+"2. Early Jain canonical texts are in Ardhamagadhi.",
+"3. Kharavela built the Gomateshwara statue at Shravanabelagola."
+],
+hs:[
+"1. कल्पसूत्र की रचना का श्रेय भद्रबाहु को दिया जाता है।",
+"2. प्रारंभिक जैन आगम अर्धमागधी में हैं।",
+"3. श्रवणबेलगोला की गोमतेश्वर प्रतिमा खारवेल ने बनवाई।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The Gomateshwara statue was built by Chamundaraya, a Ganga minister.",
+eh:"गोमतेश्वर प्रतिमा गंग मंत्री चामुंडराय ने बनवाई थी।"
+},
+{
+q:"Consider the following statements about Tirthankaras and their symbols:",
+h:"तीर्थंकरों और उनके प्रतीकों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The symbol of Rishabhadeva is the bull.",
+"2. The symbol of Parshvanatha is the elephant.",
+"3. The symbol of Mahavira is the lion."
+],
+hs:[
+"1. ऋषभदेव का प्रतीक वृषभ है।",
+"2. पार्श्वनाथ का प्रतीक हाथी है।",
+"3. महावीर का प्रतीक सिंह है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The symbol of Parshvanatha is the serpent.",
+eh:"पार्श्वनाथ का प्रतीक सर्प है।"
+},
+{
+q:"Consider the following statements about Mahavira and his disciples:",
+h:"महावीर और उनके शिष्यों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Mahavira attained Nirvana at Kushinagar.",
+"2. He had eleven chief disciples called Ganadharas.",
+"3. Sudharman headed the Jain Sangha after him."
+],
+hs:[
+"1. महावीर को कुशीनगर में निर्वाण प्राप्त हुआ।",
+"2. उनके ग्यारह प्रमुख शिष्य गणधर कहलाते थे।",
+"3. उनके बाद सुधर्मन ने जैन संघ का नेतृत्व किया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Mahavira attained Nirvana at Pavapuri.",
+eh:"महावीर को पावापुरी में निर्वाण प्राप्त हुआ था।"
+},
+];
+
+let current=0;
+let lang="en";
+let selected=Array(questions.length).fill(-1);
+let seconds=600;
+let submitted=false;
+let timerInterval;
+
+function setLang(l){
+ lang=l;
+ document.getElementById("enBtn").classList.toggle("active",l==="en");
+ document.getElementById("hiBtn").classList.toggle("active",l==="hi");
+ render();
+}
+
+function render(){
+ let q=questions[current];
+ document.getElementById("qcount").innerText=
+ (lang==="en"?"Question ":"प्रश्न ")+(current+1)+" / "+questions.length;
+
+ document.getElementById("question").innerText=
+ lang==="en"?q.q:q.h;
+
+ document.getElementById("statements").innerHTML=
+ (lang==="en"?q.s:q.hs).map(x=>"<p>"+x+"</p>").join("");
+
+ document.getElementById("options").innerHTML="";
+ (lang==="en"?q.o:q.oh).forEach((op,i)=>{
+  let label=document.createElement("label");
+  label.className="option";
+  let radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=i;
+  radio.checked=selected[current]===i;
+  radio.onchange=()=>selected[current]=i;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(op));
+  document.getElementById("options").appendChild(label);
+ });
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===questions.length-1;
+}
+
+function nextQ(){
+ if(current<questions.length-1){current++;render()}
+}
+function prevQ(){
+ if(current>0){current--;render()}
+}
+
+function submitTest(){
+ if(submitted)return;
+ if(!confirm(lang==="en"?"Are you sure you want to submit?":"क्या आप टेस्ट सबमिट करना चाहते हैं?"))return;
+ submitted=true;
+ clearInterval(timerInterval);
+
+ let correct=0,wrong=0,skip=0;
+ questions.forEach((q,i)=>{
+  if(selected[i]===-1)skip++;
+  else if(selected[i]===q.a)correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*0.25;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("score").innerText=
+ "Score: "+score.toFixed(2)+" / "+questions.length;
+ document.getElementById("details").innerText=
+ "Correct: "+correct+" | Wrong: "+wrong+" | Skipped: "+skip;
+
+ document.getElementById("answers").innerHTML=
+ questions.map((q,i)=>`
+ <div class="explain">
+ <b>Q${i+1}. ${lang==="en"?q.q:q.h}</b><br>
+ <b>Correct Answer:</b>
+ ${lang==="en"?q.o[q.a]:q.oh[q.a]}<br>
+ <b>Your Answer:</b>
+ ${selected[i]===-1?"Not Attempted":
+ (lang==="en"?q.o[selected[i]]:q.oh[selected[i]])}<br>
+ <b>Explanation:</b>
+ ${lang==="en"?q.e:q.eh}
+ </div>
+ `).join("");
+}
+
+function updateTimer(){
+ if(seconds<=0){
+  document.getElementById("time").innerText="00:00";
+  submitTest();
+  return;
+ }
+ seconds--;
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ document.getElementById("time").innerText=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+render();
+timerInterval=setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
