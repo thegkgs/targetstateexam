@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | GK GS MCQ Series</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#172033;
+}
+header{
+ background:linear-gradient(135deg,#101d39,#087e8b);
+ color:white;
+ padding:22px 12px;
+ text-align:center;
+}
+.logo{
+ width:60px;
+ height:60px;
+ background:#ff8c00;
+ color:#ffffff;
+ border:2px solid #ffffff;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:auto;
+ font-weight:900;
+ font-size:20px;
+ letter-spacing:1px;
+ box-shadow:0 3px 12px #ff8c0066;
+}
+header h2{margin:10px 0 5px}
+header p{margin:5px;font-size:12px;letter-spacing:2px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.panel{
+ background:white;
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:14px;
+ box-shadow:0 3px 12px #00000012;
+}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ background:#087e8b;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.4}
+.lang button{padding:8px 14px}
+.lang .active{background:#f28c28}
+.timer{
+ color:#d35400;
+ font-weight:bold;
+ font-size:17px;
+}
+#question{font-size:18px;font-weight:bold;line-height:1.6}
+#statements{line-height:1.8;color:#334155}
+.option{
+ display:block;
+ border:1px solid #d5dce6;
+ border-radius:8px;
+ padding:12px;
+ margin:10px 0;
+ cursor:pointer;
+ line-height:1.5;
+}
+.option:has(input:checked){
+ border-color:#087e8b;
+ background:#e9f8f8;
+}
+.option input{margin-right:9px}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:18px;
+}
+.nav button{flex:1}
+#result{display:none}
+.explain{
+ background:#f5f7fa;
+ border-left:4px solid #087e8b;
+ padding:12px;
+ margin:12px 0;
+ border-radius:6px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#64748b;
+ font-size:13px;
+}
+footer a{color:#087e8b;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3>GK GS MCQ SERIES</h3>
+ <p>UPSI | UPSSSC | UP POLICE | UPPCO | STATE EXAMS</p>
+</header>
+
+<div class="container">
+
+<div class="panel top">
+ <div class="lang">
+  <button id="enBtn" class="active" onclick="setLang('en')">English</button>
+  <button id="hiBtn" onclick="setLang('hi')">हिंदी</button>
+ </div>
+ <div class="timer"> <span id="time">10:00</span></div>
+</div>
+
+<div class="panel" id="quiz">
+ <div class="top">
+  <b id="qcount">Question 1 / 20</b>
+  <span id="marks">+1 / -0.25</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="statements"></div>
+ <div id="options"></div>
+
+ <div class="nav">
+  <button onclick="prevQ()" id="prev">Previous</button>
+  <button onclick="nextQ()" id="next">Next</button>
+ </div>
+ <button onclick="submitTest()" style="width:100%;margin-top:15px;background:#e56c26">
+ FINAL SUBMIT
+ </button>
+</div>
+
+<div class="panel" id="result">
+ <h2>TEST RESULT</h2>
+ <h3 id="score"></h3>
+ <p id="details"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATIONS</h3>
+ <div id="answers"></div>
+ <button onclick="location.reload()">RESTART SERIES</button>
+</div>
+
+</div>
+
+<footer>
+ GK | GS | CURRENT AFFAIRS | COMPUTER<br>
+ © 2026 TARGET STATE EXAM<br>
+ CREATED BY — TARGET STATE EXAM<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ JOIN TELEGRAM CHANNEL
+ </a>
+</footer>
+
+<script>
+const questions=[
+
+{
+q:"Consider the following statements about the Solar System and Earth:",
+h:"सौरमंडल और पृथ्वी के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Mercury is the largest planet of the Solar System.",
+"2. The Earth is the third planet from the Sun.",
+"3. Venus is the hottest planet of the Solar System."
+],
+hs:[
+"1. बुध सौरमंडल का सबसे बड़ा ग्रह है।",
+"2. पृथ्वी सूर्य से तीसरा ग्रह है।",
+"3. शुक्र सौरमंडल का सबसे गर्म ग्रह है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Jupiter is the largest planet.",
+eh:"सबसे बड़ा ग्रह बृहस्पति है।"
+},
+{
+q:"Consider the following statements about the motions of the Earth:",
+h:"पृथ्वी की गतियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Rotation causes day and night.",
+"2. The Earth rotates from east to west.",
+"3. Revolution together with the tilt of the axis causes seasons."
+],
+hs:[
+"1. घूर्णन के कारण दिन और रात होते हैं।",
+"2. पृथ्वी पूर्व से पश्चिम की ओर घूमती है।",
+"3. अक्ष के झुकाव के साथ परिक्रमण से ऋतुएँ बनती हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The Earth rotates from west to east.",
+eh:"पृथ्वी पश्चिम से पूर्व की ओर घूमती है।"
+},
+{
+q:"Consider the following statements about latitudes and longitudes:",
+h:"अक्षांश और देशांतर के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. All meridians are equal in length.",
+"2. The Prime Meridian passes through Greenwich.",
+"3. All parallels of latitude are equal in length."
+],
+hs:[
+"1. सभी देशांतर रेखाओं की लंबाई समान होती है।",
+"2. प्रधान मध्याह्न रेखा ग्रीनिच से गुजरती है।",
+"3. सभी अक्षांश रेखाओं की लंबाई समान होती है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The length of parallels decreases from the Equator to the Poles.",
+eh:"भूमध्य रेखा से ध्रुवों की ओर अक्षांश रेखाओं की लंबाई घटती है।"
+},
+{
+q:"Consider the following statements about time and date:",
+h:"समय और तिथि के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Earth rotates through 15 degrees of longitude in one hour.",
+"2. The International Date Line roughly follows the 180 degree meridian.",
+"3. Places east of Greenwich are ahead of GMT."
+],
+hs:[
+"1. पृथ्वी एक घंटे में 15 अंश देशांतर घूमती है।",
+"2. अंतर्राष्ट्रीय तिथि रेखा लगभग 180 अंश देशांतर के साथ चलती है।",
+"3. ग्रीनिच के पूर्व के स्थान GMT से आगे होते हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about the interior of the Earth:",
+h:"पृथ्वी के आंतरिक भाग के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. S-waves can pass through liquids.",
+"2. The crust is the outermost layer.",
+"3. The outer core is in a liquid state."
+],
+hs:[
+"1. S-तरंगें तरल पदार्थ से गुजर सकती हैं।",
+"2. भूपर्पटी सबसे बाहरी परत है।",
+"3. बाह्य क्रोड तरल अवस्था में है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"S-waves cannot pass through liquids.",
+eh:"S-तरंगें तरल पदार्थ से नहीं गुजर सकतीं।"
+},
+{
+q:"Consider the following statements about rocks:",
+h:"चट्टानों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Granite is an igneous rock.",
+"2. Marble is a sedimentary rock.",
+"3. Sandstone is a sedimentary rock."
+],
+hs:[
+"1. ग्रेनाइट एक आग्नेय चट्टान है।",
+"2. संगमरमर एक अवसादी चट्टान है।",
+"3. बलुआ पत्थर एक अवसादी चट्टान है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Marble is a metamorphic rock formed from limestone.",
+eh:"संगमरमर चूना पत्थर से बनी कायांतरित चट्टान है।"
+},
+{
+q:"Consider the following statements about volcanoes and earthquakes:",
+h:"ज्वालामुखी और भूकंप के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Pacific Ring of Fire has many active volcanoes.",
+"2. The point on the surface directly above the focus is the epicentre.",
+"3. Earthquakes are recorded by a seismograph."
+],
+hs:[
+"1. प्रशांत अग्नि वलय में अनेक सक्रिय ज्वालामुखी हैं।",
+"2. उद्गम केंद्र के ठीक ऊपर सतह का बिंदु अधिकेंद्र कहलाता है।",
+"3. भूकंप का अभिलेखन सीस्मोग्राफ से होता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about the atmosphere:",
+h:"वायुमंडल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Weather phenomena mainly occur in the troposphere.",
+"2. The ozone layer lies mainly in the stratosphere.",
+"3. Oxygen is the most abundant gas in the atmosphere."
+],
+hs:[
+"1. मौसमी घटनाएँ मुख्यतः क्षोभमंडल में होती हैं।",
+"2. ओजोन परत मुख्यतः समतापमंडल में है।",
+"3. ऑक्सीजन वायुमंडल में सर्वाधिक पाई जाने वाली गैस है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"Nitrogen is the most abundant gas, about 78 percent.",
+eh:"सर्वाधिक पाई जाने वाली गैस नाइट्रोजन है, लगभग 78 प्रतिशत।"
+},
+{
+q:"Consider the following statements about planetary winds:",
+h:"भूमंडलीय पवनों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Westerlies blow from the polar regions towards the Equator.",
+"2. Trade winds blow from subtropical high pressure belts towards the Equator.",
+"3. The Coriolis force deflects winds to the right in the Northern Hemisphere."
+],
+hs:[
+"1. पछुआ पवनें ध्रुवीय क्षेत्रों से भूमध्य रेखा की ओर चलती हैं।",
+"2. व्यापारिक पवनें उपोष्ण उच्च दाब पेटियों से भूमध्य रेखा की ओर चलती हैं।",
+"3. कोरिऑलिस बल उत्तरी गोलार्ध में पवनों को दाईं ओर मोड़ता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Westerlies blow from subtropical highs towards subpolar lows.",
+eh:"पछुआ पवनें उपोष्ण उच्च दाब से उपध्रुवीय निम्न दाब की ओर चलती हैं।"
+},
+{
+q:"Consider the following statements about local winds:",
+h:"स्थानीय पवनों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Chinook is a warm wind of the Rocky Mountains region.",
+"2. Mistral is a hot wind of the Sahara.",
+"3. Foehn is a warm wind of the Alps."
+],
+hs:[
+"1. चिनूक रॉकी पर्वत क्षेत्र की गर्म पवन है।",
+"2. मिस्ट्रल सहारा की गर्म पवन है।",
+"3. फॉन आल्प्स की गर्म पवन है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Mistral is a cold wind of France.",
+eh:"मिस्ट्रल फ्रांस की ठंडी पवन है।"
+},
+{
+q:"Consider the following statements about tropical cyclones and their regional names:",
+h:"उष्णकटिबंधीय चक्रवातों के क्षेत्रीय नामों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. They are called hurricanes in the Atlantic Ocean.",
+"2. They are called typhoons in the western Pacific.",
+"3. They are called willy-willies in Japan."
+],
+hs:[
+"1. अटलांटिक महासागर में इन्हें हरिकेन कहते हैं।",
+"2. पश्चिमी प्रशांत में इन्हें टाइफून कहते हैं।",
+"3. जापान में इन्हें विली-विली कहते हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"Willy-willy is a term used in Australia.",
+eh:"विली-विली शब्द ऑस्ट्रेलिया में प्रयोग होता है।"
+},
+{
+q:"Consider the following statements about ocean currents:",
+h:"महासागरीय धाराओं के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Labrador Current is a warm current.",
+"2. The Gulf Stream is a warm current.",
+"3. The Kuroshio is a warm current."
+],
+hs:[
+"1. लैब्राडोर धारा एक गर्म धारा है।",
+"2. गल्फ स्ट्रीम एक गर्म धारा है।",
+"3. क्यूरोशियो एक गर्म धारा है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The Labrador Current is a cold current.",
+eh:"लैब्राडोर धारा एक ठंडी धारा है।"
+},
+{
+q:"Consider the following statements about tides:",
+h:"ज्वार-भाटा के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Moon's gravity is the main cause of tides.",
+"2. Neap tides occur when the Sun, Moon and Earth are in a straight line.",
+"3. Spring tides occur on full moon and new moon."
+],
+hs:[
+"1. चंद्रमा का गुरुत्वाकर्षण ज्वार का मुख्य कारण है।",
+"2. लघु ज्वार तब आता है जब सूर्य, चंद्रमा और पृथ्वी एक सीध में हों।",
+"3. दीर्घ ज्वार पूर्णिमा और अमावस्या को आते हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Neap tides occur when the Sun and Moon are at right angles.",
+eh:"लघु ज्वार सूर्य और चंद्रमा के समकोण पर होने पर आता है।"
+},
+{
+q:"Consider the following statements about the oceans:",
+h:"महासागरों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Pacific is the largest ocean.",
+"2. The Mariana Trench is in the Pacific Ocean.",
+"3. The Indian Ocean is the smallest ocean."
+],
+hs:[
+"1. प्रशांत सबसे बड़ा महासागर है।",
+"2. मेरियाना गर्त प्रशांत महासागर में है।",
+"3. हिंद महासागर सबसे छोटा महासागर है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The Arctic is the smallest ocean.",
+eh:"सबसे छोटा महासागर आर्कटिक है।"
+},
+{
+q:"Consider the following statements about the continents:",
+h:"महाद्वीपों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Asia is the largest continent.",
+"2. Africa is crossed by the Equator, the Tropic of Cancer and the Tropic of Capricorn.",
+"3. Australia is the smallest continent."
+],
+hs:[
+"1. एशिया सबसे बड़ा महाद्वीप है।",
+"2. अफ्रीका से भूमध्य रेखा, कर्क रेखा और मकर रेखा तीनों गुजरती हैं।",
+"3. ऑस्ट्रेलिया सबसे छोटा महाद्वीप है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about mountain ranges:",
+h:"पर्वत श्रेणियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Atlas Mountains are in Europe.",
+"2. The Andes are in South America.",
+"3. The Rockies are in North America."
+],
+hs:[
+"1. एटलस पर्वत यूरोप में है।",
+"2. एंडीज दक्षिण अमेरिका में है।",
+"3. रॉकी पर्वत उत्तरी अमेरिका में है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The Atlas Mountains are in north-western Africa.",
+eh:"एटलस पर्वत उत्तर-पश्चिमी अफ्रीका में है।"
+},
+{
+q:"Consider the following statements about rivers of the world:",
+h:"विश्व की नदियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Nile flows into the Mediterranean Sea.",
+"2. The Volga flows into the Black Sea.",
+"3. The Amazon flows into the Atlantic Ocean."
+],
+hs:[
+"1. नील नदी भूमध्य सागर में गिरती है।",
+"2. वोल्गा नदी काला सागर में गिरती है।",
+"3. अमेज़न नदी अटलांटिक महासागर में गिरती है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The Volga flows into the Caspian Sea.",
+eh:"वोल्गा कैस्पियन सागर में गिरती है।"
+},
+{
+q:"Consider the following statements about rivers and lines of latitude:",
+h:"नदियों और अक्षांश रेखाओं के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Congo River crosses the Equator twice.",
+"2. The Limpopo River crosses the Tropic of Capricorn twice.",
+"3. The Nile crosses the Tropic of Capricorn."
+],
+hs:[
+"1. कांगो नदी भूमध्य रेखा को दो बार काटती है।",
+"2. लिम्पोपो नदी मकर रेखा को दो बार काटती है।",
+"3. नील नदी मकर रेखा को काटती है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The Nile crosses the Tropic of Cancer, not the Tropic of Capricorn.",
+eh:"नील कर्क रेखा को काटती है, मकर रेखा को नहीं।"
+},
+{
+q:"Consider the following statements about lakes:",
+h:"झीलों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Lake Victoria is in South America.",
+"2. The Caspian Sea is the largest lake in the world.",
+"3. Lake Baikal is the deepest lake in the world."
+],
+hs:[
+"1. विक्टोरिया झील दक्षिण अमेरिका में है।",
+"2. कैस्पियन सागर विश्व की सबसे बड़ी झील है।",
+"3. बैकाल विश्व की सबसे गहरी झील है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Lake Victoria is in East Africa.",
+eh:"विक्टोरिया झील पूर्वी अफ्रीका में है।"
+},
+{
+q:"Consider the following statements about deserts:",
+h:"मरुस्थलों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Sahara is the largest hot desert.",
+"2. The Gobi Desert is in Australia.",
+"3. The Atacama Desert is in Chile."
+],
+hs:[
+"1. सहारा सबसे बड़ा गर्म मरुस्थल है।",
+"2. गोबी मरुस्थल ऑस्ट्रेलिया में है।",
+"3. अटाकामा मरुस्थल चिली में है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The Gobi Desert lies in Mongolia and China.",
+eh:"गोबी मरुस्थल मंगोलिया और चीन में है।"
+},
+{
+q:"Consider the following statements about grasslands:",
+h:"घास के मैदानों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Prairies are found in North America.",
+"2. Steppes are found in Eurasia.",
+"3. Pampas are found in South Africa."
+],
+hs:[
+"1. प्रेयरी उत्तरी अमेरिका में पाए जाते हैं।",
+"2. स्टेपी यूरेशिया में पाए जाते हैं।",
+"3. पम्पास दक्षिण अफ्रीका में पाए जाते हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"Pampas are found in South America; South African grasslands are called Veld.",
+eh:"पम्पास दक्षिण अमेरिका में हैं; दक्षिण अफ्रीका के घास मैदान वेल्ड कहलाते हैं।"
+},
+{
+q:"Consider the following statements about climatic regions:",
+h:"जलवायु प्रदेशों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Mediterranean regions receive most rainfall in summer.",
+"2. Equatorial regions receive rainfall throughout the year.",
+"3. Taiga is known for coniferous forests."
+],
+hs:[
+"1. भूमध्यसागरीय प्रदेशों में अधिकांश वर्षा गर्मियों में होती है।",
+"2. भूमध्यरेखीय प्रदेशों में वर्ष भर वर्षा होती है।",
+"3. टैगा शंकुधारी वनों के लिए जाना जाता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Mediterranean regions receive most rainfall in winter.",
+eh:"भूमध्यसागरीय प्रदेशों में अधिकांश वर्षा सर्दियों में होती है।"
+},
+{
+q:"Consider the following statements about straits:",
+h:"जलडमरूमध्यों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Strait of Gibraltar connects the Mediterranean Sea with the Atlantic Ocean.",
+"2. The Palk Strait separates India and the Maldives.",
+"3. The Bering Strait separates Asia and North America."
+],
+hs:[
+"1. जिब्राल्टर भूमध्य सागर को अटलांटिक महासागर से जोड़ता है।",
+"2. पाक जलडमरूमध्य भारत और मालदीव को अलग करता है।",
+"3. बेरिंग जलडमरूमध्य एशिया और उत्तरी अमेरिका को अलग करता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The Palk Strait separates India and Sri Lanka.",
+eh:"पाक जलडमरूमध्य भारत और श्रीलंका को अलग करता है।"
+},
+{
+q:"Consider the following statements about canals:",
+h:"नहरों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Suez Canal connects the Mediterranean Sea and the Red Sea.",
+"2. The Panama Canal connects the Atlantic and Pacific Oceans.",
+"3. The Suez Canal uses a system of many locks."
+],
+hs:[
+"1. स्वेज नहर भूमध्य सागर और लाल सागर को जोड़ती है।",
+"2. पनामा नहर अटलांटिक और प्रशांत महासागर को जोड़ती है।",
+"3. स्वेज नहर में अनेक लॉक की व्यवस्था है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The Suez Canal has no locks; the Panama Canal uses locks.",
+eh:"स्वेज नहर में लॉक नहीं हैं; पनामा नहर में हैं।"
+},
+{
+q:"Consider the following statements about islands:",
+h:"द्वीपों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Sri Lanka lies in the Arabian Sea only.",
+"2. Greenland is the largest island in the world.",
+"3. Madagascar lies in the Indian Ocean."
+],
+hs:[
+"1. श्रीलंका केवल अरब सागर में स्थित है।",
+"2. ग्रीनलैंड विश्व का सबसे बड़ा द्वीप है।",
+"3. मेडागास्कर हिंद महासागर में है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Sri Lanka lies in the Indian Ocean, south-east of India.",
+eh:"श्रीलंका हिंद महासागर में भारत के दक्षिण-पूर्व में है।"
+},
+{
+q:"Consider the following statements about landlocked countries:",
+h:"भू-आबद्ध देशों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Nepal is a landlocked country.",
+"2. Vietnam is a landlocked country.",
+"3. Bolivia is a landlocked country."
+],
+hs:[
+"1. नेपाल एक भू-आबद्ध देश है।",
+"2. वियतनाम एक भू-आबद्ध देश है।",
+"3. बोलीविया एक भू-आबद्ध देश है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Vietnam has a long coastline on the South China Sea.",
+eh:"वियतनाम की दक्षिण चीन सागर पर लंबी तटरेखा है।"
+},
+{
+q:"Consider the following statements about countries and capitals:",
+h:"देशों और राजधानियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The capital of Australia is Canberra.",
+"2. The capital of Japan is Tokyo.",
+"3. The capital of Canada is Toronto."
+],
+hs:[
+"1. ऑस्ट्रेलिया की राजधानी कैनबरा है।",
+"2. जापान की राजधानी टोक्यो है।",
+"3. कनाडा की राजधानी टोरंटो है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The capital of Canada is Ottawa.",
+eh:"कनाडा की राजधानी ओटावा है।"
+},
+{
+q:"Consider the following statements about major minerals:",
+h:"प्रमुख खनिजों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Bauxite is the main ore of iron.",
+"2. Chile is a leading producer of copper.",
+"3. South Africa is known for gold and platinum."
+],
+hs:[
+"1. बॉक्साइट लोहे का मुख्य अयस्क है।",
+"2. चिली तांबे का प्रमुख उत्पादक है।",
+"3. दक्षिण अफ्रीका सोना और प्लेटिनम के लिए जाना जाता है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Bauxite is the main ore of aluminium.",
+eh:"बॉक्साइट एल्युमिनियम का मुख्य अयस्क है।"
+},
+{
+q:"Consider the following statements about landforms:",
+h:"स्थलरूपों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. V-shaped valleys are formed by rivers.",
+"2. Sand dunes are formed mainly by glaciers.",
+"3. U-shaped valleys are formed by glaciers."
+],
+hs:[
+"1. V-आकार की घाटियाँ नदियों से बनती हैं।",
+"2. बालू के टीले मुख्यतः हिमनदों से बनते हैं।",
+"3. U-आकार की घाटियाँ हिमनदों से बनती हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Sand dunes are formed mainly by wind.",
+eh:"बालू के टीले मुख्यतः पवन से बनते हैं।"
+},
+{
+q:"Consider the following statements about plate tectonics:",
+h:"प्लेट विवर्तनिकी के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Himalayas were formed by the collision of the Indian and Eurasian plates.",
+"2. The Mid-Atlantic Ridge lies along a divergent boundary.",
+"3. Alfred Wegener proposed the theory of continental drift."
+],
+hs:[
+"1. हिमालय का निर्माण भारतीय और यूरेशियन प्लेटों की टक्कर से हुआ।",
+"2. मध्य अटलांटिक कटक अपसारी सीमा पर स्थित है।",
+"3. महाद्वीपीय विस्थापन सिद्धांत अल्फ्रेड वेगनर ने दिया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+];
+
+let current=0;
+let lang="en";
+let selected=Array(questions.length).fill(-1);
+let seconds=600;
+let submitted=false;
+let timerInterval;
+
+function setLang(l){
+ lang=l;
+ document.getElementById("enBtn").classList.toggle("active",l==="en");
+ document.getElementById("hiBtn").classList.toggle("active",l==="hi");
+ render();
+}
+
+function render(){
+ let q=questions[current];
+ document.getElementById("qcount").innerText=
+ (lang==="en"?"Question ":"प्रश्न ")+(current+1)+" / "+questions.length;
+
+ document.getElementById("question").innerText=
+ lang==="en"?q.q:q.h;
+
+ document.getElementById("statements").innerHTML=
+ (lang==="en"?q.s:q.hs).map(x=>"<p>"+x+"</p>").join("");
+
+ document.getElementById("options").innerHTML="";
+ (lang==="en"?q.o:q.oh).forEach((op,i)=>{
+  let label=document.createElement("label");
+  label.className="option";
+  let radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=i;
+  radio.checked=selected[current]===i;
+  radio.onchange=()=>selected[current]=i;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(op));
+  document.getElementById("options").appendChild(label);
+ });
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===questions.length-1;
+}
+
+function nextQ(){
+ if(current<questions.length-1){current++;render()}
+}
+function prevQ(){
+ if(current>0){current--;render()}
+}
+
+function submitTest(){
+ if(submitted)return;
+ if(!confirm(lang==="en"?"Are you sure you want to submit?":"क्या आप टेस्ट सबमिट करना चाहते हैं?"))return;
+ submitted=true;
+ clearInterval(timerInterval);
+
+ let correct=0,wrong=0,skip=0;
+ questions.forEach((q,i)=>{
+  if(selected[i]===-1)skip++;
+  else if(selected[i]===q.a)correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*0.25;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("score").innerText=
+ "Score: "+score.toFixed(2)+" / "+questions.length;
+ document.getElementById("details").innerText=
+ "Correct: "+correct+" | Wrong: "+wrong+" | Skipped: "+skip;
+
+ document.getElementById("answers").innerHTML=
+ questions.map((q,i)=>`
+ <div class="explain">
+ <b>Q${i+1}. ${lang==="en"?q.q:q.h}</b><br>
+ <b>Correct Answer:</b>
+ ${lang==="en"?q.o[q.a]:q.oh[q.a]}<br>
+ <b>Your Answer:</b>
+ ${selected[i]===-1?"Not Attempted":
+ (lang==="en"?q.o[selected[i]]:q.oh[selected[i]])}<br>
+ <b>Explanation:</b>
+ ${lang==="en"?q.e:q.eh}
+ </div>
+ `).join("");
+}
+
+function updateTimer(){
+ if(seconds<=0){
+  document.getElementById("time").innerText="00:00";
+  submitTest();
+  return;
+ }
+ seconds--;
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ document.getElementById("time").innerText=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+render();
+timerInterval=setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
