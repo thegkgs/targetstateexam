@@ -1,0 +1,858 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>TARGET STATE EXAM | GK GS MCQ Series</title>
+
+<style>
+*{box-sizing:border-box}
+body{
+ margin:0;
+ font-family:Arial,sans-serif;
+ background:#eef2f7;
+ color:#172033;
+}
+header{
+ background:linear-gradient(135deg,#101d39,#087e8b);
+ color:white;
+ padding:22px 12px;
+ text-align:center;
+}
+.logo{
+ width:60px;
+ height:60px;
+ background:#ff8c00;
+ color:#ffffff;
+ border:2px solid #ffffff;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ margin:auto;
+ font-weight:900;
+ font-size:20px;
+ letter-spacing:1px;
+ box-shadow:0 3px 12px #ff8c0066;
+}
+header h2{margin:10px 0 5px}
+header p{margin:5px;font-size:12px;letter-spacing:2px}
+.container{
+ max-width:750px;
+ margin:18px auto;
+ padding:12px;
+}
+.panel{
+ background:white;
+ border-radius:12px;
+ padding:17px;
+ margin-bottom:14px;
+ box-shadow:0 3px 12px #00000012;
+}
+.top{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:8px;
+ flex-wrap:wrap;
+}
+button{
+ border:0;
+ padding:11px 17px;
+ border-radius:7px;
+ background:#087e8b;
+ color:white;
+ font-weight:bold;
+ cursor:pointer;
+}
+button:disabled{opacity:.4}
+.lang button{padding:8px 14px}
+.lang .active{background:#f28c28}
+.timer{
+ color:#d35400;
+ font-weight:bold;
+ font-size:17px;
+}
+#question{font-size:18px;font-weight:bold;line-height:1.6}
+#statements{line-height:1.8;color:#334155}
+.option{
+ display:block;
+ border:1px solid #d5dce6;
+ border-radius:8px;
+ padding:12px;
+ margin:10px 0;
+ cursor:pointer;
+ line-height:1.5;
+}
+.option:has(input:checked){
+ border-color:#087e8b;
+ background:#e9f8f8;
+}
+.option input{margin-right:9px}
+.nav{
+ display:flex;
+ justify-content:space-between;
+ gap:10px;
+ margin-top:18px;
+}
+.nav button{flex:1}
+#result{display:none}
+.explain{
+ background:#f5f7fa;
+ border-left:4px solid #087e8b;
+ padding:12px;
+ margin:12px 0;
+ border-radius:6px;
+ line-height:1.6;
+}
+footer{
+ text-align:center;
+ padding:20px;
+ color:#64748b;
+ font-size:13px;
+}
+footer a{color:#087e8b;font-weight:bold}
+</style>
+</head>
+
+<body>
+
+<header>
+ <div class="logo">TSE</div>
+ <h2>TARGET STATE EXAM</h2>
+ <p>RISE | REVISE | SUCCEED</p>
+ <h3>GK GS MCQ SERIES</h3>
+ <p>UPSI | UPSSSC | UP POLICE | UPPCO | STATE EXAMS</p>
+</header>
+
+<div class="container">
+
+<div class="panel top">
+ <div class="lang">
+  <button id="enBtn" class="active" onclick="setLang('en')">English</button>
+  <button id="hiBtn" onclick="setLang('hi')">हिंदी</button>
+ </div>
+ <div class="timer"> <span id="time">10:00</span></div>
+</div>
+
+<div class="panel" id="quiz">
+ <div class="top">
+  <b id="qcount">Question 1 / 20</b>
+  <span id="marks">+1 / -0.25</span>
+ </div>
+ <hr>
+ <div id="question"></div>
+ <div id="statements"></div>
+ <div id="options"></div>
+
+ <div class="nav">
+  <button onclick="prevQ()" id="prev">Previous</button>
+  <button onclick="nextQ()" id="next">Next</button>
+ </div>
+ <button onclick="submitTest()" style="width:100%;margin-top:15px;background:#e56c26">
+ FINAL SUBMIT
+ </button>
+</div>
+
+<div class="panel" id="result">
+ <h2>TEST RESULT</h2>
+ <h3 id="score"></h3>
+ <p id="details"></p>
+ <hr>
+ <h3>ANSWER KEY & EXPLANATIONS</h3>
+ <div id="answers"></div>
+ <button onclick="location.reload()">RESTART SERIES</button>
+</div>
+
+</div>
+
+<footer>
+ GK | GS | CURRENT AFFAIRS | COMPUTER<br>
+ © 2026 TARGET STATE EXAM<br>
+ CREATED BY — TARGET STATE EXAM<br>
+ <a href="https://t.me/stateexam_2027" target="_blank">
+ JOIN TELEGRAM CHANNEL
+ </a>
+</footer>
+
+<script>
+const questions=[
+
+{
+q:"Consider the following statements about the Neolithic sites of the Indian subcontinent:",
+h:"भारतीय उपमहाद्वीप के नवपाषाणकालीन स्थलों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Mehrgarh provides early evidence of agriculture.",
+"2. Pit dwellings have been found at Burzahom.",
+"3. Evidence of rice has been found at Koldihwa."
+],
+hs:[
+"1. मेहरगढ़ से कृषि के प्रारंभिक साक्ष्य मिलते हैं।",
+"2. बुर्जहोम से गर्त आवास मिले हैं।",
+"3. कोल्डिहवा से चावल के साक्ष्य मिले हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct. Mehrgarh is in Balochistan, Burzahom in Kashmir and Koldihwa in Uttar Pradesh.",
+eh:"तीनों कथन सही हैं। मेहरगढ़ बलूचिस्तान, बुर्जहोम कश्मीर और कोल्डिहवा उत्तर प्रदेश में है।"
+},
+{
+q:"Consider the following statements about Harappan sites and rivers:",
+h:"हड़प्पा स्थलों और नदियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Harappa was situated on the bank of the Ravi.",
+"2. Mohenjo-daro was situated on the bank of the Indus.",
+"3. Lothal was situated on the bank of the Ghaggar."
+],
+hs:[
+"1. हड़प्पा रावी नदी के तट पर स्थित था।",
+"2. मोहनजोदड़ो सिंधु नदी के तट पर स्थित था।",
+"3. लोथल घग्गर नदी के तट पर स्थित था।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"Lothal was situated near the Bhogava river in Gujarat, not on the Ghaggar.",
+eh:"लोथल गुजरात में भोगवा नदी के पास स्थित था, घग्गर के तट पर नहीं।"
+},
+{
+q:"Consider the following statements about Harappan structures:",
+h:"हड़प्पाकालीन संरचनाओं के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Great Bath has been found at Harappa.",
+"2. A dockyard has been found at Lothal.",
+"3. Evidence of a ploughed field has been found at Kalibangan."
+],
+hs:[
+"1. विशाल स्नानागार हड़प्पा से मिला है।",
+"2. गोदीवाड़ा लोथल से मिला है।",
+"3. जुते हुए खेत के साक्ष्य कालीबंगा से मिले हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The Great Bath was found at Mohenjo-daro, not Harappa.",
+eh:"विशाल स्नानागार मोहनजोदड़ो से मिला है, हड़प्पा से नहीं।"
+},
+{
+q:"Consider the following statements about the Harappan civilisation:",
+h:"हड़प्पा सभ्यता के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The people cultivated cotton.",
+"2. The people made wide use of iron.",
+"3. The number 16 was important in their system of weights."
+],
+hs:[
+"1. यहाँ के लोग कपास की खेती करते थे।",
+"2. यहाँ के लोग लोहे का व्यापक उपयोग करते थे।",
+"3. इनकी बाट-माप प्रणाली में 16 की संख्या महत्वपूर्ण थी।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The Harappan civilisation was a Bronze Age civilisation. Its people did not know iron.",
+eh:"हड़प्पा सभ्यता कांस्य युगीन थी। यहाँ के लोग लोहे से परिचित नहीं थे।"
+},
+{
+q:"Consider the following statements about the Rigveda:",
+h:"ऋग्वेद के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. It is divided into 10 Mandalas.",
+"2. The Gayatri Mantra occurs in the third Mandala.",
+"3. The Purusha Sukta occurs in the tenth Mandala."
+],
+hs:[
+"1. यह 10 मंडलों में विभाजित है।",
+"2. गायत्री मंत्र तीसरे मंडल में है।",
+"3. पुरुष सूक्त दसवें मंडल में है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about the Rigvedic period:",
+h:"ऋग्वैदिक काल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Sabha and Samiti were important institutions.",
+"2. Indra was the most important deity.",
+"3. The Ganga was the most frequently mentioned river."
+],
+hs:[
+"1. सभा और समिति महत्वपूर्ण संस्थाएँ थीं।",
+"2. इंद्र सबसे महत्वपूर्ण देवता थे।",
+"3. गंगा सबसे अधिक बार उल्लिखित नदी थी।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The Indus is the most frequently mentioned river in the Rigveda. The Ganga is mentioned only rarely.",
+eh:"ऋग्वेद में सबसे अधिक उल्लेख सिंधु नदी का है। गंगा का उल्लेख बहुत कम है।"
+},
+{
+q:"Consider the following statements about the Vedas:",
+h:"वेदों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Atharvaveda is the oldest Veda.",
+"2. The Samaveda is associated with music.",
+"3. The Yajurveda contains sacrificial formulas."
+],
+hs:[
+"1. अथर्ववेद सबसे प्राचीन वेद है।",
+"2. सामवेद का संबंध संगीत से है।",
+"3. यजुर्वेद में यज्ञ संबंधी मंत्र हैं।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The Rigveda is the oldest Veda, not the Atharvaveda.",
+eh:"सबसे प्राचीन वेद ऋग्वेद है, अथर्ववेद नहीं।"
+},
+{
+q:"Consider the following statements about the Upanishads:",
+h:"उपनिषदों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. 'Satyameva Jayate' is taken from the Mundaka Upanishad.",
+"2. The dialogue between Nachiketa and Yama is in the Katha Upanishad.",
+"3. The dialogue between Gargi and Yajnavalkya is in the Chandogya Upanishad."
+],
+hs:[
+"1. 'सत्यमेव जयते' मुंडकोपनिषद से लिया गया है।",
+"2. नचिकेता और यम का संवाद कठोपनिषद में है।",
+"3. गार्गी और याज्ञवल्क्य का संवाद छांदोग्य उपनिषद में है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The Gargi-Yajnavalkya dialogue is in the Brihadaranyaka Upanishad.",
+eh:"गार्गी-याज्ञवल्क्य संवाद बृहदारण्यक उपनिषद में है।"
+},
+{
+q:"Consider the following statements about the life of Mahavira:",
+h:"महावीर स्वामी के जीवन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. He was born at Kundagrama.",
+"2. He attained Kaivalya at Pavapuri.",
+"3. He attained Nirvana at Pavapuri."
+],
+hs:[
+"1. उनका जन्म कुंडग्राम में हुआ था।",
+"2. उन्हें पावापुरी में कैवल्य प्राप्त हुआ।",
+"3. उन्हें पावापुरी में निर्वाण प्राप्त हुआ।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Mahavira attained Kaivalya near Jrimbhikagrama on the bank of the Rijupalika river.",
+eh:"महावीर को जृम्भिकग्राम के पास ऋजुपालिका नदी के तट पर कैवल्य प्राप्त हुआ था।"
+},
+{
+q:"Consider the following statements about the Jain Tirthankaras:",
+h:"जैन तीर्थंकरों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Rishabhadeva was the first Tirthankara.",
+"2. Parshvanatha was the 23rd Tirthankara.",
+"3. Mahavira was the 24th Tirthankara."
+],
+hs:[
+"1. ऋषभदेव पहले तीर्थंकर थे।",
+"2. पार्श्वनाथ 23वें तीर्थंकर थे।",
+"3. महावीर 24वें तीर्थंकर थे।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about the Buddhist Councils:",
+h:"बौद्ध संगीतियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The First Council was held at Rajagriha under Ajatashatru.",
+"2. The Second Council was held at Vaishali under Kalashoka.",
+"3. The Third Council was held at Pataliputra under Kanishka."
+],
+hs:[
+"1. प्रथम संगीति अजातशत्रु के समय राजगृह में हुई।",
+"2. द्वितीय संगीति कालाशोक के समय वैशाली में हुई।",
+"3. तृतीय संगीति कनिष्क के समय पाटलिपुत्र में हुई।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The Third Council was held at Pataliputra under Ashoka. Kanishka is associated with the Fourth Council.",
+eh:"तृतीय संगीति अशोक के समय पाटलिपुत्र में हुई। कनिष्क का संबंध चतुर्थ संगीति से है।"
+},
+{
+q:"Consider the following statements about Buddhist literature:",
+h:"बौद्ध साहित्य के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Tripitakas were originally compiled in Sanskrit.",
+"2. The Vinaya Pitaka contains rules for the Sangha.",
+"3. The Jatakas narrate the previous births of the Buddha."
+],
+hs:[
+"1. त्रिपिटक मूल रूप से संस्कृत में संकलित किए गए थे।",
+"2. विनय पिटक में संघ के नियम हैं।",
+"3. जातक कथाओं में बुद्ध के पूर्व जन्मों का वर्णन है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The Tripitakas were compiled in Pali.",
+eh:"त्रिपिटक पालि भाषा में संकलित किए गए थे।"
+},
+{
+q:"Consider the following statements about the Mahajanapadas and their capitals:",
+h:"महाजनपदों और उनकी राजधानियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Rajagriha was an early capital of Magadha.",
+"2. Ujjain was the capital of Vatsa.",
+"3. Shravasti was the capital of Kosala."
+],
+hs:[
+"1. राजगृह मगध की प्रारंभिक राजधानी थी।",
+"2. उज्जैन वत्स की राजधानी थी।",
+"3. श्रावस्ती कोसल की राजधानी थी।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The capital of Vatsa was Kaushambi. Ujjain was a capital of Avanti.",
+eh:"वत्स की राजधानी कौशांबी थी। उज्जैन अवंति की राजधानी थी।"
+},
+{
+q:"Consider the following statements about the rulers of Magadha:",
+h:"मगध के शासकों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Ajatashatru belonged to the Nanda dynasty.",
+"2. Udayin founded the city of Pataliputra.",
+"3. Mahapadma Nanda founded the Nanda dynasty."
+],
+hs:[
+"1. अजातशत्रु नंद वंश का शासक था।",
+"2. उदायिन ने पाटलिपुत्र नगर की स्थापना की।",
+"3. महापद्म नंद ने नंद वंश की स्थापना की।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Ajatashatru belonged to the Haryanka dynasty.",
+eh:"अजातशत्रु हर्यक वंश का शासक था।"
+},
+{
+q:"Consider the following statements about Alexander's invasion of India:",
+h:"सिकंदर के भारत आक्रमण के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Battle of the Hydaspes was fought in 326 BC.",
+"2. Alexander fought Porus in this battle.",
+"3. His army refused to advance beyond the Beas river."
+],
+hs:[
+"1. हाइडेस्पीज (झेलम) का युद्ध 326 ई.पू. में लड़ा गया।",
+"2. इस युद्ध में सिकंदर का सामना पोरस से हुआ।",
+"3. उसकी सेना ने व्यास नदी से आगे बढ़ने से इनकार कर दिया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about Chandragupta Maurya:",
+h:"चंद्रगुप्त मौर्य के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Megasthenes came to his court as the ambassador of Seleucus.",
+"2. Megasthenes wrote the book 'Indica'.",
+"3. According to Jain tradition, he spent his last days at Sanchi."
+],
+hs:[
+"1. मेगस्थनीज सेल्यूकस के राजदूत के रूप में उसके दरबार में आया।",
+"2. मेगस्थनीज ने 'इंडिका' नामक पुस्तक लिखी।",
+"3. जैन परंपरा के अनुसार उसने अपने अंतिम दिन साँची में बिताए।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"According to Jain tradition, Chandragupta spent his last days at Shravanabelagola in Karnataka.",
+eh:"जैन परंपरा के अनुसार चंद्रगुप्त ने अंतिम दिन कर्नाटक के श्रवणबेलगोला में बिताए।"
+},
+{
+q:"Consider the following statements about Ashoka and his edicts:",
+h:"अशोक और उसके अभिलेखों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Kalinga War was fought in the eighth year after his coronation.",
+"2. The Shahbazgarhi edicts are written in the Brahmi script.",
+"3. James Prinsep deciphered Ashokan Brahmi in 1837."
+],
+hs:[
+"1. कलिंग युद्ध उसके राज्याभिषेक के आठवें वर्ष में हुआ।",
+"2. शाहबाजगढ़ी के अभिलेख ब्राह्मी लिपि में लिखे गए हैं।",
+"3. जेम्स प्रिंसेप ने 1837 में अशोककालीन ब्राह्मी को पढ़ा।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The Shahbazgarhi edicts are written in the Kharosthi script.",
+eh:"शाहबाजगढ़ी के अभिलेख खरोष्ठी लिपि में हैं।"
+},
+{
+q:"Consider the following statements about the Mauryan period:",
+h:"मौर्य काल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Arthashastra is attributed to Kautilya.",
+"2. Brihadratha was the last Mauryan ruler.",
+"3. Pushyamitra Shunga killed Brihadratha."
+],
+hs:[
+"1. अर्थशास्त्र के रचयिता कौटिल्य माने जाते हैं।",
+"2. बृहद्रथ अंतिम मौर्य शासक था।",
+"3. पुष्यमित्र शुंग ने बृहद्रथ की हत्या की।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about the post-Mauryan period:",
+h:"मौर्योत्तर काल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Kanishka started the Vikram Samvat.",
+"2. 'Milindapanho' records a dialogue between Menander and Nagasena.",
+"3. The Heliodorus pillar is located at Besnagar."
+],
+hs:[
+"1. कनिष्क ने विक्रम संवत शुरू किया।",
+"2. 'मिलिंदपन्हो' में मिनांडर और नागसेन का संवाद है।",
+"3. हेलियोडोरस का स्तंभ बेसनगर में स्थित है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"Kanishka is credited with the Shaka era of 78 AD, not the Vikram Samvat.",
+eh:"कनिष्क को 78 ई. के शक संवत का प्रवर्तक माना जाता है, विक्रम संवत का नहीं।"
+},
+{
+q:"Consider the following statements about the Satavahanas:",
+h:"सातवाहनों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Pratishthana was their capital.",
+"2. Sanskrit was their main official language.",
+"3. Gautamiputra Satakarni defeated Nahapana."
+],
+hs:[
+"1. प्रतिष्ठान उनकी राजधानी थी।",
+"2. उनकी मुख्य राजकीय भाषा संस्कृत थी।",
+"3. गौतमीपुत्र शातकर्णी ने नहपान को पराजित किया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The main official language of the Satavahanas was Prakrit.",
+eh:"सातवाहनों की मुख्य राजकीय भाषा प्राकृत थी।"
+},
+{
+q:"Consider the following statements about the Kushana period:",
+h:"कुषाण काल के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Gandhara and Mathura schools of art flourished.",
+"2. Charaka is associated with the court of Kanishka.",
+"3. Ashvaghosha wrote the 'Buddhacharita'."
+],
+hs:[
+"1. गांधार और मथुरा कला शैलियाँ विकसित हुईं।",
+"2. चरक का संबंध कनिष्क के दरबार से माना जाता है।",
+"3. अश्वघोष ने 'बुद्धचरित' की रचना की।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about the Sangam-age kingdoms:",
+h:"संगम कालीन राज्यों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The emblem of the Cheras was the fish.",
+"2. The emblem of the Cholas was the tiger.",
+"3. Madurai was the capital of the Pandyas."
+],
+hs:[
+"1. चेरों का राजचिह्न मछली था।",
+"2. चोलों का राजचिह्न बाघ था।",
+"3. मदुरै पांड्यों की राजधानी थी।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"The emblem of the Cheras was the bow. The fish was the emblem of the Pandyas.",
+eh:"चेरों का राजचिह्न धनुष था। मछली पांड्यों का राजचिह्न था।"
+},
+{
+q:"Consider the following statements about Sangam and post-Sangam Tamil literature:",
+h:"संगम एवं संगमोत्तर तमिल साहित्य के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Tolkappiyam is a work on Tamil grammar.",
+"2. Tiruvalluvar wrote 'Manimekalai'.",
+"3. Ilango Adigal wrote 'Silappadikaram'."
+],
+hs:[
+"1. तोलकाप्पियम तमिल व्याकरण का ग्रंथ है।",
+"2. तिरुवल्लुवर ने 'मणिमेखलै' की रचना की।",
+"3. इलांगो आदिगल ने 'शिलप्पदिकारम' की रचना की।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"'Manimekalai' was written by Sattanar. Tiruvalluvar wrote the 'Tirukkural'.",
+eh:"'मणिमेखलै' की रचना सत्तनार ने की। तिरुवल्लुवर ने 'तिरुक्कुरल' लिखा।"
+},
+{
+q:"Consider the following statements about the Gupta rulers:",
+h:"गुप्त शासकों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Harishena composed the Prayaga Prashasti of Samudragupta.",
+"2. Fa-Hien visited India during the reign of Chandragupta II.",
+"3. Kumaragupta I is credited with founding Nalanda Mahavihara."
+],
+hs:[
+"1. हरिषेण ने समुद्रगुप्त की प्रयाग प्रशस्ति की रचना की।",
+"2. फाह्यान चंद्रगुप्त द्वितीय के शासनकाल में भारत आया।",
+"3. नालंदा महाविहार की स्थापना का श्रेय कुमारगुप्त प्रथम को है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct.",
+eh:"तीनों कथन सही हैं।"
+},
+{
+q:"Consider the following statements about Gupta-age scholars and their works:",
+h:"गुप्तकालीन विद्वानों और उनकी रचनाओं के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Kalidasa wrote 'Mudrarakshasa'.",
+"2. Aryabhata wrote 'Aryabhatiya'.",
+"3. Varahamihira wrote 'Brihat Samhita'."
+],
+hs:[
+"1. कालिदास ने 'मुद्राराक्षस' की रचना की।",
+"2. आर्यभट्ट ने 'आर्यभटीय' की रचना की।",
+"3. वराहमिहिर ने 'बृहत्संहिता' की रचना की।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"'Mudrarakshasa' was written by Vishakhadatta.",
+eh:"'मुद्राराक्षस' की रचना विशाखदत्त ने की।"
+},
+{
+q:"Consider the following statements about Harshavardhana:",
+h:"हर्षवर्धन के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. He made Kannauj his capital.",
+"2. He defeated Pulakeshin II on the bank of the Narmada.",
+"3. Banabhatta wrote the 'Harshacharita'."
+],
+hs:[
+"1. उसने कन्नौज को अपनी राजधानी बनाया।",
+"2. उसने नर्मदा के तट पर पुलकेशिन द्वितीय को पराजित किया।",
+"3. बाणभट्ट ने 'हर्षचरित' की रचना की।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"Pulakeshin II defeated Harsha near the Narmada.",
+eh:"नर्मदा के पास पुलकेशिन द्वितीय ने हर्ष को पराजित किया था।"
+},
+{
+q:"Consider the following statements about Chinese travellers:",
+h:"चीनी यात्रियों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. I-tsing visited India during the reign of Ashoka.",
+"2. Hiuen Tsang visited India during the reign of Harsha.",
+"3. Hiuen Tsang studied at Nalanda."
+],
+hs:[
+"1. इत्सिंग अशोक के शासनकाल में भारत आया।",
+"2. ह्वेनसांग हर्ष के शासनकाल में भारत आया।",
+"3. ह्वेनसांग ने नालंदा में अध्ययन किया।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:1,
+e:"I-tsing came to India in the late seventh century AD, long after Ashoka.",
+eh:"इत्सिंग सातवीं शताब्दी के उत्तरार्ध में भारत आया था, अशोक के बहुत बाद।"
+},
+{
+q:"Consider the following statements about the Chalukyas and Pallavas:",
+h:"चालुक्यों और पल्लवों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. Ravikirti composed the Aihole inscription.",
+"2. The rathas of Mahabalipuram were built by the Cholas.",
+"3. Narasimhavarman I assumed the title 'Vatapikonda'."
+],
+hs:[
+"1. रविकीर्ति ने ऐहोल अभिलेख की रचना की।",
+"2. महाबलीपुरम के रथ मंदिर चोलों ने बनवाए।",
+"3. नरसिंहवर्मन प्रथम ने 'वातापीकोंड' की उपाधि धारण की।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:2,
+e:"The rathas of Mahabalipuram were built by the Pallavas.",
+eh:"महाबलीपुरम के रथ मंदिर पल्लवों ने बनवाए थे।"
+},
+{
+q:"Consider the following statements about ancient Indian art and architecture:",
+h:"प्राचीन भारतीय कला एवं स्थापत्य के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The paintings of Ajanta are mainly related to Buddhism.",
+"2. The Kailasa temple at Ellora was built under Krishna I.",
+"3. The Great Stupa at Sanchi was originally built by Ashoka."
+],
+hs:[
+"1. अजंता के चित्र मुख्यतः बौद्ध धर्म से संबंधित हैं।",
+"2. एलोरा का कैलाश मंदिर कृष्ण प्रथम के समय बना।",
+"3. साँची का महास्तूप मूल रूप से अशोक ने बनवाया था।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:3,
+e:"All three statements are correct. Krishna I was a Rashtrakuta ruler.",
+eh:"तीनों कथन सही हैं। कृष्ण प्रथम राष्ट्रकूट शासक था।"
+},
+{
+q:"Consider the following statements about ancient inscriptions:",
+h:"प्राचीन अभिलेखों के संबंध में निम्नलिखित कथनों पर विचार कीजिए:",
+s:[
+"1. The Hathigumpha inscription is related to Kharavela.",
+"2. The Junagadh rock inscription of Rudradaman is in Sanskrit.",
+"3. The Mehrauli iron pillar inscription is related to Harshavardhana."
+],
+hs:[
+"1. हाथीगुम्फा अभिलेख का संबंध खारवेल से है।",
+"2. रुद्रदामन का जूनागढ़ शिलालेख संस्कृत में है।",
+"3. महरौली लौह स्तंभ अभिलेख का संबंध हर्षवर्धन से है।"
+],
+o:["1 and 2 only", "2 and 3 only", "1 and 3 only", "All three"],
+oh:["केवल 1 और 2", "केवल 2 और 3", "केवल 1 और 3", "तीनों"],
+a:0,
+e:"The Mehrauli inscription mentions a king named Chandra, usually identified with Chandragupta II.",
+eh:"महरौली अभिलेख में 'चंद्र' नामक राजा का उल्लेख है, जिसे सामान्यतः चंद्रगुप्त द्वितीय माना जाता है।"
+},
+];
+
+let current=0;
+let lang="en";
+let selected=Array(questions.length).fill(-1);
+let seconds=600;
+let submitted=false;
+let timerInterval;
+
+function setLang(l){
+ lang=l;
+ document.getElementById("enBtn").classList.toggle("active",l==="en");
+ document.getElementById("hiBtn").classList.toggle("active",l==="hi");
+ render();
+}
+
+function render(){
+ let q=questions[current];
+ document.getElementById("qcount").innerText=
+ (lang==="en"?"Question ":"प्रश्न ")+(current+1)+" / "+questions.length;
+
+ document.getElementById("question").innerText=
+ lang==="en"?q.q:q.h;
+
+ document.getElementById("statements").innerHTML=
+ (lang==="en"?q.s:q.hs).map(x=>"<p>"+x+"</p>").join("");
+
+ document.getElementById("options").innerHTML="";
+ (lang==="en"?q.o:q.oh).forEach((op,i)=>{
+  let label=document.createElement("label");
+  label.className="option";
+  let radio=document.createElement("input");
+  radio.type="radio";
+  radio.name="answer";
+  radio.value=i;
+  radio.checked=selected[current]===i;
+  radio.onchange=()=>selected[current]=i;
+  label.appendChild(radio);
+  label.appendChild(document.createTextNode(op));
+  document.getElementById("options").appendChild(label);
+ });
+
+ document.getElementById("prev").disabled=current===0;
+ document.getElementById("next").disabled=current===questions.length-1;
+}
+
+function nextQ(){
+ if(current<questions.length-1){current++;render()}
+}
+function prevQ(){
+ if(current>0){current--;render()}
+}
+
+function submitTest(){
+ if(submitted)return;
+ if(!confirm(lang==="en"?"Are you sure you want to submit?":"क्या आप टेस्ट सबमिट करना चाहते हैं?"))return;
+ submitted=true;
+ clearInterval(timerInterval);
+
+ let correct=0,wrong=0,skip=0;
+ questions.forEach((q,i)=>{
+  if(selected[i]===-1)skip++;
+  else if(selected[i]===q.a)correct++;
+  else wrong++;
+ });
+ let score=correct-wrong*0.25;
+
+ document.getElementById("quiz").style.display="none";
+ document.getElementById("result").style.display="block";
+
+ document.getElementById("score").innerText=
+ "Score: "+score.toFixed(2)+" / "+questions.length;
+ document.getElementById("details").innerText=
+ "Correct: "+correct+" | Wrong: "+wrong+" | Skipped: "+skip;
+
+ document.getElementById("answers").innerHTML=
+ questions.map((q,i)=>`
+ <div class="explain">
+ <b>Q${i+1}. ${lang==="en"?q.q:q.h}</b><br>
+ <b>Correct Answer:</b>
+ ${lang==="en"?q.o[q.a]:q.oh[q.a]}<br>
+ <b>Your Answer:</b>
+ ${selected[i]===-1?"Not Attempted":
+ (lang==="en"?q.o[selected[i]]:q.oh[selected[i]])}<br>
+ <b>Explanation:</b>
+ ${lang==="en"?q.e:q.eh}
+ </div>
+ `).join("");
+}
+
+function updateTimer(){
+ if(seconds<=0){
+  document.getElementById("time").innerText="00:00";
+  submitTest();
+  return;
+ }
+ seconds--;
+ let m=Math.floor(seconds/60);
+ let s=seconds%60;
+ document.getElementById("time").innerText=
+ String(m).padStart(2,"0")+":"+String(s).padStart(2,"0");
+}
+
+render();
+timerInterval=setInterval(updateTimer,1000);
+</script>
+</body>
+</html>
